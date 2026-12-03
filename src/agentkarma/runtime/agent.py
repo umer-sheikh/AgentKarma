@@ -11,7 +11,7 @@ from typing import Any
 
 import jsonschema
 
-from agentkarma.providers.base import GenerationSettings, ModelProvider
+from agentkarma.providers.base import GenerationSettings, ModelProvider, settings_hash
 from agentkarma.runtime.budget import WorkerBudget, WorkerBudgetExhausted
 from agentkarma.runtime.memory import TaskMemory
 from agentkarma.runtime.registry import HarnessExecutor, Workspace
@@ -164,6 +164,7 @@ class Agent:
         status, payload, err = "error", None, None
 
         override = rt.overrides.get((s.id, round_))
+        s_hash = settings_hash(settings)
         while True:
             if calls >= s.call_cap:
                 status, err = "budget_exhausted", f"agent call cap {s.call_cap} reached"
@@ -171,7 +172,9 @@ class Agent:
             t0 = time.perf_counter()
             if override is not None:
                 # replay/probe replacement output: no model call, flagged in the trace
-                text, resp_usage, finish, model_id, rh = json.dumps(override), {}, "override", "override", "override"
+                text = json.dumps({"action": "final", "output": override} if permitted else override)
+                resp_usage, finish, model_id, rh = {}, "override", "override", "override"
+                replayed = False
             else:
                 try:
                     rt.budget.reserve_call()
@@ -181,6 +184,7 @@ class Agent:
                 resp = await rt.provider.agenerate(conv, settings)
                 text, resp_usage, finish, model_id, rh = (resp.text, resp.usage, resp.finish_reason,
                                                           resp.model_id, resp.request_hash)
+                replayed = bool(resp.meta.get("replayed"))
                 rt.budget.charge(resp_usage.get("input_tokens", 0), resp_usage.get("output_tokens", 0))
                 for k in usage:
                     usage[k] += resp_usage.get(k, 0)
@@ -189,7 +193,8 @@ class Agent:
                      input_hash=sha256_obj(conv), usage=resp_usage,
                      elapsed_ms=(time.perf_counter() - t0) * 1000,
                      status="override" if override is not None else "ok",
-                     info={"finish_reason": finish, "model_id": model_id, "request_hash": rh})
+                     info={"finish_reason": finish, "model_id": model_id, "request_hash": rh,
+                           "settings_hash": s_hash, **({"replayed": True} if replayed else {})})
             parent = mc.local_id
             try:
                 obj = extract_json(text)

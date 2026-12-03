@@ -103,7 +103,11 @@ class TraceRecorder:
     def prefix_hash(self, upto: int | None = None) -> str:
         """Hash of events[0:upto], excluding timing/usage noise that is not part of the trajectory."""
         evs = self.events if upto is None else self.events[:upto]
-        rows = [ev.model_dump(exclude={"elapsed_ms", "run_id"}) for ev in evs]
+        rows = []
+        for ev in evs:
+            d = ev.model_dump(exclude={"elapsed_ms", "run_id"})
+            d["info"] = {k: v for k, v in d["info"].items() if k != "replayed"}  # audit-only marker
+            rows.append(d)
         return "sha256:" + sha256_text(canonical_json(rows))
 
     def to_jsonl(self, path: Path) -> None:

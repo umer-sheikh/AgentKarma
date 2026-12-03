@@ -46,6 +46,13 @@ def request_hash(model: str, messages: list[dict], settings: GenerationSettings,
     return sha256_obj({"model": model, "messages": messages, "settings": settings.model_dump(), "extra": extra})
 
 
+def settings_hash(settings: GenerationSettings) -> str:
+    """Hash of generation settings excluding the seed (used to match recorded calls in replay)."""
+    d = settings.model_dump()
+    d.pop("seed", None)
+    return sha256_obj(d)
+
+
 class ModelProvider(abc.ABC):
     name: str = "base"
     model_id: str

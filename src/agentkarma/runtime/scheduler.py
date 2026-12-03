@@ -20,6 +20,7 @@ import networkx as nx
 
 from agentkarma.runtime.agent import Agent, RunContext
 from agentkarma.runtime.schemas import AgentOutput, EdgeSpec, MessageEnvelope, TaskContext
+from agentkarma.runtime.snapshot import Snapshot, capture
 from agentkarma.runtime.trace import TraceRecorder
 from agentkarma.utils import sha256_obj
 
@@ -35,6 +36,7 @@ class TaskRun:
     rounds: int
     elapsed_ms: float
     deliveries: list[MessageEnvelope] = field(default_factory=list)
+    snapshots: list[Snapshot] = field(default_factory=list)
 
 
 class Scheduler:
@@ -101,7 +103,7 @@ class Scheduler:
 
     async def _run_round(self, trace: TraceRecorder, task: TaskContext, round_: int, to_run: set[str],
                          inbox: dict[str, list[MessageEnvelope]], outputs: dict[str, list[AgentOutput]],
-                         deliveries: list[MessageEnvelope]) -> None:
+                         deliveries: list[MessageEnvelope], snapshots: list[Snapshot]) -> None:
         seen: set[str] = set()
         for level in self.levels:
             ready = []
@@ -118,6 +120,12 @@ class Scheduler:
                                                                  output_event_id=ev.event_id))
             if not ready:
                 continue
+            for a in ready:
+                snapshots.append(capture(
+                    task.task_id, a, round_, len(trace.events),
+                    [{"message_id": m.message_id, "sender": m.sender, "edge": m.edge_id, "payload": m.payload}
+                     for m in inbox.get(a, [])],
+                    self.rt.memory.snapshot(), self.rt.budget.snapshot(), self.rt.tool_state))
             results = await asyncio.gather(*(self.agents[a].execute(list(inbox.get(a, [])), task, self.rt, round_)
                                              for a in ready))
             for a, (out, pend) in zip(ready, results, strict=True):
@@ -144,7 +152,8 @@ class Scheduler:
         outputs: dict[str, list[AgentOutput]] = {}
         deliveries: list[MessageEnvelope] = []
         inbox: dict[str, list[MessageEnvelope]] = {}
-        await self._run_round(trace, task, 0, set(self.agents), inbox, outputs, deliveries)
+        snapshots: list[Snapshot] = []
+        await self._run_round(trace, task, 0, set(self.agents), inbox, outputs, deliveries, snapshots)
         rounds = 0
         while rounds < self.spec.max_feedback_rounds:
             fired = []
@@ -171,7 +180,7 @@ class Scheduler:
             for env in fired:
                 new_inbox.setdefault(env.recipient, []).append(env)
             inbox = {**inbox, **new_inbox}
-            await self._run_round(trace, task, rounds, rerun, inbox, outputs, deliveries)
+            await self._run_round(trace, task, rounds, rerun, inbox, outputs, deliveries, snapshots)
 
         term = outputs.get(self.spec.terminal, [])
         final = term[-1] if term else None
@@ -185,4 +194,5 @@ class Scheduler:
         return TaskRun(task_id=task.task_id, status=status,
                        final_output=final.payload if final and final.status == "ok" else None,
                        outputs=outputs, trace=trace, worker_usage=self.rt.budget.snapshot(), rounds=rounds,
-                       elapsed_ms=(time.perf_counter() - t0) * 1000, deliveries=deliveries)
+                       elapsed_ms=(time.perf_counter() - t0) * 1000, deliveries=deliveries,
+                       snapshots=snapshots)
