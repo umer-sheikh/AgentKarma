@@ -216,17 +216,22 @@ class Agent:
                 tool_calls += 1
                 tc = add("tool_call", [parent], payload={"tool": obj["tool"], "args": obj["args"]},
                          component_id=f"tool:{obj['tool']}", component_version=None, info={"tool": obj["tool"]})
+                adapter = s.context_policy.get("tool_adapters", {}).get(obj["tool"])
+                raw = None
                 try:
-                    result = rt.tools.call(obj["tool"], obj["args"], rt.tool_state, permitted)
-                    adapter = s.context_policy.get("tool_adapters", {}).get(obj["tool"])
-                    if adapter:
-                        result = rt.harness.call(adapter, result)
+                    raw = rt.tools.call(obj["tool"], obj["args"], rt.tool_state, permitted)
+                    result = rt.harness.call(adapter, raw) if adapter else raw
                     tstatus, terr = "ok", None
                 except ToolError as e:
                     result, tstatus, terr = {"error": str(e)}, "error", str(e)
-                tr = add("tool_result", [tc.local_id], payload=result, status=tstatus,
+                except Exception as e:  # noqa: BLE001 - adapter (harness) failure is observable, not fatal
+                    result, tstatus, terr = {"error": f"adapter {adapter}: {type(e).__name__}: {e}"}, "error", str(e)
+                # observability: when an adapter transforms the tool output, log both what the tool returned and
+                # what the agent actually received (the adapter belongs to the agent's harness)
+                payload = {"raw": raw, "adapted": result, "adapter": adapter} if adapter and raw is not None else result
+                tr = add("tool_result", [tc.local_id], payload=payload, status=tstatus,
                          component_id=f"tool:{obj['tool']}", component_version=None,
-                         info={"tool": obj["tool"], "error": terr})
+                         info={"tool": obj["tool"], "error": terr, "adapter": adapter})
                 parent = tr.local_id
                 conv = conv + [{"role": "assistant", "content": text},
                                {"role": "user", "content": "TOOL_RESULT " + json.dumps(result)}]

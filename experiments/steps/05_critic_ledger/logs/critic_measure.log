@@ -1,0 +1,4 @@
+diagnose: 2 traces from E0pilot__static__inventory_v9d30f5__dev__s11__bd0deacfc884; critic=claude-opus-5-5 effort=medium
+  estimated input tokens 12,431 (mean 6,215/trace); worst-case USD (incl. one retry each, max output) = $0.39
+  ok 2/2; valid votes 12; rejected votes 0; spent $0.1546 -> /home/muhammad.sheikh/Downloads/Phd/ml8502_project/AgentKarma/experiments/steps/05_critic_ledger/data/critic_measure.jsonl
+{"global_spent_usd": 0.15658, "global_cap_usd": 100.0, "stage": "s00_07_smoke", "stage_spent_usd": 0.15658, "stage_cap_usd": 3.0, "run_id": "diagnose:E0pilot__static__inventory_v9d30f5__dev__s11__bd0deacfc884:measure2", "run_spent_usd": 0.154606, "run_cap_usd": 0.4}

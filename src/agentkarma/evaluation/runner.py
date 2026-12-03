@@ -33,9 +33,17 @@ from agentkarma.utils import repo_root, sha256_obj
 HOTPOT_KEYS = ("em", "f1", "sp_em", "sp_f1", "joint_em", "joint_f1")
 
 
+def code_digest() -> str:
+    """Hash of the code that determines execution behaviour (runtime, providers, benchmark adapters/tools).
+    Part of the run digest so that a behaviour change never silently resumes an older run."""
+    root = repo_root() / "src/agentkarma"
+    files = sorted(p for d in ("runtime", "providers", "benchmarks") for p in (root / d).rglob("*.py"))
+    return sha256_obj({str(p.relative_to(root)): p.read_text() for p in files})
+
+
 def config_digest(ws: Workspace, settings: GenerationSettings, model_id: str, split_ids_hash: str, seed: int) -> str:
     return sha256_obj({"network_version": ws.network_version(), "settings": settings.model_dump(), "model": model_id,
-                       "split": split_ids_hash, "seed": seed})[7:19]
+                       "split": split_ids_hash, "seed": seed, "code": code_digest()})[7:19]
 
 
 def make_run_id(experiment: str, method: str, network: str, split: str, seed: int, digest: str) -> str:
@@ -63,8 +71,8 @@ async def run_split(*, bench: Benchmark, split: str, workspace_dir: Path, provid
         if old["config_digest"] != digest:
             raise RuntimeError(f"run dir {out} has a different config digest; refusing to mix")
     manifest = {"run_id": run_id, "experiment": experiment, "method": method, "benchmark": bench.name, "split": split,
-                "seed": seed, "config_digest": digest, "network": ws.spec.name, "network_version": ws.network_version(),
-                "component_versions": ws.component_versions(), "worker_model": provider.model_id,
+                "seed": seed, "config_digest": digest, "network": network_label or ws.spec.name, "network_version": ws.network_version(),
+                "component_versions": ws.component_versions(), "worker_model": provider.model_id, "code_digest": code_digest(),
                 "settings": settings.model_dump(), "n_tasks": len(ids), "split_ids_sha256": split_hash,
                 "git": git_info(), "started_utc": datetime.now(timezone.utc).isoformat(), "status": "incomplete",
                 "claude_used": False}

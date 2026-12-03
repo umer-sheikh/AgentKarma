@@ -54,7 +54,9 @@ cp .env.example .env && chmod 600 .env      # add ANTHROPIC_API_KEY; never commi
 | `agentkarma smoke --out experiments/steps/01_runtime/smoke` | implemented (step 01): live worker latency/throughput/JSON validity + 5-agent toy run |
 | `agentkarma prepare --benchmark hotpotqa\|repairbench` | implemented (steps 03–04): hashed public/private splits; RepairBench built by a private out-of-process generator |
 | `agentkarma run --method static\|single --benchmark hotpotqa\|repairbench --split <non-locked> --seed 11 [--variant v…]` | implemented (steps 03–04); refuses `locked` |
-| `diagnose, optimize, freeze, matrix, evaluate, report` | planned (steps 05–15) |
+| `agentkarma diagnose --run-id RUN [--dry-run]` | implemented (step 05): offline critic over saved dev traces → ledger; cost estimate in dry run |
+| `agentkarma ledger --ledger DB --workspace WS --family F` | implemented (step 05): components sorted by repair priority |
+| `optimize, freeze, matrix, evaluate, report` | planned (steps 07–15) |
 
 ## Serve the frozen worker
 
@@ -102,4 +104,5 @@ Each step has a git tag `stepNN-pass` once its acceptance gate is met.
 | 02 trace + replay | PASS | exact recorded replay (20/20), matched no-op + pair probes; no-op variance by snapshot point ([report](experiments/steps/02_trace_replay/REPORT.md)) |
 | 03 public benchmarks | PASS (HotpotQA) / MARBLE deferred | official scorer, isolated evaluator, hashed splits; pilot B0 joint F1 0.419 vs B1 0.448 (n=50, n.s.) ([report](experiments/steps/03_public_benchmarks/REPORT.md)) |
 | 04 AgentRepairBench (inventory pilot) | PASS | 5 opaque variants × 30 worlds; healthy 0.83 vs planted faults 0.00–0.42 on dev ([report](experiments/steps/04_controlled_benchmark/REPORT.md), [card](docs/benchmark_card.md)) |
-| 05–15 | NOT RUN | |
+| 05 critic + ledger | PASS | 36/36 valid critic responses, 0/218 votes rejected; edge fault Hit@1 3/3; no blame on healthy; latent faults invisible to single-trace critique ([report](experiments/steps/05_critic_ledger/REPORT.md)) |
+| 06–15 | NOT RUN | |

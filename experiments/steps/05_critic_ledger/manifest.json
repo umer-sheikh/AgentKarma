@@ -1,0 +1,53 @@
+{
+  "artifacts": [
+    "data/",
+    "tables/",
+    "karma_timeseries.csv",
+    "logs/",
+    "../../../artifacts/ledgers/step05_check.sqlite"
+  ],
+  "claude_usd_cumulative": 2.675,
+  "claude_usd_step": 2.674,
+  "config_sha256": {
+    "configs/budget.yaml": "fbd4982d376fbd3554593f74510dc62692326037505fb0d47190d0c94efdfc2d",
+    "configs/models/critic.yaml": "9d80ac1c65ebfc701792defe96080008780958821c0d60b7c7f5adf7932a86dc",
+    "configs/pricing.yaml": "83b3493038d16ddcbc70a370b768f633eef49aa89967d1db36cc762a53da36f4",
+    "src/agentkarma/credit/prompts/critic_system.md": "3e5540b4054824da26010191c4924043cc8c460e6bfd323d45883c8860adbfb6"
+  },
+  "created_utc": "2026-12-03T21:42:03.347071+00:00",
+  "critic_models": {
+    "critic": "claude-opus-5-5",
+    "second_critic": "claude-sonnet-5-5"
+  },
+  "critic_prompt_version": "critic-v1:3e5540b40548",
+  "data_sha256": {
+    "experiments/steps/05_critic_ledger/data/critic_measure.jsonl": "a82fd655b437b1a8799940dd7c4fe150bd7dae051ba9fce423b34b5168cb8b2f",
+    "experiments/steps/05_critic_ledger/data/critic_opus_check.jsonl": "38b693568c18b8b9f4db571d45f6413da3d94bb5188f78b6cdbeaec04bf15b4b",
+    "experiments/steps/05_critic_ledger/data/critic_opus_rawtool.jsonl": "2982f3abf9c32e06c0b1a14f64da403d299c226b528245573616c5a8dec28a9b",
+    "experiments/steps/05_critic_ledger/data/critic_opus_retest_same_traces.jsonl": "c4b82b4a4b74df1618d93fb58ab12081b395a01d2737d9c3b920561d9bc63ccf",
+    "experiments/steps/05_critic_ledger/data/critic_sonnet_audit.jsonl": "acb9471653cf91fcc533a317b802dfab04e9c8ce0fa09b169d409bd0ebe1596a"
+  },
+  "git": {
+    "commit": "a5b0bb3634e3048a88540fe816b383439e5ce415",
+    "dirty": true,
+    "dirty_diff_sha256": "c36bd0959db7253c68dbbae7f3d7731a681d104256b0e5e33017ba08d2f03123"
+  },
+  "ledger_params": {
+    "gamma": 0.95,
+    "kappa": 2.0,
+    "prior_var": 0.25
+  },
+  "priority_params": {
+    "beta": 1.0,
+    "c_min": 0.2,
+    "eta": 0.5,
+    "mu0": 0.05,
+    "sigma0": 0.25
+  },
+  "run_ids": [
+    "critic tags: measure2, s05check, s05second, s05rawtool, s05rawtool2",
+    "E0pilot__static__inventory_vcb93a0__dev__s11__7212eff71965 (raw tool logging rerun)"
+  ],
+  "status": "PASS",
+  "step": "05_critic_ledger"
+}

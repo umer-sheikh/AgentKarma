@@ -77,7 +77,7 @@ def test_tool_call_adapter_and_failed_tool(toy_ws):
     ]))
     trs = [e for e in r.trace.events if e.kind == "tool_result"]
     assert [t.status for t in trs] == ["error", "ok"]
-    assert r.trace.store.get(trs[1].payload_ref) == {"value": 7}  # adapter applied
+    assert r.trace.store.get(trs[1].payload_ref) == {"raw": {"v": 7}, "adapted": {"value": 7}, "adapter": "adapt_lookup"}
     assert r.status == "ok"
 
 

@@ -151,7 +151,7 @@ def test_built_benchmark_structure_and_no_leakage():
     bad = re.compile(r"fault|bug|mutat|inject|wrong|drop|broken|healthy|sham|truncat", re.I)
     for vid in variants:
         for f in (ROOT / m["variants"][vid]["workspace"]).rglob("*"):
-            if f.is_file():
+            if f.is_file() and "__pycache__" not in f.parts:
                 assert not bad.search(f.read_text()), f"revealing token in {f}"
     for s in m["splits"].values():
         text = (ROOT / s["public_worlds"]).read_text()

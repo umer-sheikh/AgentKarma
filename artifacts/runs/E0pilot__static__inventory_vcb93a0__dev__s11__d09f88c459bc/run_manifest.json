@@ -6,7 +6,7 @@
  "split": "dev",
  "seed": 11,
  "config_digest": "d09f88c459bc",
- "network": "inventory_ordering",
+ "network": "inventory_vcb93a0",
  "network_version": "sha256:6c3988325970b5f8a6446c1e6a9946c801facf6ba4a099c7fa04c0c1201a593f",
  "component_versions": {
   "agent:planner": "sha256:95845e876b727143dd881050b9d8ec6296171db4161e250ba191b1b0e09e4fdd",
@@ -37,16 +37,16 @@
  "n_tasks": 12,
  "split_ids_sha256": "sha256:436a024b043b4f94c234e4239eecd14b233bde1e4071b68366c7485305c00e10",
  "git": {
-  "commit": "952dc74d4a3c3581e4d7ab90a86a59b292e4a43c",
+  "commit": "a5b0bb3634e3048a88540fe816b383439e5ce415",
   "dirty": true,
-  "dirty_diff_sha256": "26382ba64b6adf3f6b2ffc69b0d5b7cc7d19800b2dcc05d9f1d561946a63803f"
+  "dirty_diff_sha256": "4870f322989a4de3abc03f2a0ba3e03733507bb9aa1f7734d78c99efade719da"
  },
- "started_utc": "2026-12-03T21:21:08.536463+00:00",
+ "started_utc": "2026-12-03T21:37:20.299814+00:00",
  "status": "complete",
  "claude_used": false,
- "finished_utc": "2026-12-03T21:22:08.733347+00:00",
- "wall_s_this_invocation": 60.2,
- "resumed_tasks": 0,
+ "finished_utc": "2026-12-03T21:37:20.317122+00:00",
+ "wall_s_this_invocation": 0.0,
+ "resumed_tasks": 12,
  "official": {
   "success": 0.0,
   "feasible": 0.5833333333333334,
@@ -54,5 +54,5 @@
   "proof_ok": 0.5833333333333334,
   "cost_correct": 0.0
  },
- "evaluator_requests": 39
+ "evaluator_requests": 1
 }

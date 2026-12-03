@@ -12,7 +12,8 @@ from agentkarma.runtime.tools import Tool, ToolError, ToolRegistry
 def inspect_constraints(state: dict) -> dict:
     c = state["constraints"]
     return {"record_id": c["record_id"], "required_units": c["required_units"], "budget_usd": c["budget_usd"],
-            "max_lead_time_days": c["max_lead_time_days"], "allowed_product_ids": list(c["allowed_product_ids"])}
+            "max_lead_time_days": c["max_lead_time_days"], "allowed_product_ids": list(c["allowed_product_ids"]),
+            "billing_rule": "orders are billed at the supplier's contract_price_per_pack (list prices are reference only)"}
 
 
 def search_stock(state: dict, product_id: str) -> dict:

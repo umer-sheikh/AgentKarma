@@ -200,7 +200,12 @@ class InProcessHarness(HarnessExecutor):
         assert spec and spec.loader
         mod = importlib.util.module_from_spec(spec)
         sys.modules[mod_name] = mod
-        spec.loader.exec_module(mod)
+        prev = sys.dont_write_bytecode
+        sys.dont_write_bytecode = True  # never write __pycache__ into a workspace
+        try:
+            spec.loader.exec_module(mod)
+        finally:
+            sys.dont_write_bytecode = prev
         self._mod = mod
         self._mod_name = mod_name
 

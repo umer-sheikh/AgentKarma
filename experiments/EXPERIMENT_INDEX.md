@@ -9,7 +9,7 @@ All steps start as NOT RUN. Claude spend to date is in `artifacts/cost_ledger.js
 | 02_trace_replay | E0 | PASS (2026-12-04) | [Report](steps/02_trace_replay/REPORT.md) | `s02_noop_variance` (20 pilot tasks × 3 points × K=5) |
 | 03_public_benchmarks | E0 | PASS (HotpotQA); MARBLE DEFERRED | [Report](steps/03_public_benchmarks/REPORT.md) | `E0pilot__static__…1a64841b5e93` (B0), `E0pilot__single__…225a4b8d2f5d` (B1) |
 | 04_controlled_benchmark | E0 | PASS (inventory pilot; other domains NOT RUN) | [Report](steps/04_controlled_benchmark/REPORT.md) | `E0pilot__static__inventory_*__dev__s11__*` (iter 5), B1 `…37ab037c7fab` |
-| 05_critic_ledger | E0/E1 | NOT RUN | [Report](steps/05_critic_ledger/REPORT.md) | TBD |
+| 05_critic_ledger | E0/E1 | PASS (2026-12-04) | [Report](steps/05_critic_ledger/REPORT.md) | critic tags `s05check` (Opus, 20), `s05second` (Sonnet, 8), `s05rawtool*`; ledger `step05_check.sqlite`; $2.67 |
 | 06_probe_patch | E0/E5 | NOT RUN | [Report](steps/06_probe_patch/REPORT.md) | TBD |
 | 07_optimizer | E0 | NOT RUN | [Report](steps/07_optimizer/REPORT.md) | TBD |
 | 08_pilot_protocol | E0 | NOT RUN | [Report](steps/08_pilot_protocol/REPORT.md) | TBD |
@@ -28,6 +28,7 @@ All steps start as NOT RUN. Claude spend to date is in `artifacts/cost_ledger.js
 | 2026-12-04 | Step 02 variance experiment executed after the step-03 HotpotQA adapter | real tasks needed for no-op variance | — | `s02_noop_variance` |
 | 2026-12-04 | HotpotQA train pools restricted to level=hard (D015); HF mirror instead of CMU host (D013) | match dev difficulty; host unreachable | splits seed 20261204 | all HotpotQA runs |
 | 2026-12-04 | RepairBench pilot iterations 1–5 changed the healthy reference (D016) and scoring (v2, D017) before any optimizer run | benchmark validity (faults masked by worker arithmetic; misdeclared cost scored as success) | scoring v2 | all `E0pilot__*inventory*` runs (earlier iterations preserved) |
+| 2026-12-04 | Raw+adapted tool logging and code digest in run identity (D022); RepairBench v1.1 billing rule (D023) | observability of adapter faults; stale-resume bug; judgeability | benchmark v1.1 | all runs after 2026-12-03 21:58 UTC; step-04 numbers are v1.0 |
 | 2026-12-04 | Proposed H1′ + B4+L ablation (pending user review) | related-work audit (Meta-Harness ablation) | — | none yet |
 
 

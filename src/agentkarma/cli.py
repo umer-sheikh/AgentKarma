@@ -130,6 +130,70 @@ def _cmd_run(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_diagnose(args: argparse.Namespace) -> int:
+    import yaml
+
+    from agentkarma.credit.critic import PROMPT_PATH, Critic
+    from agentkarma.credit.diagnose import collect_inputs, diagnose, estimate_tokens
+    from agentkarma.credit.ledger import Ledger
+    from agentkarma.providers.base import GenerationSettings
+    from agentkarma.providers.usage import CostGuard, load_pricing
+    from agentkarma.utils import repo_root
+
+    run_dir = repo_root() / "artifacts/runs" / args.run_id
+    tids = args.task_ids.split(",") if args.task_ids else None
+    inputs, ws, man = collect_inputs(run_dir, tids)
+    if args.limit:
+        inputs = inputs[: args.limit]
+        tids = [c.task_id for c in inputs]
+    cfg = yaml.safe_load((repo_root() / "configs/models/critic.yaml").read_text())[args.critic]
+    sys_chars = len(PROMPT_PATH.read_text())
+    est_in = sum(estimate_tokens(c, sys_chars) for c in inputs)
+    price = load_pricing()[cfg["model_id"]]
+    worst = (est_in * price.cache_write + len(inputs) * 2 * cfg["max_output_tokens"] * price.output) / 1e6
+    print(f"diagnose: {len(inputs)} traces from {args.run_id}; critic={cfg['model_id']} effort={cfg['effort']}")
+    print(f"  estimated input tokens {est_in:,} (mean {est_in // max(1, len(inputs)):,}/trace); "
+          f"worst-case USD (incl. one retry each, max output) = ${worst:.2f}")
+    if args.dry_run:
+        return 0
+    from agentkarma.providers.anthropic import AnthropicProvider
+
+    guard = CostGuard(stage=args.stage, run_id=f"diagnose:{args.run_id}:{args.tag}")
+    prov = AnthropicProvider(cfg["model_id"], guard, purpose=f"critic:{args.critic}")
+    settings = GenerationSettings(max_output_tokens=cfg["max_output_tokens"], effort=cfg["effort"], temperature=None,
+                                  timeout_s=cfg["timeout_s"])
+    critic = Critic(prov, settings)
+    ledger = Ledger(repo_root() / args.ledger) if args.ledger else None
+    out = repo_root() / args.out
+    res = diagnose(run_dir, critic, ledger, out, task_ids=tids, concurrency=args.concurrency)
+    ok = sum(r["status"] == "ok" for r in res)
+    nv = sum(len(r["votes"]) for r in res)
+    nr = sum(len(r["rejected"]) for r in res)
+    usd = sum(r["usd"] for r in res)
+    print(f"  ok {ok}/{len(res)}; valid votes {nv}; rejected votes {nr}; spent ${usd:.4f} -> {out}")
+    print(json.dumps(guard.summary()))
+    return 0
+
+
+def _cmd_ledger(args: argparse.Namespace) -> int:
+    from agentkarma.credit.ledger import Ledger
+    from agentkarma.programming.selection import priorities
+    from agentkarma.runtime.registry import Workspace
+    from agentkarma.utils import repo_root
+
+    led = Ledger(repo_root() / args.ledger)
+    ws = Workspace(repo_root() / args.workspace)
+    rows = priorities(led, ws.spec, ws.component_versions(), args.family)
+    print(f"{'component':34s} {'P':>7s} {'F':>5s} {'mu':>6s} {'sigma':>6s} {'src':16s} {'L':>4s} {'cost':>4s} "
+          f"{'neg/n':>6s} {'karma':>6s}")
+    for r in rows:
+        print(f"{r['component_id']:34s} {r['priority']:7.4f} {r['F']:5.2f} {r['mu']:6.3f} {r['sigma']:6.3f} "
+              f"{r['mu_source']:16s} {r['L']:4.2f} {r['cost']:4.2f} {r['n_negative']:>2d}/{r['n_tasks']:<3d} "
+              f"{str(r['display_karma']):>6s}")
+    print(json.dumps(led.coverage()))
+    return 0
+
+
 def _not_yet(step: str):
     def f(args: argparse.Namespace) -> int:
         print(f"agentkarma {args.command}: NOT IMPLEMENTED yet (planned in step {step})", file=sys.stderr)
@@ -178,8 +242,26 @@ def build_parser() -> argparse.ArgumentParser:
     ru.add_argument("--config", default=None)
     ru.set_defaults(func=_cmd_run)
 
-    for name, step in (("diagnose", "05"),
-                       ("optimize", "07"), ("freeze", "07"), ("matrix", "07"), ("evaluate", "07"),
+    dg = sub.add_parser("diagnose", help="run the offline critic over a saved dev run and record ledger evidence")
+    dg.add_argument("--run-id", required=True)
+    dg.add_argument("--task-ids", default=None)
+    dg.add_argument("--limit", type=int, default=None)
+    dg.add_argument("--critic", default="critic", choices=["critic", "second_critic"])
+    dg.add_argument("--stage", default="s00_07_smoke")
+    dg.add_argument("--ledger", default=None, help="ledger sqlite path relative to repo (omit: no ledger writes)")
+    dg.add_argument("--out", default="artifacts/critic/critic_results.jsonl")
+    dg.add_argument("--tag", default="adhoc")
+    dg.add_argument("--concurrency", type=int, default=4)
+    dg.add_argument("--dry-run", action="store_true")
+    dg.set_defaults(func=_cmd_diagnose)
+
+    lg = sub.add_parser("ledger", help="show the ledger sorted by repair priority")
+    lg.add_argument("--ledger", required=True)
+    lg.add_argument("--workspace", required=True)
+    lg.add_argument("--family", required=True)
+    lg.set_defaults(func=_cmd_ledger)
+
+    for name, step in (("optimize", "07"), ("freeze", "07"), ("matrix", "07"), ("evaluate", "07"),
                        ("report", "15")):
         s = sub.add_parser(name)
         s.add_argument("rest", nargs=argparse.REMAINDER)
