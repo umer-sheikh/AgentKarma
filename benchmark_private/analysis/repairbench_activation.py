@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "benchmark_private/repairbench"))
-from inventory_world import options, solve  # noqa: E402
+from inventory_world import options  # noqa: E402
 
 
 def main():

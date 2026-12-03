@@ -58,7 +58,7 @@
 | built benchmark: 5 opaque ids, 30 disjoint worlds, 150 tasks; no revealing tokens in variant code; no labels in public world files | yes | yes | PASS | same |
 | adapter: public task = {request, supplier_ids, product_ids}; tools work and are role-scoped | yes | yes | PASS | same |
 | constant used by one contract changes only that edge's version | `{edge:a->join}` | yes | PASS | `test_runtime.py::test_constant_dependency_changes_only_users` |
-| `pytest -q` / `ruff check .` | pass / clean | 53 passed / clean | PASS | `logs/` |
+| `pytest -q` / `ruff check .` | pass / clean | 53 passed / 1 unused-import lint error in a private analysis script at first commit, fixed in the follow-up commit (now clean) | PASS | `logs/pytest.log` |
 | **activation on dev with the live worker (iteration 5)** | faulty < healthy, conditional on flags | see §4 | PASS | `tables/pilot_dev_by_fault.md` |
 
 ## 4. Results (measured only)
