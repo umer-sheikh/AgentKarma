@@ -1,0 +1,26 @@
+# Synthetic fixture network for runtime unit tests (not a benchmark).
+name: toy
+entry: [planner]
+terminal: final
+max_feedback_rounds: 0
+worker_budget: {max_calls: 30, max_output_tokens: 100000, max_input_tokens: 1000000}
+agents:
+  - {id: planner, role: planner, prompt_file: prompts/generic.md, context_builder: build_generic,
+     output_schema: {type: object, properties: {plan: {type: string}, route_b: {type: boolean}}, required: [plan]}}
+  - {id: a, role: retriever, prompt_file: prompts/generic.md, context_builder: build_generic, allowed_tools: [lookup, explode],
+     context_policy: {tool_adapters: {lookup: adapt_lookup}},
+     output_schema: {type: object, properties: {value: {type: integer}, unit: {type: string}}, required: [value]}}
+  - {id: b, role: retriever, prompt_file: prompts/generic.md, context_builder: build_generic,
+     output_schema: {type: object, properties: {value: {type: integer}}, required: [value]}}
+  - {id: join, role: reasoner, prompt_file: prompts/generic.md, context_builder: build_generic,
+     memory: {read: [notes], write: {notes: write_notes}},
+     output_schema: {type: object, properties: {total: {type: integer}}, required: [total]}}
+  - {id: final, role: verifier, prompt_file: prompts/generic.md, context_builder: build_generic,
+     output_schema: {type: object, properties: {answer: {type: integer}, verdict: {type: string}}, required: [answer, verdict]}}
+edges:
+  - {sender: planner, recipient: a}
+  - {sender: planner, recipient: b, condition: route_b}
+  - {sender: a, recipient: join, contract: keep_value_unit, required_fields: [value, unit]}
+  - {sender: b, recipient: join}
+  - {sender: join, recipient: final}
+  - {sender: final, recipient: join, condition: wants_revision, feedback: true}
