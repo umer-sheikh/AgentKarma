@@ -1,11 +1,11 @@
 # Experiment index — AgentKarma
 
-All steps start as NOT RUN. Update only with actual run evidence. The folders contain instructions and blank report templates; no implementation or results are present.
+All steps start as NOT RUN. Claude spend to date is in `artifacts/cost_ledger.jsonl` (`agentkarma budget`). Update only with actual run evidence. The folders contain instructions and blank report templates; no implementation or results are present.
 
 | Step | Experiment | Status | Report | Run IDs / notes |
 |---|---|---|---|---|
-| 00_environment | E0 | NOT RUN | [Report](steps/00_environment/REPORT.md) | TBD |
-| 01_runtime | E0 | NOT RUN | [Report](steps/01_runtime/REPORT.md) | TBD |
+| 00_environment | E0 | PASS (2026-12-04) | [Report](steps/00_environment/REPORT.md) | doctor manifest; `s00_claude_ping` ($0.002) |
+| 01_runtime | E0 | PASS (2026-12-04) | [Report](steps/01_runtime/REPORT.md) | `s01_smoke_20261203T202150`, `s01_network_smoke` (synthetic toy) |
 | 02_trace_replay | E0 | NOT RUN | [Report](steps/02_trace_replay/REPORT.md) | TBD |
 | 03_public_benchmarks | E0 | NOT RUN | [Report](steps/03_public_benchmarks/REPORT.md) | TBD |
 | 04_controlled_benchmark | E0 | NOT RUN | [Report](steps/04_controlled_benchmark/REPORT.md) | TBD |

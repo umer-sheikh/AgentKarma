@@ -61,7 +61,8 @@ def build_verifier(prompt, skills, task, inbox, memory, tools, policy):
         cited = []
         for f in p.get("supporting_facts", []):
             txt = _lookup(task, f.get("title"), f.get("sent_id", -1))
-            cited.append(f"- ({f.get('title')}, {f.get('sent_id')}): {txt if txt is not None else '[NOT FOUND]'}")
+            cited.append(f"- title={json.dumps(f.get('title'), ensure_ascii=False)} sent_id={f.get('sent_id')}: "
+                         f"{txt if txt is not None else '[NOT FOUND]'}")
         user = (f"Question: {task['question']}\n\nProposed answer: {p.get('answer')}\n"
                 f"Reasoner rationale: {p.get('rationale', '')}\n\nCited sentences:\n" + "\n".join(cited))
     return [{"role": "system", "content": prompt}, {"role": "user", "content": user}]

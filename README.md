@@ -51,7 +51,27 @@ cp .env.example .env && chmod 600 .env      # add ANTHROPIC_API_KEY; never commi
 |---|---|
 | `agentkarma doctor --out experiments/steps/00_environment/manifest.json` | implemented (step 00) |
 | `agentkarma budget --stage <stage>` | implemented (step 00) |
-| `smoke, prepare, run, diagnose, optimize, freeze, matrix, evaluate, report` | planned (steps 01–15) |
+| `agentkarma smoke --out experiments/steps/01_runtime/smoke` | implemented (step 01): live worker latency/throughput/JSON validity + 5-agent toy run |
+| `prepare, run, diagnose, optimize, freeze, matrix, evaluate, report` | planned (steps 03–15) |
+
+## Serve the frozen worker
+
+```bash
+scripts/serve_qwen.sh &   # Qwen/Qwen3-8B @ b968826, vLLM 0.13.0, bf16, 8192 ctx, thinking disabled per request
+curl -s http://127.0.0.1:8000/v1/models   # ready check
+```
+
+All agents share this single server. Measured on 1× RTX 5000 Ada: 33 tok/s single stream,
+239 tok/s at 8 concurrent requests, KV cache 73k tokens (step 01 report).
+
+## Runtime in one paragraph
+
+A *network workspace* (`configs/networks/<benchmark>/<name>/`) holds `network.yaml` (agents, typed
+edges, entry/terminal, bounded feedback, worker budget), `prompts/*.md` and `harness.py` (pure
+functions: context builders, edge contracts, routing conditions, tool adapters, validators). These
+files are the **editable surface** AgentKarma may patch. Every agent invocation, model call, tool
+call, delivered or dropped message, memory access and validation is a trace event with
+content-hashed component versions.
 
 ## Tests
 
@@ -64,3 +84,9 @@ cp .env.example .env && chmod 600 .env      # add ANTHROPIC_API_KEY; never commi
 
 Progress is tracked in [`experiments/EXPERIMENT_INDEX.md`](experiments/EXPERIMENT_INDEX.md).
 Each step has a git tag `stepNN-pass` once its acceptance gate is met.
+
+| Step | Status | What it established |
+|---|---|---|
+| 00 environment + literature | PASS | 1× RTX 5000 Ada; budget guard; Claude models pinned; 15-item audit → revised hypothesis H1′ ([report](experiments/steps/00_environment/REPORT.md)) |
+| 01 runtime | PASS | typed runtime + 26 tests; live Qwen smoke; 5-agent toy run ([report](experiments/steps/01_runtime/REPORT.md)) |
+| 02–15 | NOT RUN | |

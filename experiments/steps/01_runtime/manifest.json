@@ -1,0 +1,66 @@
+{
+  "artifacts": [
+    "smoke/metrics.csv",
+    "smoke/smoke_requests.jsonl",
+    "smoke/network_smoke.jsonl",
+    "smoke/traces/",
+    "smoke_after_fix/network_smoke.jsonl",
+    "smoke_after_fix/traces/",
+    "logs/"
+  ],
+  "claude_usd": 0.0,
+  "config_sha256": {
+    "configs/models/worker.yaml": "9af864134387762e3aecd7f93eef245c7b26db670b510d6f7a21b1c4c5635178",
+    "configs/networks/hotpotqa/five_agent/harness.py": "f2321a758925beeff4bf4639cfefb1c415cf8a9fdc936db94a7ceb788086015c",
+    "configs/networks/hotpotqa/five_agent/network.yaml": "23101d1a2417d78c491613defc60bd764f708658d7b7d36a415e9e89526c8283",
+    "configs/networks/hotpotqa/five_agent/prompts/planner.md": "87283bab1bdaf42e016c07eea184d8d46839d098ae00a6b6301af4f46b165fa1",
+    "configs/networks/hotpotqa/five_agent/prompts/reasoner.md": "99debe8f85b71bdd06573045f90c98b17c9475005fef9685300e5d21aadd20f6",
+    "configs/networks/hotpotqa/five_agent/prompts/retriever.md": "8571021d94e7bd4f8a7d7bbfd501ecf57e6c581c2d71b12234dd11b4f1c9ecfb",
+    "configs/networks/hotpotqa/five_agent/prompts/verifier.md": "311ef639e877b75d8c1f457fd192501f17d1dfe54961b29c70c5e2b20b74fc4f",
+    "requirements.lock": "7bc0f625e1cbe50299b11c07f7c3461e7eb1d5a0e9b421a28f06af6a8f8936bc",
+    "scripts/serve_qwen.sh": "98ef5a45eb3215db2f321e9eee363ac0fae8d7ebad25003eee484527354af39f",
+    "tests/fixtures/hotpot_toy.json": "114027739bc7a7adb81277df730b36a700124961bb84ae806247bcd760450f70",
+    "tests/fixtures/toy_network/harness.py": "3b1c2b09a9ab0fa224d19ac4152a52926794d6cfb3c75ebc62f91311f38bf359",
+    "tests/fixtures/toy_network/network.yaml": "416f295997293575afda18bdd0bd33168f78c483a4b5434f1fceb0ae92f5bc2f",
+    "tests/fixtures/toy_network/prompts/generic.md": "c9cd4aac4b31c46bb7dbf3dd7280c4634cad2fdf2df69bfe6b01b8abaedab483"
+  },
+  "created_utc": "2026-12-03T20:26:02.821590+00:00",
+  "git": {
+    "commit": "3654f8b51b4079b2b7560a324e447bd8e1599dbb",
+    "dirty": true,
+    "dirty_diff_sha256": "e4b7de1ec850d65b1be8d7988fd04418c0582812ff42bf113b913cf68722cee7"
+  },
+  "run_ids": [
+    "s01_smoke_20261203T202150",
+    "s01_network_smoke (before fix)",
+    "s01_network_smoke (after fix, smoke_after_fix/)"
+  ],
+  "sampling": {
+    "temperature": 0.2,
+    "top_k": 20,
+    "top_p": 0.8
+  },
+  "seeds": {
+    "requests": "none (stochastic at T=0.2)",
+    "server": 0
+  },
+  "status": "PASS",
+  "step": "01_runtime",
+  "synthetic_fixtures": [
+    "tests/fixtures/hotpot_toy.json",
+    "tests/fixtures/toy_network"
+  ],
+  "worker": {
+    "dtype": "bfloat16",
+    "enable_thinking": false,
+    "generation_config": "vllm (explicit sampling only)",
+    "gpu_memory_utilization": 0.85,
+    "kv_cache_tokens": 73120,
+    "max_model_len": 8192,
+    "model": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "seed": 0,
+    "served_name": "qwen3-8b",
+    "vllm": "0.13.0"
+  }
+}

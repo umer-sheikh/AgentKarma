@@ -35,6 +35,27 @@ def _cmd_budget(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_smoke(args: argparse.Namespace) -> int:
+    from datetime import datetime, timezone
+
+    from agentkarma.smoke import run_network_smoke, run_smoke, write_metrics
+    from agentkarma.utils import load_env
+
+    env = load_env()
+    base_url = args.base_url or env.get("QWEN_BASE_URL", "http://127.0.0.1:8000/v1")
+    out = Path(args.out)
+    run_id = "s01_smoke_" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S")
+    res = run_smoke(out, base_url, args.model)
+    net = run_network_smoke(out, base_url, args.model)
+    write_metrics(out, res["metrics"], run_id)
+    for m in res["metrics"]:
+        print(f"{m['metric']:34s} {m['value']!s:>10} {m['unit']:9s} {m['condition']}")
+    for r in net:
+        print(f"network {r['task_id']}: status={r['status']} final={r['final_output']} usage={r['worker_usage']}")
+    print(f"smoke run_id={run_id} -> {out}")
+    return 0
+
+
 def _not_yet(step: str):
     def f(args: argparse.Namespace) -> int:
         print(f"agentkarma {args.command}: NOT IMPLEMENTED yet (planned in step {step})", file=sys.stderr)
@@ -56,7 +77,14 @@ def build_parser() -> argparse.ArgumentParser:
     b.add_argument("--run-id", default=None)
     b.set_defaults(func=_cmd_budget)
 
-    for name, step in (("smoke", "01"), ("prepare", "03"), ("run", "03"), ("diagnose", "05"),
+    sm = sub.add_parser("smoke", help="live worker smoke test (vLLM): latency, throughput, JSON validity")
+    sm.add_argument("--provider", default="vllm", choices=["vllm"])
+    sm.add_argument("--model", default="qwen3-8b")
+    sm.add_argument("--base-url", default=None)
+    sm.add_argument("--out", default="experiments/steps/01_runtime/smoke")
+    sm.set_defaults(func=_cmd_smoke)
+
+    for name, step in (("prepare", "03"), ("run", "03"), ("diagnose", "05"),
                        ("optimize", "07"), ("freeze", "07"), ("matrix", "07"), ("evaluate", "07"),
                        ("report", "15")):
         s = sub.add_parser(name)

@@ -1,0 +1,38 @@
+[
+  {"_synthetic": true, "id": "toy_1", "question": "In which country was the inventor of the Zephyr kite born?",
+   "context": [
+     ["Zephyr kite", ["The Zephyr kite is a stunt kite designed in 1971.", "It was invented by Lina Marsh."]],
+     ["Lina Marsh", ["Lina Marsh (1930-2001) was a kite designer.", "She was born in Norway and later moved to Canada."]],
+     ["Box kite", ["A box kite is a high-performance kite.", "It was invented by Lawrence Hargrave."]],
+     ["Canada", ["Canada is a country in North America."]],
+     ["Norway", ["Norway is a Nordic country."]],
+     ["Stunt kite", ["A stunt kite is a kite designed for maneuverability."]],
+     ["Kite festival", ["Kite festivals are held worldwide."]],
+     ["Hargrave", ["Lawrence Hargrave was an Australian engineer."]],
+     ["Oslo", ["Oslo is the capital of Norway."]],
+     ["Wind", ["Wind is the flow of gases."]]]},
+  {"_synthetic": true, "id": "toy_2", "question": "Which is older, the Arden Bridge or the Collis Tower?",
+   "context": [
+     ["Arden Bridge", ["The Arden Bridge is a stone bridge.", "It was completed in 1842."]],
+     ["River Arden", ["The River Arden flows through Westshire."]],
+     ["Westshire", ["Westshire is a county."]],
+     ["Stone bridge", ["Stone bridges are built from masonry."]],
+     ["Tower", ["A tower is a tall structure."]],
+     ["Collis Tower", ["Collis Tower is an observation tower.", "It opened in 1911."]],
+     ["Observation tower", ["An observation tower is used to view surroundings."]],
+     ["1842", ["1842 was a common year."]],
+     ["1911", ["1911 was a common year."]],
+     ["Collis family", ["The Collis family were merchants."]]]},
+  {"_synthetic": true, "id": "toy_3", "question": "What instrument does the founder of the band Quiet Harbor play?",
+   "context": [
+     ["Quiet Harbor", ["Quiet Harbor is a folk band formed in 2004.", "The band was founded by Tomas Reyes."]],
+     ["Folk music", ["Folk music is traditional music."]],
+     ["2004 in music", ["Many bands formed in 2004."]],
+     ["Harbor", ["A harbor is a sheltered body of water."]],
+     ["Band", ["A band is a group of musicians."]],
+     ["Tomas Reyes", ["Tomas Reyes is a musician from Spain.", "He plays the cello and sings."]],
+     ["Cello", ["The cello is a bowed string instrument."]],
+     ["Spain", ["Spain is a country in Europe."]],
+     ["Reyes (surname)", ["Reyes is a Spanish surname."]],
+     ["Singing", ["Singing is producing musical sounds with the voice."]]]}
+]

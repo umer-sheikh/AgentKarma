@@ -1,0 +1,20 @@
+metric,value,unit,numerator,denominator,condition,run_id
+throughput_output_tok_per_s,32.92,tok/s,478,14.518,concurrency=1,s01_smoke_20261203T202150
+latency_p50_ms,910.3499999999999,ms,,16,concurrency=1,s01_smoke_20261203T202150
+failure_rate,0.0,fraction,0,16,concurrency=1,s01_smoke_20261203T202150
+throughput_output_tok_per_s,58.93,tok/s,478,8.112,concurrency=2,s01_smoke_20261203T202150
+latency_p50_ms,953.3,ms,,16,concurrency=2,s01_smoke_20261203T202150
+failure_rate,0.0,fraction,0,16,concurrency=2,s01_smoke_20261203T202150
+throughput_output_tok_per_s,122.37,tok/s,478,3.906,concurrency=4,s01_smoke_20261203T202150
+latency_p50_ms,958.2,ms,,16,concurrency=4,s01_smoke_20261203T202150
+failure_rate,0.0,fraction,0,16,concurrency=4,s01_smoke_20261203T202150
+throughput_output_tok_per_s,239.09,tok/s,478,1.999,concurrency=8,s01_smoke_20261203T202150
+latency_p50_ms,966.6500000000001,ms,,16,concurrency=8,s01_smoke_20261203T202150
+failure_rate,0.0,fraction,0,16,concurrency=8,s01_smoke_20261203T202150
+single_latency_p50_ms,911.05,ms,,10,"sequential, guided",s01_smoke_20261203T202150
+single_latency_max_ms,971.9,ms,,10,"sequential, guided",s01_smoke_20261203T202150
+ttft_median_ms,36.7,ms,,5,"streaming, 64 tok",s01_smoke_20261203T202150
+invalid_json_rate_guided,0.0,fraction,0,10,response_format json_schema,s01_smoke_20261203T202150
+invalid_json_rate_unguided,0.0,fraction,0,10,prompt-only JSON,s01_smoke_20261203T202150
+think_tag_rate,0.0,fraction,0,20,enable_thinking=false,s01_smoke_20261203T202150
+peak_gpu_memory_mib,28651,MiB,,,whole smoke incl. server,s01_smoke_20261203T202150

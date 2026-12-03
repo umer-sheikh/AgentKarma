@@ -1,0 +1,3 @@
+toy_1 ok {'answer': 'Norway', 'supporting_facts': [{'title': 'Lina Marsh', 'sent_id': 1}], 'verdict': 'accept', 'issue': ''} 8733.2
+toy_2 ok {'answer': 'Arden Bridge', 'supporting_facts': [{'title': 'Arden Bridge', 'sent_id': 1}, {'title': 'Collis Tower', 'sent_id': 1}], 'verdict': 'accept', 'issue': ''} 11373.6
+toy_3 ok {'answer': 'cello', 'supporting_facts': [{'title': 'Tomas Reyes', 'sent_id': 1}], 'verdict': 'accept', 'issue': ''} 9701.4
