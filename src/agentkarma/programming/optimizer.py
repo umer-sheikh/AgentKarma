@@ -222,6 +222,8 @@ class Optimizer:
                 break
             self.ledger.advance_episode()
             ws = Workspace(self.live_dir)
+            # snapshot parent identity now: after a commit, ws.root holds the child and would report child versions
+            self._parent = (ws.network_version(), ws.component_versions())
             batch = self.stream[cursor: cursor + self.cfg.batch_size]
             cursor += len(batch)
             runs = await self._run_many(ws, batch)
@@ -344,7 +346,8 @@ class Optimizer:
                 return self._primary(self.ev.score(self.bench.name, split, tid, self.bench.to_prediction(task, final)))
 
             ph = ProbeHarness(original=r, workspace=ws, task=task, provider=self.worker, settings=self.settings, score_fn=score,
-                              tool_state_factory=self.bench.tool_state_factory(task), base_seed=self.cfg.seed * 100)
+                              tool_state_factory=self.bench.tool_state_factory(task), base_seed=self.cfg.seed * 100,
+                              tools=self.bench.tool_registry())
             recs = await ph.probe(op, repetitions=1)
             self.costs["probe_replays"] += len(recs)
             for rec in recs:
@@ -358,14 +361,14 @@ class Optimizer:
         return float(np.mean(deltas)) if deltas else None
 
     def _attempt(self, ws, targets, outcome, uplift, regression, reason, chash, row, patch=None) -> None:
-        versions = ws.component_versions()
+        parent_version, versions = self._parent
         tg = [t for t in targets if t in versions]
         self.ledger.record_patch_attempt(targets=tg, operator=(patch.operator if patch else "unknown"), family=self.cfg.family,
                                          uplift=uplift, healthy_regression=regression, outcome=outcome, reason=reason,
-                                         parent_version=ws.network_version(), candidate_hash=chash, versions=versions,
+                                         parent_version=parent_version, candidate_hash=chash, versions=versions,
                                          body={"episode": row.get("episode"), "ops": [o.model_dump() for o in patch.ops] if patch else []})
         with open(self.out / "patch_attempts.jsonl", "a") as f:
-            f.write(json.dumps({"attempt_episode": row.get("episode"), "parent": ws.network_version(), "targets": targets,
+            f.write(json.dumps({"attempt_episode": row.get("episode"), "parent": parent_version, "targets": targets,
                                 "operator": patch.operator if patch else None, "outcome": outcome, "uplift": uplift,
                                 "healthy_regression": regression, "reason": reason, "candidate_hash": chash,
                                 "ops": [o.model_dump() for o in patch.ops] if patch else None,

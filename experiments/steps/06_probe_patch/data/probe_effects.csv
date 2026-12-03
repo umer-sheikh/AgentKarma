@@ -1,0 +1,7 @@
+variant_kind,condition,op,n_replays,mean_success,ci_low,ci_high,mean_delta_vs_matched_noop,delta_ci_low,delta_ci_high,live_calls,live_tokens,replayed_calls,prefix_identical,hash_mismatch_calls
+serialization_fault,0,noop,8,0.5,0.0,1.0,,,,19,23484,80,True,0
+serialization_fault,A,restore_pack_size_on_stock_contract,8,1.0,1.0,1.0,0.5,0.0,1.0,16,18724,80,True,0
+serialization_fault,AB,restore_pack_size_on_stock_contract+neutral_integrator_wording,8,1.0,1.0,1.0,0.5,0.0,1.0,16,18731,80,True,0
+serialization_fault,B,neutral_integrator_wording,8,0.25,0.0,0.75,-0.25,-0.75,0.0,17,21477,80,True,0
+truncation_fault,intervention,raise_integrator_row_budget,8,1.0,1.0,1.0,0.5,0.0,1.0,16,18724,80,True,0
+truncation_fault,noop,noop,8,0.5,0.0,1.0,,,,20,14704,80,True,0

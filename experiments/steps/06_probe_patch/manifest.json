@@ -1,0 +1,43 @@
+{
+  "artifacts": [
+    "data/",
+    "data_INVALID_replay_without_tools/",
+    "logs/",
+    "../../../artifacts/ledgers/step06_probes.sqlite"
+  ],
+  "claude_usd": 0.0,
+  "config_sha256": {
+    "scripts/experiments/probe_demo.py": "825cd3cfb0e57f59f8debdc8e5f737d8466995470178c7807f5c6184e88841b6",
+    "src/agentkarma/programming/guard.py": "ccfbe810e48f0483e92a3e491f931cb3e2d3045efc9704082668057e6db69103",
+    "src/agentkarma/programming/sandbox.py": "61897a3f9b4db7415a7b378e3841c216f42cacce783ac01f718aae16a63ea7ff"
+  },
+  "created_utc": "2026-12-03T22:28:28.247302+00:00",
+  "data_sha256": {
+    "experiments/steps/06_probe_patch/data/interaction.csv": "f6fe95a9e3bc9c36e99f265421777dd3e9537711265bf171cfced1baa8fdeda7",
+    "experiments/steps/06_probe_patch/data/probe_effects.csv": "a7171b909f0a0fe551d8264934f3f9fa486a789bd1e0b852e11a3bc94e942b62",
+    "experiments/steps/06_probe_patch/data/probe_meta.json": "1746c6853fbb648678a5115afd34db980a60aa9455c3a9d328bfaaaa53eb21ae",
+    "experiments/steps/06_probe_patch/data/probe_records.jsonl": "50d02ead1c18aad190e6d07ff8360bb2a273490700c4563ba7b2a23410b99b94"
+  },
+  "git": {
+    "commit": "7d4575df86591d3f61720b920596b2548f046988",
+    "dirty": true,
+    "dirty_diff_sha256": "b2ba4f136c6463d053d6236a713ff4242bcc236f06596f12f78e87a40b0c3b57"
+  },
+  "run_ids": [
+    "s06_probe (valid, data/)",
+    "s06_probe INVALID (data_INVALID_replay_without_tools/)"
+  ],
+  "seeds": {
+    "K": 2,
+    "original": 11,
+    "probe_base": 2000
+  },
+  "status": "PASS",
+  "step": "06_probe_patch",
+  "worlds": [
+    "dev_w000",
+    "dev_w001",
+    "dev_w002",
+    "dev_w003"
+  ]
+}

@@ -81,7 +81,7 @@ def test_end_to_end_accepts_targeted_repair(tmp_path):
     assert eps[1]["batch_mean"] == 1.0 and eps[1]["outcome"] == "no_failures_in_batch"
     assert summary["final_version"] != parent and summary["status"] == "completed"
     att = [json.loads(x) for x in (out / "patch_attempts.jsonl").read_text().splitlines()]
-    assert att[0]["outcome"] == "accepted"
+    assert att[0]["outcome"] == "accepted" and att[0]["parent"] == parent  # parent is the pre-commit version
     st = led.stats()
     assert any(k[5] == "patch_uplift" for k in st) and any(k[5] == "repair_uplift" for k in st)
     # incident interface reset is not needed here (edge patch); the patched edge got a new version key

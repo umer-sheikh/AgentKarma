@@ -70,4 +70,8 @@ def priorities(ledger: Ledger, spec: NetworkSpec, versions: dict[str, str], fami
                     "mu_source": source, "L": L, "cost": c, "n_tasks": n_tasks, "n_negative": n_neg,
                     "provisional_mean": prov_m, "provisional_n": prov_n,
                     "display_karma": round(100 * prov_m) if prov_m is not None else None})
-    return sorted(out, key=lambda r: (-r["priority"], r["component_id"]))
+    # ties (common under the cold-start prior) are broken by stronger harm evidence (more negative provisional
+    # mean), then by id; magnitude is only a tie-breaker, not a multiplier (no double counting of harm) - D024
+    return sorted(out, key=lambda r: (-round(r["priority"], 12),
+                                      r["provisional_mean"] if r["provisional_mean"] is not None else 0.0,
+                                      r["component_id"]))

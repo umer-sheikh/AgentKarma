@@ -1,0 +1,9 @@
+task_id,probe_id,replicate,R0,RA,RB,RAB,J,patch_A,patch_B
+v9d30f5__dev_w002,pair-0b28768420,0,0.0,1.0,0.0,1.0,0.0,restore_pack_size_on_stock_contract,neutral_integrator_wording
+v9d30f5__dev_w002,pair-0b28768420,1,0.0,1.0,0.0,1.0,0.0,restore_pack_size_on_stock_contract,neutral_integrator_wording
+v9d30f5__dev_w001,pair-436921de4c,0,0.0,1.0,0.0,1.0,0.0,restore_pack_size_on_stock_contract,neutral_integrator_wording
+v9d30f5__dev_w001,pair-436921de4c,1,0.0,1.0,0.0,1.0,0.0,restore_pack_size_on_stock_contract,neutral_integrator_wording
+v9d30f5__dev_w003,pair-5d6af2936c,0,1.0,1.0,1.0,1.0,0.0,restore_pack_size_on_stock_contract,neutral_integrator_wording
+v9d30f5__dev_w003,pair-5d6af2936c,1,1.0,1.0,1.0,1.0,0.0,restore_pack_size_on_stock_contract,neutral_integrator_wording
+v9d30f5__dev_w000,pair-d924f48c8c,0,1.0,1.0,0.0,1.0,1.0,restore_pack_size_on_stock_contract,neutral_integrator_wording
+v9d30f5__dev_w000,pair-d924f48c8c,1,1.0,1.0,0.0,1.0,1.0,restore_pack_size_on_stock_contract,neutral_integrator_wording

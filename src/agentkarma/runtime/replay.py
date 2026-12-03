@@ -34,6 +34,7 @@ from agentkarma.runtime.registry import HarnessExecutor, NetworkSpec, Workspace
 from agentkarma.runtime.scheduler import Scheduler, TaskRun
 from agentkarma.runtime.schemas import TaskContext, TraceEvent
 from agentkarma.runtime.session import make_context
+from agentkarma.runtime.tools import ToolRegistry
 from agentkarma.runtime.trace import PayloadStore
 from agentkarma.utils import canonical_json, sha256_obj, sha256_text
 
@@ -164,9 +165,13 @@ async def replay(original: TaskRun, workspace: Workspace, task: TaskContext, pro
                  overrides: dict[tuple[str, int], dict] | None = None,
                  tool_state_factory: Callable[[], Any] | None = None, memory_init: dict | None = None,
                  harness: HarnessExecutor | None = None, run_id: str | None = None,
-                 store: PayloadStore | None = None) -> ReplayResult:
+                 store: PayloadStore | None = None, tools: ToolRegistry | None = None) -> ReplayResult:
+    used = {e.info.get("tool") for e in original.trace.events if e.kind == "tool_call"}
+    missing = sorted(t for t in used if t and (tools is None or t not in tools.tools))
+    if missing:
+        raise ValueError(f"replay needs the original tool registry; missing tools {missing}")
     rp = ReplayProvider(provider, recording_from_run(original), live_agents)
-    rt = make_context(workspace, rp, run_id=run_id or f"replay-{uuid.uuid4().hex[:8]}", harness=harness,
+    rt = make_context(workspace, rp, run_id=run_id or f"replay-{uuid.uuid4().hex[:8]}", harness=harness, tools=tools,
                       settings=settings, store=store or original.trace.store,
                       tool_state=tool_state_factory() if tool_state_factory else None, memory=memory_init,
                       overrides=overrides or {})
@@ -279,6 +284,7 @@ class ProbeHarness:
     harness_factory: Callable[[Workspace], HarnessExecutor] = field(default=None)  # type: ignore[assignment]
     # default: SandboxedHarness for every probe workspace (patched code never runs in-process)
     base_seed: int = 1000
+    tools: ToolRegistry | None = None  # the benchmark's tool registry (required if the original run used tools)
 
     def live_set(self, ops: list[ProbeOp]) -> tuple[set[str], list[str]]:
         comps: set[str] = set()
@@ -314,7 +320,7 @@ class ProbeHarness:
         try:
             return await replay(self.original, ws, self.task, self.provider, live_agents=live, settings=settings,
                                 overrides=op.override_map() if op else None, tool_state_factory=self.tool_state_factory,
-                                memory_init=self.memory_init, harness=h)
+                                memory_init=self.memory_init, harness=h, tools=self.tools)
         finally:
             h.close()
             if m:

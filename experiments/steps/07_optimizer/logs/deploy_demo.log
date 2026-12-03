@@ -1,0 +1,12 @@
+{
+ "run_id": "E0deploydemo__frozen__ckpt_02ce6f08984a046d__dev__s11__e31b4983b43f",
+ "official": {
+  "success": 0.9166666666666666,
+  "feasible": 0.9166666666666666,
+  "valid_record": 0.9166666666666666,
+  "proof_ok": 0.9166666666666666,
+  "cost_correct": 0.9166666666666666
+ },
+ "n": 12,
+ "non_ok": 1
+}

@@ -137,3 +137,19 @@ def test_priority_orders_recurrent_harm_with_uplift_first(tmp_path):
     pr = priorities(led, ws.spec, vers, "f")
     assert pr[0]["component_id"] == "edge:a->join" and pr[0]["n_negative"] == 4
     assert all(r["mu_source"] == "prior" for r in pr)
+
+
+def test_priority_tie_broken_by_stronger_harm(tmp_path):
+    from tests_support import toy_spec_dir
+
+    from agentkarma.programming.selection import priorities
+    from agentkarma.runtime.registry import Workspace
+
+    ws = Workspace(toy_spec_dir(tmp_path))
+    vers = ws.component_versions()
+    led = L(tmp_path)
+    for t in range(3):  # agent:join and edge:a->join both always blamed; same F, L, cost
+        rec(led, f"t{t}", [vote("agent:join", -0.3, ver=vers["agent:join"]), vote("edge:a->join", -0.9, ver=vers["edge:a->join"])],
+            parts=vers)
+    pr = priorities(led, ws.spec, vers, "f")
+    assert pr[0]["priority"] == pytest.approx(pr[1]["priority"]) and pr[0]["component_id"] == "edge:a->join"

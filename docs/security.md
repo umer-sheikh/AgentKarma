@@ -22,14 +22,28 @@
 - Locked/test splits are not reachable from the optimizer: no test scorer in its tool list. The
   evaluation CLI never instantiates the Anthropic provider.
 
-## Patch execution (implemented in step 06)
-- Model-written harness code is never imported into the host process. Harness functions are invoked by
-  name over a JSON pipe in a subprocess started with `unshare -rnm` (no network namespace interfaces,
-  private mount namespace). The subprocess has:
-  - tmpfs over `benchmark_private/`, `~/.ssh`, the repo root and other private paths;
-  - the candidate workspace copied read-only;
-  - empty environment (no credentials);
-  - CPU/memory/time rlimits.
-- Static guard (AST/allowlist) rejects path traversal, evaluator/benchmark/provider edits, network or
-  subprocess imports, secret access and unbounded loops. It is defense-in-depth, not the isolation boundary.
+## Patch execution (implemented and tested in step 06)
+- Model-written harness code is never imported into the host process. `programming/sandbox.py` copies the
+  candidate workspace to `/tmp/ak_sandbox_<uid>/ws_*` and serves its functions from
+  `harness_server.py` (stdlib only) over a JSON pipe, started with `unshare -rnm`. The namespace has:
+  - **no network** (fresh net namespace);
+  - **tmpfs over** the repo, `~/Downloads` (other projects' `.env` files), `~/.ssh`, `~/.claude`,
+    `~/.config`, `~/.cache` and `/l/users/<user>` (models, data);
+  - an empty environment (no credentials; HOME = sandbox dir);
+  - RLIMIT_AS 1 GB, RLIMIT_CPU 120 s, 64 open files, 10 MB max file size;
+  - a per-call wall-clock timeout (default 10 s) after which the process is killed.
+- An adversarial test (`tests/unit/test_sandbox_patch.py`) runs a deliberately malicious harness with the
+  guard bypassed. It cannot read `.env`, HotpotQA locked gold, `~/.ssh/id_rsa`, another project's `.env`
+  or the model directory, cannot connect out, cannot write into the repo, sees no credential variables, and
+  an infinite loop is killed by the timeout.
+- All probe replays, optimizer runs and frozen-checkpoint evaluations use the sandboxed executor.
+  `InProcessHarness` is reserved for engineer-written reference code and unit tests.
+- The static guard (`programming/guard.py`) is defense in depth: editable-file allowlist, no path traversal,
+  stdlib import allowlist, forbidden builtins/dunders/`while`/`global`, frozen topology, tools, budgets
+  and call caps, and rejection of record-id-like literals (hard-coded answers).
 - Podman/Docker were not usable on this node (decision D006).
+
+## Deployment
+- `evaluation/deploy.py` (`agentkarma evaluate --no-critic`) never imports the Anthropic provider or SDK
+  (tested in a fresh interpreter) and asserts this before and after evaluation. Only this path may create
+  an evaluator client with access to the locked split.

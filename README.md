@@ -56,7 +56,10 @@ cp .env.example .env && chmod 600 .env      # add ANTHROPIC_API_KEY; never commi
 | `agentkarma run --method static\|single --benchmark hotpotqa\|repairbench --split <non-locked> --seed 11 [--variant v…]` | implemented (steps 03–04); refuses `locked` |
 | `agentkarma diagnose --run-id RUN [--dry-run]` | implemented (step 05): offline critic over saved dev traces → ledger; cost estimate in dry run |
 | `agentkarma ledger --ledger DB --workspace WS --family F` | implemented (step 05): components sorted by repair priority |
-| `optimize, freeze, matrix, evaluate, report` | planned (steps 07–15) |
+| `agentkarma optimize --method agentkarma\|lowest_karma\|random\|trace_only\|raw_history --benchmark repairbench --variant v… [--dry-run]` | implemented (step 07) |
+| `agentkarma matrix --config configs/experiments/pilot.yaml --dry-run` | implemented (step 07): worst-case runs/calls/USD |
+| `agentkarma freeze --opt-run RUN` / `agentkarma evaluate --checkpoint ID --split … --no-critic` | implemented (step 07): Claude-free frozen deployment in the sandbox |
+| `report` | planned (step 15) |
 
 ## Serve the frozen worker
 
@@ -105,4 +108,6 @@ Each step has a git tag `stepNN-pass` once its acceptance gate is met.
 | 03 public benchmarks | PASS (HotpotQA) / MARBLE deferred | official scorer, isolated evaluator, hashed splits; pilot B0 joint F1 0.419 vs B1 0.448 (n=50, n.s.) ([report](experiments/steps/03_public_benchmarks/REPORT.md)) |
 | 04 AgentRepairBench (inventory pilot) | PASS | 5 opaque variants × 30 worlds; healthy 0.83 vs planted faults 0.00–0.42 on dev ([report](experiments/steps/04_controlled_benchmark/REPORT.md), [card](docs/benchmark_card.md)) |
 | 05 critic + ledger | PASS | 36/36 valid critic responses, 0/218 votes rejected; edge fault Hit@1 3/3; no blame on healthy; latent faults invisible to single-trace critique ([report](experiments/steps/05_critic_ledger/REPORT.md)) |
-| 06–15 | NOT RUN | |
+| 06 probes + sandbox | PASS | namespace sandbox (adversarial test), typed patch guard, rollback; real matched probes: feasible edge/context repairs Δ=+0.5, a "neutral" edit Δ=−0.25 ([report](experiments/steps/06_probe_patch/REPORT.md)) |
+| 07 optimizer | PASS | real loop recovered a planted edge fault with the reference-equal 1-line patch (panel 0.00→0.83), frozen Claude-free deployment ([report](experiments/steps/07_optimizer/REPORT.md)) |
+| 08–15 | NOT RUN | step 08 pilot requires budget approval |

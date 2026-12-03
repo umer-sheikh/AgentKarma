@@ -191,3 +191,25 @@ def test_stochastic_noop_repetitions_are_not_cached(toy_ws):
     assert len(set(noop_scores)) == 2  # seeded noise makes no-op replays genuinely vary
     # common random numbers: identical inputs + same seed -> same sample in both arms
     assert all(x.delta == 0.0 for x in recs if x.condition == "intervention")
+
+
+def test_replay_with_tools_reuses_recordings_and_requires_registry(toy_ws):
+    from agentkarma.providers.mock import MockProvider
+    from agentkarma.runtime.tools import Tool
+
+    def reg():
+        r = ToolRegistry()
+        r.register(Tool("lookup", "look up", {"type": "object", "properties": {"k": {"type": "string"}}, "required": ["k"]},
+                        lambda st, k: {"v": st["kv"][k]}))
+        return r
+
+    script = {"planner": [{"plan": "p", "route_b": True}],
+              "a": [{"action": "tool", "tool": "lookup", "args": {"k": "x"}}, {"action": "final", "output": {"value": 7, "unit": "m"}}],
+              "b": [{"value": 3}], "join": [{"total": 10}], "final": [{"answer": 10, "verdict": "accept"}]}
+    r = asyncio.run(run_task(toy_ws, MockProvider(script), TASK, tools=reg(), tool_state={"kv": {"x": 7}}, settings=SET))
+    with pytest.raises(ValueError, match="tool registry"):
+        asyncio.run(replay(r, Workspace(toy_ws), TASK, MockProvider({}), live_agents=set(), settings=SET))
+    rr = asyncio.run(replay(r, Workspace(toy_ws), TASK, MockProvider({}), live_agents=set(), settings=SET, tools=reg(),
+                            tool_state_factory=lambda: {"kv": {"x": 7}}))
+    assert rr.provider_stats["hash_mismatch"] == 0 and rr.provider_stats["live_calls"] == 0
+    assert rr.first_divergence == len(r.trace.events) and rr.run.final_output == {"answer": 10, "verdict": "accept"}
