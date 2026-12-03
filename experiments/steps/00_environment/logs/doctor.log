@@ -1,0 +1,6 @@
+doctor: 1 GPU(s): NVIDIA RTX 5000 Ada Generation 32760MiB
+doctor: python 3.10.19, vllm 0.13.0, torch 2.9.0+cu128, cuda_available=True
+doctor: sandbox network_blocked=True podman_usable=False
+doctor: credentials {'ANTHROPIC_API_KEY': 'present', 'OPENAI_API_KEY': 'absent', 'OPENROUTER_API_KEY': 'absent', 'HF_TOKEN': 'absent'}
+doctor: budget controls {'ALLOW_REAL_CLAUDE': '0', 'OPT_MAX_USD': '0', 'global_cap_usd_config': 100.0}
+doctor: wrote experiments/steps/00_environment/manifest.json

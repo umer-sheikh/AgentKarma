@@ -1,0 +1,106 @@
+{
+  "budget_controls": {
+    "ALLOW_REAL_CLAUDE": "0",
+    "OPT_MAX_USD": "0",
+    "global_cap_usd_config": 100.0
+  },
+  "created_utc": "2026-12-03T20:10:10.636764+00:00",
+  "credentials": {
+    "ANTHROPIC_API_KEY": "present",
+    "HF_TOKEN": "absent",
+    "OPENAI_API_KEY": "absent",
+    "OPENROUTER_API_KEY": "absent"
+  },
+  "git": {
+    "commit": "6198d3f11c427fa58931eda9553007183b3c2dfb",
+    "dirty": true,
+    "dirty_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "gpu": {
+    "cuda_visible_devices": "0",
+    "gpus": [
+      {
+        "compute_capability": "8.9",
+        "driver": "570.195.03",
+        "index": 0,
+        "memory_total_mib": 32760,
+        "memory_used_mib": 201,
+        "name": "NVIDIA RTX 5000 Ada Generation"
+      }
+    ],
+    "running_compute_apps": "",
+    "slurm": {
+      "SLURM_CPUS_ON_NODE": "12",
+      "SLURM_GPUS_ON_NODE": "1",
+      "SLURM_JOB_ID": "350514",
+      "SLURM_JOB_NODELIST": "ws-l2-003",
+      "SLURM_MEM_PER_NODE": "54272"
+    }
+  },
+  "host": {
+    "cpu_affinity": 12,
+    "cpu_count_os": 48,
+    "disks": {
+      "/home/muhammad.sheikh/Downloads/Phd/ml8502_project/AgentKarma": {
+        "free_gb": 280181.7,
+        "total_gb": 529228.7
+      },
+      "/l/users/muhammad.sheikh": {
+        "free_gb": 245803.2,
+        "total_gb": 540020.7
+      },
+      "/tmp": {
+        "free_gb": 1947.4,
+        "total_gb": 1963.3
+      }
+    },
+    "hostname": "ws-l2-003",
+    "kernel": "6.12.115-ql-generic-14-24",
+    "l_quota_raw": "Disk quotas for usr muhammad.sheikh (uid 2729):\n     Filesystem  kbytes  bquota  blimit  bgrace   files  iquota  ilimit  igrace \n             /l 124905084 3221225472 3382286745       -   45904   50000   52500       -",
+    "mem_total_gb": 263.2,
+    "os": "Ubuntu 24.04.5 LTS"
+  },
+  "kind": "doctor",
+  "python": {
+    "cuda": {
+      "cuda_available": true,
+      "device_count": 1,
+      "torch_cuda": "12.8"
+    },
+    "executable": "/home/muhammad.sheikh/Downloads/Phd/ml8502_project/AgentKarma/.venv/bin/python",
+    "packages": {
+      "anthropic": "0.71.0",
+      "datasets": "4.1.1",
+      "huggingface_hub": "0.36.2",
+      "matplotlib": "3.10.9",
+      "networkx": "3.4.2",
+      "numpy": "2.2.6",
+      "openai": "2.15.0",
+      "pandas": "2.3.3",
+      "pyarrow": "25.0.1",
+      "pydantic": "2.12.5",
+      "pytest": "9.2.0",
+      "ruff": "unknown",
+      "scipy": "1.15.3",
+      "torch": "2.9.0+cu128",
+      "transformers": "4.57.6",
+      "vllm": "0.13.0"
+    },
+    "version": "3.10.19"
+  },
+  "requirements_lock_sha256": "d9c8cc87ab67717053cd80b79c767c3843c3c0e31a7f94d1469a27fa521fbac9",
+  "sandbox": {
+    "network_blocked": true,
+    "podman_error": "Failed to obtain podman configuration: lstat /run/user/2729: no such file or directory",
+    "podman_usable": false,
+    "unshare_rnm": "NET_BLOCKED"
+  },
+  "worker_config": {
+    "QWEN_BASE_URL": "http://127.0.0.1:8000/v1",
+    "QWEN_MODEL": "Qwen/Qwen3-8B",
+    "QWEN_REVISION": "b968826d9c46dd6066d109eabc6255188de91218",
+    "WORKER_MAX_CONTEXT": "8192",
+    "WORKER_MAX_OUTPUT": "768",
+    "WORKER_TEMPERATURE": "0.2"
+  }
+}
