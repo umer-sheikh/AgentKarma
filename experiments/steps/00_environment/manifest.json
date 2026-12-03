@@ -4,7 +4,7 @@
     "OPT_MAX_USD": "0",
     "global_cap_usd_config": 100.0
   },
-  "created_utc": "2026-12-03T20:10:10.636764+00:00",
+  "created_utc": "2026-12-03T20:25:07.079371+00:00",
   "credentials": {
     "ANTHROPIC_API_KEY": "present",
     "HF_TOKEN": "absent",
@@ -12,9 +12,9 @@
     "OPENROUTER_API_KEY": "absent"
   },
   "git": {
-    "commit": "6198d3f11c427fa58931eda9553007183b3c2dfb",
+    "commit": "3654f8b51b4079b2b7560a324e447bd8e1599dbb",
     "dirty": true,
-    "dirty_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    "dirty_diff_sha256": "64a80a0bbeb2a549eb466d81a29c5b7b85340d6560135a96a6f2479429a067ad"
   },
   "gpu": {
     "cuda_visible_devices": "0",
@@ -24,11 +24,11 @@
         "driver": "570.195.03",
         "index": 0,
         "memory_total_mib": 32760,
-        "memory_used_mib": 201,
+        "memory_used_mib": 28651,
         "name": "NVIDIA RTX 5000 Ada Generation"
       }
     ],
-    "running_compute_apps": "",
+    "running_compute_apps": "3239086, VLLM::EngineCore, 28456 MiB",
     "slurm": {
       "SLURM_CPUS_ON_NODE": "12",
       "SLURM_GPUS_ON_NODE": "1",
@@ -42,11 +42,11 @@
     "cpu_count_os": 48,
     "disks": {
       "/home/muhammad.sheikh/Downloads/Phd/ml8502_project/AgentKarma": {
-        "free_gb": 280181.7,
+        "free_gb": 280177.1,
         "total_gb": 529228.7
       },
       "/l/users/muhammad.sheikh": {
-        "free_gb": 245803.2,
+        "free_gb": 245698.6,
         "total_gb": 540020.7
       },
       "/tmp": {
@@ -56,7 +56,7 @@
     },
     "hostname": "ws-l2-003",
     "kernel": "6.12.115-ql-generic-14-24",
-    "l_quota_raw": "Disk quotas for usr muhammad.sheikh (uid 2729):\n     Filesystem  kbytes  bquota  blimit  bgrace   files  iquota  ilimit  igrace \n             /l 124905084 3221225472 3382286745       -   45904   50000   52500       -",
+    "l_quota_raw": "Disk quotas for usr muhammad.sheikh (uid 2729):\n     Filesystem  kbytes  bquota  blimit  bgrace   files  iquota  ilimit  igrace \n             /l 137714060 3221225472 3382286745       -   45908   50000   52500       -",
     "mem_total_gb": 263.2,
     "os": "Ubuntu 24.04.5 LTS"
   },
@@ -69,7 +69,7 @@
     },
     "executable": "/home/muhammad.sheikh/Downloads/Phd/ml8502_project/AgentKarma/.venv/bin/python",
     "packages": {
-      "anthropic": "0.71.0",
+      "anthropic": "0.125.0",
       "datasets": "4.1.1",
       "huggingface_hub": "0.36.2",
       "matplotlib": "3.10.9",
@@ -88,7 +88,7 @@
     },
     "version": "3.10.19"
   },
-  "requirements_lock_sha256": "d9c8cc87ab67717053cd80b79c767c3843c3c0e31a7f94d1469a27fa521fbac9",
+  "requirements_lock_sha256": "7bc0f625e1cbe50299b11c07f7c3461e7eb1d5a0e9b421a28f06af6a8f8936bc",
   "sandbox": {
     "network_blocked": true,
     "podman_error": "Failed to obtain podman configuration: lstat /run/user/2729: no such file or directory",
