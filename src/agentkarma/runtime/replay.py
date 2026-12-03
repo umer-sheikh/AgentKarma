@@ -30,7 +30,7 @@ import networkx as nx
 from pydantic import BaseModel, Field
 
 from agentkarma.providers.base import GenerationSettings, ModelProvider, ModelResponse, settings_hash
-from agentkarma.runtime.registry import HarnessExecutor, InProcessHarness, NetworkSpec, Workspace
+from agentkarma.runtime.registry import HarnessExecutor, NetworkSpec, Workspace
 from agentkarma.runtime.scheduler import Scheduler, TaskRun
 from agentkarma.runtime.schemas import TaskContext, TraceEvent
 from agentkarma.runtime.session import make_context
@@ -276,7 +276,8 @@ class ProbeHarness:
     score_fn: Callable[[dict | None], float]
     tool_state_factory: Callable[[], Any] | None = None
     memory_init: dict | None = None
-    harness_factory: Callable[[Workspace], HarnessExecutor] = field(default=InProcessHarness)
+    harness_factory: Callable[[Workspace], HarnessExecutor] = field(default=None)  # type: ignore[assignment]
+    # default: SandboxedHarness for every probe workspace (patched code never runs in-process)
     base_seed: int = 1000
 
     def live_set(self, ops: list[ProbeOp]) -> tuple[set[str], list[str]]:
@@ -304,7 +305,12 @@ class ProbeHarness:
         else:
             m = Materialized(self.workspace, op)
             ws = m.workspace
-        h = self.harness_factory(ws)
+        if self.harness_factory is None:
+            from agentkarma.programming.sandbox import SandboxedHarness
+
+            h: HarnessExecutor = SandboxedHarness(ws)
+        else:
+            h = self.harness_factory(ws)
         try:
             return await replay(self.original, ws, self.task, self.provider, live_agents=live, settings=settings,
                                 overrides=op.override_map() if op else None, tool_state_factory=self.tool_state_factory,
