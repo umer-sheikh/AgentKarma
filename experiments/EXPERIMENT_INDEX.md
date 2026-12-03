@@ -1,0 +1,26 @@
+# Experiment index — AgentKarma
+
+All steps start as NOT RUN. Update only with actual run evidence. The folders contain instructions and blank report templates; no implementation or results are present.
+
+| Step | Experiment | Status | Report | Run IDs / notes |
+|---|---|---|---|---|
+| 00_environment | E0 | NOT RUN | [Report](steps/00_environment/REPORT.md) | TBD |
+| 01_runtime | E0 | NOT RUN | [Report](steps/01_runtime/REPORT.md) | TBD |
+| 02_trace_replay | E0 | NOT RUN | [Report](steps/02_trace_replay/REPORT.md) | TBD |
+| 03_public_benchmarks | E0 | NOT RUN | [Report](steps/03_public_benchmarks/REPORT.md) | TBD |
+| 04_controlled_benchmark | E0 | NOT RUN | [Report](steps/04_controlled_benchmark/REPORT.md) | TBD |
+| 05_critic_ledger | E0/E1 | NOT RUN | [Report](steps/05_critic_ledger/REPORT.md) | TBD |
+| 06_probe_patch | E0/E5 | NOT RUN | [Report](steps/06_probe_patch/REPORT.md) | TBD |
+| 07_optimizer | E0 | NOT RUN | [Report](steps/07_optimizer/REPORT.md) | TBD |
+| 08_pilot_protocol | E0 | NOT RUN | [Report](steps/08_pilot_protocol/REPORT.md) | TBD |
+| 09_baselines | E1–E4 | NOT RUN | [Report](steps/09_baselines/REPORT.md) | TBD |
+| 10_controlled_main | E1/E2 | NOT RUN | [Report](steps/10_controlled_main/REPORT.md) | TBD |
+| 11_natural_main | E3 | NOT RUN | [Report](steps/11_natural_main/REPORT.md) | TBD |
+| 12_ablations_interaction | E4/E5/E6 | NOT RUN | [Report](steps/12_ablations_interaction/REPORT.md) | TBD |
+| 13_transfer_scaling | E7/E8 | NOT RUN | [Report](steps/13_transfer_scaling/REPORT.md) | TBD |
+| 14_reliability_cases | E9 | NOT RUN | [Report](steps/14_reliability_cases/REPORT.md) | TBD |
+| 15_paper_assets | E1–E9 | NOT RUN | [Report](steps/15_paper_assets/REPORT.md) | TBD |
+
+## Protocol changes
+
+Record any change before locked evaluation, with reason, version and affected runs.
