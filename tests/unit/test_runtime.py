@@ -200,3 +200,14 @@ def test_extract_json(text, expected):
 def test_extract_json_failure():
     with pytest.raises(ValueError):
         extract_json("no json here")
+
+
+def test_constant_dependency_changes_only_users(toy_ws):
+    h = toy_ws / "harness.py"
+    h.write_text(h.read_text().replace("import json\n", "import json\n\nFIELDS = ['value', 'unit']\n", 1).replace(
+        'return {"value": payload.get("value"), "unit": payload.get("unit", "?")}',
+        "return {k: payload.get(k, '?') for k in FIELDS}"))
+    v1 = Workspace(toy_ws).component_versions()
+    h.write_text(h.read_text().replace("FIELDS = ['value', 'unit']", "FIELDS = ['value']"))
+    v2 = Workspace(toy_ws).component_versions()
+    assert {k for k in v1 if v1[k] != v2[k]} == {"edge:a->join"}

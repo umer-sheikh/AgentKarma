@@ -32,6 +32,8 @@ class Server:
         if bench not in self._mods:
             if bench == "hotpotqa":
                 self._mods[bench] = _load("hp_score", "hotpotqa/score.py")
+            elif bench == "repairbench_inventory":
+                self._mods[bench] = _load("rb_inventory", "repairbench/inventory_world.py")
             else:
                 raise ValueError(f"unknown benchmark {bench}")
         return self._mods[bench]
@@ -41,24 +43,42 @@ class Server:
             raise PermissionError(f"split {split!r} not permitted for this evaluator client")
         key = (bench, split)
         if key not in self._gold:
-            items = json.loads((self.data_dir / bench / f"gold_{split}.json").read_text())
-            self._gold[key] = {o["_id"]: o for o in items}
+            if bench == "hotpotqa":
+                items = json.loads((self.data_dir / "hotpotqa" / f"gold_{split}.json").read_text())
+                self._gold[key] = {o["_id"]: o for o in items}
+            elif bench == "repairbench_inventory":
+                self._gold[key] = json.loads((self.data_dir / "repairbench/inventory" / f"gold_{split}.json").read_text())
+            else:
+                raise ValueError(f"unknown benchmark {bench}")
         return self._gold[key]
+
+    def score_task(self, bench, split, task_id, p):
+        gold = self.gold(bench, split)
+        if bench == "hotpotqa":
+            g = gold.get(task_id)
+            if g is None:
+                raise KeyError(f"unknown task {task_id} in {split}")
+            return self.mod(bench).score_one(p.get("answer", ""), p.get("sp"), g)
+        wid = task_id.split("__", 1)[1]
+        if wid not in gold:
+            raise KeyError(f"unknown task {task_id} in {split}")
+        return self.mod(bench).score(p, gold[wid]["world"])
 
     def handle(self, req):
         op = req.get("op", "score")
         bench, split = req["benchmark"], req["split"]
         if op == "score":
-            g = self.gold(bench, split).get(req["task_id"])
-            if g is None:
-                raise KeyError(f"unknown task {req['task_id']} in {split}")
-            p = req["prediction"]
-            return {"task_id": req["task_id"], "scores": self.mod(bench).score_one(p.get("answer", ""), p.get("sp"), g)}
+            return {"task_id": req["task_id"], "scores": self.score_task(bench, split, req["task_id"], req["prediction"])}
         if op == "official_eval":
             gold = self.gold(bench, split)
-            ids = req.get("task_ids") or sorted(gold)
-            items = [gold[i] for i in ids]
-            return {"official": self.mod(bench).official_eval(req["predictions"], items), "n": len(items)}
+            if bench == "hotpotqa":
+                ids = req.get("task_ids") or sorted(gold)
+                items = [gold[i] for i in ids]
+                return {"official": self.mod(bench).official_eval(req["predictions"], items), "n": len(items)}
+            ids = req["task_ids"]
+            rows = [self.score_task(bench, split, t, req["predictions"].get(t) or {}) for t in ids]
+            keys = ("success", "feasible", "valid_record", "proof_ok", "cost_correct")
+            return {"official": {k: sum(r[k] for r in rows) / len(rows) for k in keys}, "n": len(rows)}
         if op == "ping":
             return {"ok": True, "allowed": sorted(self.allowed)}
         raise ValueError(f"unknown op {op}")

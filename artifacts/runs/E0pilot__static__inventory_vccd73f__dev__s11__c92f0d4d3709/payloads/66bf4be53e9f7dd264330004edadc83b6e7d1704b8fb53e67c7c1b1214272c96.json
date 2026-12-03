@@ -1,0 +1,1 @@
+{"args":{"minimize_cost":true,"product_ids":["SG-417","SG-486","SG-763","SG-882"],"required_units":69,"supplier_ids":["SUP-4939","SUP-3427","SUP-5218"]},"tool":"inspect_constraints"}

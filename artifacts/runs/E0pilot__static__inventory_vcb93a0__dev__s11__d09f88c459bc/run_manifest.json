@@ -1,0 +1,58 @@
+{
+ "run_id": "E0pilot__static__inventory_vcb93a0__dev__s11__d09f88c459bc",
+ "experiment": "E0pilot",
+ "method": "static",
+ "benchmark": "repairbench_inventory",
+ "split": "dev",
+ "seed": 11,
+ "config_digest": "d09f88c459bc",
+ "network": "inventory_ordering",
+ "network_version": "sha256:6c3988325970b5f8a6446c1e6a9946c801facf6ba4a099c7fa04c0c1201a593f",
+ "component_versions": {
+  "agent:planner": "sha256:95845e876b727143dd881050b9d8ec6296171db4161e250ba191b1b0e09e4fdd",
+  "agent:retriever_a": "sha256:227112934f72c7a9dc4830ddf0f1c6d75b6c02b7e02a3c1008a3acdd79fac6d2",
+  "agent:retriever_b": "sha256:599f9cde2773d9e085a6760a46d93d59c06514c57b95327aaee428b919e3068c",
+  "agent:integrator": "sha256:71d715af1960c1a950da229a4451e8754e124bacae527d7792b1a6e208ab6385",
+  "agent:verifier_finalizer": "sha256:b0a3c2d02694e023aeb645e7054edc97aa66a7c1046cce023ee506f56790399d",
+  "edge:planner->retriever_a": "sha256:55a1e8812746c709a30465901649dfd5ececfde7e2e1cd56f2e33943dde192bb",
+  "edge:planner->retriever_b": "sha256:e8e6056ad718f5ed1888fe28b323cb4f9eae9a1fa5aacb5e78c2eb6d4f27d95d",
+  "edge:planner->integrator": "sha256:e10148696fd8e3669e8ff3cfbede8dc246a5cc44e817283d862fdd8110f9b595",
+  "edge:planner->verifier_finalizer": "sha256:c378fa2de5e057c3d8302cc15204baac0fe6baf964f042f8684b1a44157f268f",
+  "edge:retriever_a->integrator": "sha256:7ed81cb23b710c3b26936eae277cd4f8f4b12cd13686bbaf47c27503ad46e114",
+  "edge:retriever_b->integrator": "sha256:a0990f8145f9f65997051d9daf21a20ec41cda595f6f14e30b024c65e17305fd",
+  "edge:integrator->verifier_finalizer": "sha256:28e175c106949234ecec9cc7c8fbeddb70c7f44f370898678a2236ec8d045dde"
+ },
+ "worker_model": "qwen3-8b",
+ "settings": {
+  "max_output_tokens": 768,
+  "temperature": 0.2,
+  "top_p": 0.8,
+  "seed": 11,
+  "json_schema": null,
+  "stop": null,
+  "effort": null,
+  "timeout_s": 120.0,
+  "extra": {}
+ },
+ "n_tasks": 12,
+ "split_ids_sha256": "sha256:436a024b043b4f94c234e4239eecd14b233bde1e4071b68366c7485305c00e10",
+ "git": {
+  "commit": "952dc74d4a3c3581e4d7ab90a86a59b292e4a43c",
+  "dirty": true,
+  "dirty_diff_sha256": "26382ba64b6adf3f6b2ffc69b0d5b7cc7d19800b2dcc05d9f1d561946a63803f"
+ },
+ "started_utc": "2026-12-03T21:21:08.536463+00:00",
+ "status": "complete",
+ "claude_used": false,
+ "finished_utc": "2026-12-03T21:22:08.733347+00:00",
+ "wall_s_this_invocation": 60.2,
+ "resumed_tasks": 0,
+ "official": {
+  "success": 0.0,
+  "feasible": 0.5833333333333334,
+  "valid_record": 0.5833333333333334,
+  "proof_ok": 0.5833333333333334,
+  "cost_correct": 0.0
+ },
+ "evaluator_requests": 39
+}

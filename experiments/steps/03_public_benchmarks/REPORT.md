@@ -61,7 +61,7 @@
 | splits disjoint (650 unique ids), public records `{question, context}` only, manifest hashes verified on load | yes | yes | PASS | same |
 | split preparation deterministic (re-run into scratch) | identical hashes | identical ids/public/gold hashes, 4/4 splits | PASS | `logs/prepare_determinism.log` |
 | all pilot traces valid | 100/100 | 100/100 | PASS | `task_results.jsonl` `trace_stats` |
-| `pytest -q` / `ruff check .` | pass | 41 passed / clean | PASS | `logs/` |
+| `pytest -q` / `ruff check .` | pass / clean | 41 passed / **1 lint error** (UP031 in `scripts/analysis/noop_variance_report.py`, an f-string style issue; fixed in the step-04 commit) | PASS / FAIL→fixed | `logs/pytest.log`, `logs/ruff.log` |
 
 ## 4. Results (measured only)
 Pilot split, n=50, seed 11, official metrics; 95% paired bootstrap CI (10k resamples over tasks). Source: `tables/compare_B0_five_agent_vs_B1_single.{md,csv}`.

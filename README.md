@@ -52,8 +52,8 @@ cp .env.example .env && chmod 600 .env      # add ANTHROPIC_API_KEY; never commi
 | `agentkarma doctor --out experiments/steps/00_environment/manifest.json` | implemented (step 00) |
 | `agentkarma budget --stage <stage>` | implemented (step 00) |
 | `agentkarma smoke --out experiments/steps/01_runtime/smoke` | implemented (step 01): live worker latency/throughput/JSON validity + 5-agent toy run |
-| `agentkarma prepare --benchmark hotpotqa` | implemented (step 03): hashed public/private splits |
-| `agentkarma run --method static\|single --benchmark hotpotqa --split pilot --seed 11` | implemented (step 03); refuses `locked` |
+| `agentkarma prepare --benchmark hotpotqa\|repairbench` | implemented (steps 03–04): hashed public/private splits; RepairBench built by a private out-of-process generator |
+| `agentkarma run --method static\|single --benchmark hotpotqa\|repairbench --split <non-locked> --seed 11 [--variant v…]` | implemented (steps 03–04); refuses `locked` |
 | `diagnose, optimize, freeze, matrix, evaluate, report` | planned (steps 05–15) |
 
 ## Serve the frozen worker
@@ -101,4 +101,5 @@ Each step has a git tag `stepNN-pass` once its acceptance gate is met.
 | 01 runtime | PASS | typed runtime + 26 tests; live Qwen smoke; 5-agent toy run ([report](experiments/steps/01_runtime/REPORT.md)) |
 | 02 trace + replay | PASS | exact recorded replay (20/20), matched no-op + pair probes; no-op variance by snapshot point ([report](experiments/steps/02_trace_replay/REPORT.md)) |
 | 03 public benchmarks | PASS (HotpotQA) / MARBLE deferred | official scorer, isolated evaluator, hashed splits; pilot B0 joint F1 0.419 vs B1 0.448 (n=50, n.s.) ([report](experiments/steps/03_public_benchmarks/REPORT.md)) |
-| 04–15 | NOT RUN | |
+| 04 AgentRepairBench (inventory pilot) | PASS | 5 opaque variants × 30 worlds; healthy 0.83 vs planted faults 0.00–0.42 on dev ([report](experiments/steps/04_controlled_benchmark/REPORT.md), [card](docs/benchmark_card.md)) |
+| 05–15 | NOT RUN | |

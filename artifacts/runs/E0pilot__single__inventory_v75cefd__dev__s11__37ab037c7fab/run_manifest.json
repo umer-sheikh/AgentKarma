@@ -1,0 +1,46 @@
+{
+ "run_id": "E0pilot__single__inventory_v75cefd__dev__s11__37ab037c7fab",
+ "experiment": "E0pilot",
+ "method": "single",
+ "benchmark": "repairbench_inventory",
+ "split": "dev",
+ "seed": 11,
+ "config_digest": "37ab037c7fab",
+ "network": "inventory_single_agent",
+ "network_version": "sha256:99e44cd5f8a3a4a36cf8991889ac3894c7639b38a23e71d2ca40bf860f83f501",
+ "component_versions": {
+  "agent:solver": "sha256:e14d8fdeae412903e4b71e9f9f3b98bd9a96cd7a8ae9442cf2a952e39ac5e06b"
+ },
+ "worker_model": "qwen3-8b",
+ "settings": {
+  "max_output_tokens": 768,
+  "temperature": 0.2,
+  "top_p": 0.8,
+  "seed": 11,
+  "json_schema": null,
+  "stop": null,
+  "effort": null,
+  "timeout_s": 120.0,
+  "extra": {}
+ },
+ "n_tasks": 12,
+ "split_ids_sha256": "sha256:d1b278e87e138bb57e63ac86e425a68bd40d4974a0b3085ac83dc38106e9683c",
+ "git": {
+  "commit": "952dc74d4a3c3581e4d7ab90a86a59b292e4a43c",
+  "dirty": true,
+  "dirty_diff_sha256": "eb9fe52f7410a02c4862aeb0d6710d4da7ad15d1ccbe5eb5c9feb2d728355edc"
+ },
+ "started_utc": "2026-12-03T21:06:10.559551+00:00",
+ "status": "complete",
+ "claude_used": false,
+ "finished_utc": "2026-12-03T21:06:25.392406+00:00",
+ "wall_s_this_invocation": 14.8,
+ "resumed_tasks": 0,
+ "official": {
+  "success": 0.16666666666666666,
+  "feasible": 0.16666666666666666,
+  "valid_record": 0.8333333333333334,
+  "proof_ok": 0.5833333333333334
+ },
+ "evaluator_requests": 13
+}

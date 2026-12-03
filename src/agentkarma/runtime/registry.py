@@ -84,13 +84,42 @@ def _file_digest(p: Path) -> str:
 
 
 def _function_sources(path: Path) -> dict[str, str]:
-    """Top-level function sources in a harness file, via AST (no import needed)."""
+    """Source of each top-level harness function *including its dependencies*.
+
+    A function's versioned source is its own code plus, transitively, every top-level helper function
+    and module-level assignment (constants such as field lists) whose name it references. So a fault
+    planted in a shared constant changes the version of exactly the components that use it.
+    Parsed via AST (no import needed).
+    """
     src = path.read_text()
     tree = ast.parse(src)
-    out = {}
+    defs: dict[str, str] = {}
     for node in tree.body:
         if isinstance(node, ast.FunctionDef):
-            out[node.name] = ast.get_source_segment(src, node) or ""
+            defs[node.name] = ast.get_source_segment(src, node) or ""
+        elif isinstance(node, (ast.Assign, ast.AnnAssign)):
+            targets = node.targets if isinstance(node, ast.Assign) else [node.target]
+            for t in targets:
+                if isinstance(t, ast.Name):
+                    defs[t.id] = ast.get_source_segment(src, node) or ""
+
+    def names_in(code: str) -> set[str]:
+        try:
+            return {n.id for n in ast.walk(ast.parse(code)) if isinstance(n, ast.Name)}
+        except SyntaxError:
+            return set()
+
+    out = {}
+    for name, code in defs.items():
+        if not code.startswith("def "):
+            continue
+        seen, stack = {name}, [name]
+        while stack:
+            for ref in names_in(defs[stack.pop()]):
+                if ref in defs and ref not in seen:
+                    seen.add(ref)
+                    stack.append(ref)
+        out[name] = "\n\n".join(defs[n] for n in sorted(seen))
     return out
 
 

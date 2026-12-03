@@ -1,0 +1,104 @@
+{
+  "artifacts": [
+    "tables/",
+    "figures/",
+    "logs/",
+    "../../../artifacts/runs/E0pilot__static__inventory_v75cefd__dev__s11__d9a049dcd07c/",
+    "../../../artifacts/runs/E0pilot__static__inventory_v9d30f5__dev__s11__bd0deacfc884/",
+    "../../../artifacts/runs/E0pilot__static__inventory_vcb93a0__dev__s11__d09f88c459bc/",
+    "../../../artifacts/runs/E0pilot__static__inventory_vccd73f__dev__s11__670402c54d3d/",
+    "../../../artifacts/runs/E0pilot__static__inventory_vf81a81__dev__s11__e37147f7d858/",
+    "../../../artifacts/runs/E0pilot__single__inventory_v75cefd__dev__s11__37ab037c7fab/"
+  ],
+  "claude_usd": 0.0,
+  "config_sha256": {
+    "benchmark_private/repairbench/build.py": "4d93702930214ae211661c31880722a6a2198840d33cda1a8fd5c56d5241c1ec",
+    "benchmark_private/repairbench/inventory_world.py": "77d0a0a1f62fb3087d1e36937f3b21307fe3feb3b5ba14da6bda7a5aa23604cf",
+    "benchmark_private/repairbench/mutations.py": "d85b75ed6d7209edbe12b6de870828045b1aa88982d5e25856cfcb0b70880f79",
+    "benchmark_private/repairbench/reference_networks/inventory/harness.py": "c0f6d4c0b25911e679f66f0a5fae455a1a950c182657d77e559ba8f48855b148",
+    "benchmark_private/repairbench/reference_networks/inventory/network.yaml": "d0748b01c8b93f7917224c45498791d31a9caa943087f5fbfc8d719e125155ea",
+    "benchmark_private/repairbench/reference_networks/inventory/prompts/integrator.md": "02969e6f0c86c3d390baec719104baeae7f8e08730de367c421cdb9c9fd1138a",
+    "benchmark_private/repairbench/reference_networks/inventory/prompts/planner.md": "60dabddcf866effbc709ec7d87904eebeb05bf9a36d71cbdeaad0a0b1e6b2d89",
+    "benchmark_private/repairbench/reference_networks/inventory/prompts/stock.md": "be8c14c2fb9d762fc794eed8e84774ce8bd527d72c6b8742beadf58f199ec11c",
+    "benchmark_private/repairbench/reference_networks/inventory/prompts/vendor.md": "06d416950643d066b7ddbe36819ca159857b874d1b468bffe01d758fe0f8cced",
+    "benchmark_private/repairbench/reference_networks/inventory/prompts/verifier.md": "02117788fdc1535ade5049ab017c8c4e284efa32411f5060dc6d91b9ad436485",
+    "configs/networks/repairbench/single_agent/harness.py": "92eb554de1b208e69c47454f6cf7986f5f50f3b67cc744d339daf2e7a3f37d78",
+    "configs/networks/repairbench/single_agent/network.yaml": "8b02ca6fa82fb789086b04c96de1626287bb410f030dbe1282387ab8b236eac7",
+    "configs/networks/repairbench/single_agent/prompts/solver.md": "fe1870f667e1d7cce182f913d192ab9858671c0b627338a6d92f36c0f3930241",
+    "data/manifests/repairbench_inventory.json": "a39d6a861e552081b76f03f834b412fd97f0677113c9b5d212a00e4e3fed05ba",
+    "data/repairbench/inventory/variants/v75cefd/harness.py": "c0f6d4c0b25911e679f66f0a5fae455a1a950c182657d77e559ba8f48855b148",
+    "data/repairbench/inventory/variants/v75cefd/network.yaml": "d0748b01c8b93f7917224c45498791d31a9caa943087f5fbfc8d719e125155ea",
+    "data/repairbench/inventory/variants/v75cefd/prompts/integrator.md": "02969e6f0c86c3d390baec719104baeae7f8e08730de367c421cdb9c9fd1138a",
+    "data/repairbench/inventory/variants/v75cefd/prompts/planner.md": "60dabddcf866effbc709ec7d87904eebeb05bf9a36d71cbdeaad0a0b1e6b2d89",
+    "data/repairbench/inventory/variants/v75cefd/prompts/stock.md": "be8c14c2fb9d762fc794eed8e84774ce8bd527d72c6b8742beadf58f199ec11c",
+    "data/repairbench/inventory/variants/v75cefd/prompts/vendor.md": "06d416950643d066b7ddbe36819ca159857b874d1b468bffe01d758fe0f8cced",
+    "data/repairbench/inventory/variants/v75cefd/prompts/verifier.md": "02117788fdc1535ade5049ab017c8c4e284efa32411f5060dc6d91b9ad436485",
+    "data/repairbench/inventory/variants/v9d30f5/harness.py": "2e41816c3daaa59b9324fdc5773651cef445dde00bd00cc26f248ff51d2bf301",
+    "data/repairbench/inventory/variants/v9d30f5/network.yaml": "d0748b01c8b93f7917224c45498791d31a9caa943087f5fbfc8d719e125155ea",
+    "data/repairbench/inventory/variants/v9d30f5/prompts/integrator.md": "02969e6f0c86c3d390baec719104baeae7f8e08730de367c421cdb9c9fd1138a",
+    "data/repairbench/inventory/variants/v9d30f5/prompts/planner.md": "60dabddcf866effbc709ec7d87904eebeb05bf9a36d71cbdeaad0a0b1e6b2d89",
+    "data/repairbench/inventory/variants/v9d30f5/prompts/stock.md": "be8c14c2fb9d762fc794eed8e84774ce8bd527d72c6b8742beadf58f199ec11c",
+    "data/repairbench/inventory/variants/v9d30f5/prompts/vendor.md": "06d416950643d066b7ddbe36819ca159857b874d1b468bffe01d758fe0f8cced",
+    "data/repairbench/inventory/variants/v9d30f5/prompts/verifier.md": "02117788fdc1535ade5049ab017c8c4e284efa32411f5060dc6d91b9ad436485",
+    "data/repairbench/inventory/variants/vcb93a0/harness.py": "684d9673e30ca2ee07d57cc824c0101c285f068dc182b0265c67821c0a382e44",
+    "data/repairbench/inventory/variants/vcb93a0/network.yaml": "d0748b01c8b93f7917224c45498791d31a9caa943087f5fbfc8d719e125155ea",
+    "data/repairbench/inventory/variants/vcb93a0/prompts/integrator.md": "02969e6f0c86c3d390baec719104baeae7f8e08730de367c421cdb9c9fd1138a",
+    "data/repairbench/inventory/variants/vcb93a0/prompts/planner.md": "60dabddcf866effbc709ec7d87904eebeb05bf9a36d71cbdeaad0a0b1e6b2d89",
+    "data/repairbench/inventory/variants/vcb93a0/prompts/stock.md": "be8c14c2fb9d762fc794eed8e84774ce8bd527d72c6b8742beadf58f199ec11c",
+    "data/repairbench/inventory/variants/vcb93a0/prompts/vendor.md": "06d416950643d066b7ddbe36819ca159857b874d1b468bffe01d758fe0f8cced",
+    "data/repairbench/inventory/variants/vcb93a0/prompts/verifier.md": "02117788fdc1535ade5049ab017c8c4e284efa32411f5060dc6d91b9ad436485",
+    "data/repairbench/inventory/variants/vccd73f/harness.py": "c0f6d4c0b25911e679f66f0a5fae455a1a950c182657d77e559ba8f48855b148",
+    "data/repairbench/inventory/variants/vccd73f/network.yaml": "b0a8925021318125f13d9b0558cf9bf469867091a131344c420177f625db9ec4",
+    "data/repairbench/inventory/variants/vccd73f/prompts/integrator.md": "02969e6f0c86c3d390baec719104baeae7f8e08730de367c421cdb9c9fd1138a",
+    "data/repairbench/inventory/variants/vccd73f/prompts/planner.md": "60dabddcf866effbc709ec7d87904eebeb05bf9a36d71cbdeaad0a0b1e6b2d89",
+    "data/repairbench/inventory/variants/vccd73f/prompts/stock.md": "be8c14c2fb9d762fc794eed8e84774ce8bd527d72c6b8742beadf58f199ec11c",
+    "data/repairbench/inventory/variants/vccd73f/prompts/vendor.md": "06d416950643d066b7ddbe36819ca159857b874d1b468bffe01d758fe0f8cced",
+    "data/repairbench/inventory/variants/vccd73f/prompts/verifier.md": "02117788fdc1535ade5049ab017c8c4e284efa32411f5060dc6d91b9ad436485",
+    "data/repairbench/inventory/variants/vf81a81/harness.py": "4d7b4e12750342ee136f2f0b5f496f524d06616614831002169db19946f52e87",
+    "data/repairbench/inventory/variants/vf81a81/network.yaml": "d0748b01c8b93f7917224c45498791d31a9caa943087f5fbfc8d719e125155ea",
+    "data/repairbench/inventory/variants/vf81a81/prompts/integrator.md": "02969e6f0c86c3d390baec719104baeae7f8e08730de367c421cdb9c9fd1138a",
+    "data/repairbench/inventory/variants/vf81a81/prompts/planner.md": "60dabddcf866effbc709ec7d87904eebeb05bf9a36d71cbdeaad0a0b1e6b2d89",
+    "data/repairbench/inventory/variants/vf81a81/prompts/stock.md": "be8c14c2fb9d762fc794eed8e84774ce8bd527d72c6b8742beadf58f199ec11c",
+    "data/repairbench/inventory/variants/vf81a81/prompts/vendor.md": "06d416950643d066b7ddbe36819ca159857b874d1b468bffe01d758fe0f8cced",
+    "data/repairbench/inventory/variants/vf81a81/prompts/verifier.md": "1a942e41a1ac977b67c419faac4b05a333ac685a08359a16f6c5a8ba36f320d5"
+  },
+  "counts": {
+    "accept_worlds": 6,
+    "dev_worlds": 12,
+    "locked_worlds": 12,
+    "system_task_pairs": 150,
+    "variants": 5
+  },
+  "created_utc": "2026-12-03T21:26:10.119515+00:00",
+  "executed_splits": [
+    "dev"
+  ],
+  "git": {
+    "commit": "952dc74d4a3c3581e4d7ab90a86a59b292e4a43c",
+    "dirty": true,
+    "dirty_diff_sha256": "9e33167bc70bed8de3e35f55b995fe5ab0189879f518c1a4808a960d2b21f738"
+  },
+  "iterations_preserved": "artifacts/runs/E0pilot__*inventory* (iterations 1-5)",
+  "private_files_sha256": {
+    "benchmark_private/data/repairbench/inventory/fault_manifest.json": "a6cde2aedcac7f0855b50a5b9dd0056ed6a6f21d9d7156893069cc1e69532215"
+  },
+  "run_ids": [
+    "E0pilot__static__inventory_v75cefd__dev__s11__d9a049dcd07c",
+    "E0pilot__static__inventory_v9d30f5__dev__s11__bd0deacfc884",
+    "E0pilot__static__inventory_vcb93a0__dev__s11__d09f88c459bc",
+    "E0pilot__static__inventory_vccd73f__dev__s11__670402c54d3d",
+    "E0pilot__static__inventory_vf81a81__dev__s11__e37147f7d858",
+    "E0pilot__single__inventory_v75cefd__dev__s11__37ab037c7fab"
+  ],
+  "scoring_version": "v2",
+  "seeds": {
+    "run": 11,
+    "world_seed_bases": {
+      "accept": 200000,
+      "dev": 100000,
+      "locked": 300000
+    }
+  },
+  "status": "PASS (inventory pilot)",
+  "step": "04_controlled_benchmark"
+}

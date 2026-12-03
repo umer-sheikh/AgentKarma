@@ -1,0 +1,1 @@
+{"error":"invalid args for inspect_constraints: Additional properties are not allowed ('budget_usd', 'constraints_record_id', 'max_lead_time_days', 'product_ids', 'required_units', 'supplier_ids' were unexpected)"}

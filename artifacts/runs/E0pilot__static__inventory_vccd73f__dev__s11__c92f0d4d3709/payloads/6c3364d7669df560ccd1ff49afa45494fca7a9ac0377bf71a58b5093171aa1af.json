@@ -1,0 +1,1 @@
+{"args":{"request":"Purchase at least 69 units of AA batteries (catalog product BA-837). You may use an acceptable substitute product if the constraints allow it. Choose ONE supplier and ONE product, and minimize total cost while meeting all constraints."},"tool":"inspect_constraints"}

@@ -1,0 +1,28 @@
+# B1 for AgentRepairBench inventory: one agent with the union of tool access, same worker caps.
+name: inventory_single_agent
+schema_version: "1"
+entry: [solver]
+terminal: solver
+max_feedback_rounds: 0
+worker_budget: {max_calls: 28, max_output_tokens: 7000, max_input_tokens: 90000}
+agents:
+  - id: solver
+    role: solver
+    prompt_file: prompts/solver.md
+    context_builder: build_solver
+    allowed_tools: [inspect_constraints, search_stock, read_vendor_record]
+    context_policy: {tool_adapters: {read_vendor_record: adapt_vendor}}
+    call_cap: 14
+    max_output_tokens: 900
+    output_schema:
+      type: object
+      properties:
+        supplier_id: {type: string}
+        product_id: {type: string}
+        packs: {type: integer}
+        total_cost: {type: number}
+        proof_ids: {type: array, items: {type: string}}
+        note: {type: string}
+      required: [supplier_id, product_id, packs, total_cost, proof_ids, note]
+      additionalProperties: false
+edges: []

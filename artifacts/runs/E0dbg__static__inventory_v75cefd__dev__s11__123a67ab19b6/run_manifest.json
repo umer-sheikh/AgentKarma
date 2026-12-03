@@ -1,0 +1,57 @@
+{
+ "run_id": "E0dbg__static__inventory_v75cefd__dev__s11__123a67ab19b6",
+ "experiment": "E0dbg",
+ "method": "static",
+ "benchmark": "repairbench_inventory",
+ "split": "dev",
+ "seed": 11,
+ "config_digest": "123a67ab19b6",
+ "network": "inventory_ordering",
+ "network_version": "sha256:d489a6b1f0713b3bd739c03f8c4ee7c38d9e29ad84c58e4a6c9959b8ef5c7b74",
+ "component_versions": {
+  "agent:planner": "sha256:95845e876b727143dd881050b9d8ec6296171db4161e250ba191b1b0e09e4fdd",
+  "agent:retriever_a": "sha256:227112934f72c7a9dc4830ddf0f1c6d75b6c02b7e02a3c1008a3acdd79fac6d2",
+  "agent:retriever_b": "sha256:3495f51dc4b993d3c7d2355bbb1239a1d3b31e8914fc68b78c00886f4afeb70d",
+  "agent:integrator": "sha256:64f2a234087a89226ddc5e302eae445a75b864102c3837da76bfde28bbab8823",
+  "agent:verifier_finalizer": "sha256:b2e9ef21f0d0b78a0bfb62a890e782f28e38b690ca51dca03b66def5d74908da",
+  "edge:planner->retriever_a": "sha256:55a1e8812746c709a30465901649dfd5ececfde7e2e1cd56f2e33943dde192bb",
+  "edge:planner->retriever_b": "sha256:e8e6056ad718f5ed1888fe28b323cb4f9eae9a1fa5aacb5e78c2eb6d4f27d95d",
+  "edge:planner->integrator": "sha256:e10148696fd8e3669e8ff3cfbede8dc246a5cc44e817283d862fdd8110f9b595",
+  "edge:planner->verifier_finalizer": "sha256:c378fa2de5e057c3d8302cc15204baac0fe6baf964f042f8684b1a44157f268f",
+  "edge:retriever_a->integrator": "sha256:7ed81cb23b710c3b26936eae277cd4f8f4b12cd13686bbaf47c27503ad46e114",
+  "edge:retriever_b->integrator": "sha256:a0990f8145f9f65997051d9daf21a20ec41cda595f6f14e30b024c65e17305fd",
+  "edge:integrator->verifier_finalizer": "sha256:28e175c106949234ecec9cc7c8fbeddb70c7f44f370898678a2236ec8d045dde"
+ },
+ "worker_model": "qwen3-8b",
+ "settings": {
+  "max_output_tokens": 768,
+  "temperature": 0.2,
+  "top_p": 0.8,
+  "seed": 11,
+  "json_schema": null,
+  "stop": null,
+  "effort": null,
+  "timeout_s": 120.0,
+  "extra": {}
+ },
+ "n_tasks": 2,
+ "split_ids_sha256": "sha256:59af17aebc4d1e165a282f469fd9194de0c6c174dd0aab8d09cf7e025324c053",
+ "git": {
+  "commit": "952dc74d4a3c3581e4d7ab90a86a59b292e4a43c",
+  "dirty": true,
+  "dirty_diff_sha256": "eb9fe52f7410a02c4862aeb0d6710d4da7ad15d1ccbe5eb5c9feb2d728355edc"
+ },
+ "started_utc": "2026-12-03T21:00:46.045097+00:00",
+ "status": "complete",
+ "claude_used": false,
+ "finished_utc": "2026-12-03T21:01:36.258396+00:00",
+ "wall_s_this_invocation": 50.2,
+ "resumed_tasks": 0,
+ "official": {
+  "success": 1.0,
+  "feasible": 1.0,
+  "valid_record": 1.0,
+  "proof_ok": 1.0
+ },
+ "evaluator_requests": 3
+}

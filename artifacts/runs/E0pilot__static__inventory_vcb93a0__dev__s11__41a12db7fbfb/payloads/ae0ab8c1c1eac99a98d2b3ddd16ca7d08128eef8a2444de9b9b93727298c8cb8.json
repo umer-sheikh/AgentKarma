@@ -1,0 +1,1 @@
+{"note":"Meets all constraints: total_cost <= budget_usd, lead_time_days <= max_lead_time_days, and packs <= available_packs.","packs":19,"product_id":"CT-678","proof_ids":["STK-26902","VND-38251","CON-42673"],"supplier_id":"SUP-6013","total_cost":5.89}

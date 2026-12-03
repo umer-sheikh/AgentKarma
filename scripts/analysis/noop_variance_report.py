@@ -117,7 +117,7 @@ def main():
 
     fig, axes = plt.subplots(1, 2, figsize=(6.4, 2.5))
     rng = np.random.default_rng(0)
-    for ax, idx, ylab in ((axes[0], 0, "within-task SD of joint F1\n(K=%d no-op replays)" % meta["K"]),
+    for ax, idx, ylab in ((axes[0], 0, f"within-task SD of joint F1\n(K={meta['K']} no-op replays)"),
                           (axes[1], 1, "answer-change rate\nvs. original run")):
         for i, p in enumerate(POINTS):
             v = np.array(plot[p][idx])

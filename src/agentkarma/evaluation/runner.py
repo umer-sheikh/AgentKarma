@@ -30,7 +30,7 @@ from agentkarma.runtime.session import run_task
 from agentkarma.runtime.trace import PayloadStore
 from agentkarma.utils import repo_root, sha256_obj
 
-PRIMARY = "joint_f1"
+HOTPOT_KEYS = ("em", "f1", "sp_em", "sp_f1", "joint_em", "joint_f1")
 
 
 def config_digest(ws: Workspace, settings: GenerationSettings, model_id: str, split_ids_hash: str, seed: int) -> str:
@@ -45,13 +45,16 @@ def make_run_id(experiment: str, method: str, network: str, split: str, seed: in
 async def run_split(*, bench: Benchmark, split: str, workspace_dir: Path, provider: ModelProvider,
                     settings: GenerationSettings, method: str, experiment: str, seed: int, concurrency: int,
                     evaluator: EvaluatorClient, task_ids: list[str] | None = None,
-                    runs_root: Path | None = None, save_traces: bool = True) -> dict:
+                    runs_root: Path | None = None, save_traces: bool = True, network_label: str | None = None) -> dict:
     ws = Workspace(workspace_dir)
+    primary = getattr(bench, "primary_metric", "joint_f1")
+    metric_keys = getattr(bench, "metric_keys", HOTPOT_KEYS)
+    success_key = "joint_em" if primary == "joint_f1" else primary
     ids = task_ids or bench.list_tasks(split)
     split_hash = sha256_obj(sorted(ids))
     settings = settings.model_copy(update={"seed": seed})
     digest = config_digest(ws, settings, provider.model_id, split_hash, seed)
-    run_id = make_run_id(experiment, method, ws.spec.name, split, seed, digest)
+    run_id = make_run_id(experiment, method, network_label or ws.spec.name, split, seed, digest)
     out = (runs_root or repo_root() / "artifacts/runs") / run_id
     out.mkdir(parents=True, exist_ok=True)
     man_p = out / "run_manifest.json"
@@ -102,7 +105,7 @@ async def run_split(*, bench: Benchmark, split: str, workspace_dir: Path, provid
             scores = await asyncio.to_thread(evaluator.score, bench.name, split, tid, pred)
             row = {"run_id": run_id, "method": method, "benchmark": bench.name, "split": split, "task_id": tid,
                    "group_id": task.group_id, "variant_id": None, "seed": seed, "checkpoint": ws.network_version(),
-                   "initial_score": None, "score": scores[PRIMARY], "success": scores["joint_em"] == 1.0,
+                   "initial_score": None, "score": scores[primary], "success": scores[success_key] == 1.0,
                    "error_type": err if status == "infra_error" else (None if status == "ok" else status),
                    "worker_input_tokens": wu.get("input_tokens", 0), "worker_output_tokens": wu.get("output_tokens", 0),
                    "worker_calls": wu.get("calls", 0), "critic_input_tokens": 0, "critic_output_tokens": 0,
@@ -118,12 +121,15 @@ async def run_split(*, bench: Benchmark, split: str, workspace_dir: Path, provid
     new = await asyncio.gather(*(one(t) for t in todo))
     wall = time.perf_counter() - t0
     rows = [done.get(t) or next(r for r in new if r["task_id"] == t) for t in ids]
-    preds = {"answer": {r["task_id"]: r["prediction"]["answer"] for r in rows},
-             "sp": {r["task_id"]: r["prediction"]["sp"] for r in rows}}
+    if primary == "joint_f1":
+        preds = {"answer": {r["task_id"]: r["prediction"]["answer"] for r in rows},
+                 "sp": {r["task_id"]: r["prediction"]["sp"] for r in rows}}
+    else:
+        preds = {r["task_id"]: r["prediction"] for r in rows}
     (out / "predictions.json").write_text(json.dumps(preds))
     official = await asyncio.to_thread(evaluator.official_eval, bench.name, split, preds, ids)
     metrics = []
-    for k in ("em", "f1", "sp_em", "sp_f1", "joint_em", "joint_f1"):
+    for k in metric_keys:
         mean, lo, hi = bootstrap_ci([r["scores"][k] for r in rows], seed=seed)
         assert abs(mean - official[k]) < 1e-9, f"per-task mean {k} != official"
         metrics.append({"metric": k, "value": official[k], "unit": "fraction", "numerator": round(official[k] * len(ids), 6),

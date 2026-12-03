@@ -1,0 +1,11 @@
+metric,value,unit,numerator,denominator,ci_low,ci_high,method,seed,split,config_hash,run_id
+success,0.0,fraction,0.0,12,0.0,0.0,static,11,dev,d09f88c459bc,E0pilot__static__inventory_vcb93a0__dev__s11__d09f88c459bc
+feasible,0.5833333333333334,fraction,7.0,12,0.3333333333333333,0.8333333333333334,static,11,dev,d09f88c459bc,E0pilot__static__inventory_vcb93a0__dev__s11__d09f88c459bc
+valid_record,0.5833333333333334,fraction,7.0,12,0.3333333333333333,0.8333333333333334,static,11,dev,d09f88c459bc,E0pilot__static__inventory_vcb93a0__dev__s11__d09f88c459bc
+proof_ok,0.5833333333333334,fraction,7.0,12,0.3333333333333333,0.8333333333333334,static,11,dev,d09f88c459bc,E0pilot__static__inventory_vcb93a0__dev__s11__d09f88c459bc
+cost_correct,0.0,fraction,0.0,12,0.0,0.0,static,11,dev,d09f88c459bc,E0pilot__static__inventory_vcb93a0__dev__s11__d09f88c459bc
+mean_worker_input_tokens,6056.25,tokens,72675,12,5632.25,6542.416666666667,static,11,dev,d09f88c459bc,E0pilot__static__inventory_vcb93a0__dev__s11__d09f88c459bc
+mean_worker_output_tokens,1683.0,tokens,20196,12,1567.0833333333333,1821.75625,static,11,dev,d09f88c459bc,E0pilot__static__inventory_vcb93a0__dev__s11__d09f88c459bc
+mean_worker_calls,12.166666666666666,calls,146,12,11.75,12.583333333333334,static,11,dev,d09f88c459bc,E0pilot__static__inventory_vcb93a0__dev__s11__d09f88c459bc
+mean_latency_ms,46314.299999999996,ms,555771.6,12,43257.56895833333,49873.60874999999,static,11,dev,d09f88c459bc,E0pilot__static__inventory_vcb93a0__dev__s11__d09f88c459bc
+non_ok_task_rate,0.4166666666666667,fraction,5,12,,,static,11,dev,d09f88c459bc,E0pilot__static__inventory_vcb93a0__dev__s11__d09f88c459bc

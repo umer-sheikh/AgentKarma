@@ -62,9 +62,10 @@ def test_evaluator_process_has_no_credentials(client):
 
 def test_src_never_imports_benchmark_private():
     offenders = []
+    # Path strings are allowed only where a private script is *launched out of process*:
+    # evaluation/client.py (evaluator server), cli.py (repairbench build), hotpotqa/prepare.py (writes gold).
+    launchers = {("evaluation", "client.py"), ("agentkarma", "cli.py"), ("hotpotqa", "prepare.py")}
     for p in (ROOT / "src/agentkarma").rglob("*.py"):
-        if p.name == "client.py" and p.parent.name == "evaluation":
-            continue  # only locates the server script to spawn it
         tree = ast.parse(p.read_text())
         for node in ast.walk(tree):
             if isinstance(node, (ast.Import, ast.ImportFrom)):
@@ -72,7 +73,7 @@ def test_src_never_imports_benchmark_private():
                 if any("benchmark_private" in n for n in names):
                     offenders.append(str(p))
             if isinstance(node, ast.Constant) and isinstance(node.value, str) and "benchmark_private" in node.value:
-                if "prepare.py" not in p.name:  # prepare writes gold there (data preparation, not optimization)
+                if (p.parent.name, p.name) not in launchers:
                     offenders.append(f"{p}: string reference")
     assert not offenders, offenders
 

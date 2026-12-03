@@ -1,0 +1,5 @@
+v75cefd: run_id=E0pilot__static__inventory_v75cefd__dev__s11__d9a049dcd07c n=12 non_ok=2 wall=48.4s success=0.833 feasible=0.833 valid_record=0.833 proof_ok=0.833 cost_correct=0.833
+v9d30f5: run_id=E0pilot__static__inventory_v9d30f5__dev__s11__bd0deacfc884 n=12 non_ok=4 wall=54.9s success=0.083 feasible=0.083 valid_record=0.667 proof_ok=0.667 cost_correct=0.667
+vcb93a0: run_id=E0pilot__static__inventory_vcb93a0__dev__s11__d09f88c459bc n=12 non_ok=5 wall=60.2s success=0.000 feasible=0.583 valid_record=0.583 proof_ok=0.583 cost_correct=0.000
+vccd73f: run_id=E0pilot__static__inventory_vccd73f__dev__s11__670402c54d3d n=12 non_ok=6 wall=40.2s success=0.333 feasible=0.500 valid_record=0.500 proof_ok=0.500 cost_correct=0.500
+vf81a81: run_id=E0pilot__static__inventory_vf81a81__dev__s11__e37147f7d858 n=12 non_ok=0 wall=56.0s success=0.417 feasible=0.417 valid_record=1.000 proof_ok=1.000 cost_correct=1.000

@@ -84,17 +84,18 @@ def extract_json(text: str) -> Any:
     raise ValueError("no JSON object found in model output")
 
 
-def action_schema(output_schema: dict, tool_names: list[str]) -> dict:
-    """Schema for agents with tools: either a tool call or a final output."""
-    return {
-        "anyOf": [
-            {"type": "object", "properties": {
-                "action": {"const": "tool"}, "tool": {"enum": tool_names}, "args": {"type": "object"}},
-             "required": ["action", "tool", "args"], "additionalProperties": False},
-            {"type": "object", "properties": {"action": {"const": "final"}, "output": output_schema},
-             "required": ["action", "output"], "additionalProperties": False},
-        ]
-    }
+def action_schema(output_schema: dict, tools: list) -> dict:
+    """Schema for agents with tools: one tool-call branch per tool (with that tool's own argument
+    schema), or a final output."""
+    branches = [
+        {"type": "object", "properties": {"action": {"const": "tool"}, "tool": {"const": t.name},
+                                          "args": t.args_schema},
+         "required": ["action", "tool", "args"], "additionalProperties": False}
+        for t in tools
+    ]
+    branches.append({"type": "object", "properties": {"action": {"const": "final"}, "output": output_schema},
+                     "required": ["action", "output"], "additionalProperties": False})
+    return {"anyOf": branches}
 
 
 class Agent:
@@ -150,7 +151,7 @@ class Agent:
             return AgentOutput(agent_id=s.id, status="error", error=f"context_builder: {e}",
                                output_event_id=out_ev.local_id), pend
 
-        schema = action_schema(s.output_schema, [t.name for t in permitted]) if permitted else s.output_schema
+        schema = action_schema(s.output_schema, permitted) if permitted else s.output_schema
         settings = rt.base_settings.model_copy(update={
             "max_output_tokens": s.max_output_tokens or rt.base_settings.max_output_tokens,
             "json_schema": schema if s.guided_json else None,
@@ -233,7 +234,7 @@ class Agent:
             payload = obj["output"] if permitted else obj
             if s.output_validator:
                 try:
-                    problem = rt.harness.call(s.output_validator, payload, task.public)
+                    problem = rt.harness.call(s.output_validator, payload, task.public, inbox_payloads)
                 except Exception as e:  # noqa: BLE001
                     problem = f"validator error: {type(e).__name__}: {e}"
                 if problem:

@@ -81,6 +81,7 @@ agents:
     role: integrator
     prompt_file: prompts/integrator.md
     context_builder: build_integrator
+    context_policy: {max_stock_rows: 40}
     call_cap: 2
     max_output_tokens: 900
     output_schema:

@@ -57,6 +57,13 @@ def _cmd_smoke(args: argparse.Namespace) -> int:
 
 
 def _cmd_prepare(args: argparse.Namespace) -> int:
+    if args.benchmark == "repairbench":
+        import subprocess
+
+        from agentkarma.utils import repo_root
+
+        script = repo_root() / "benchmark_private/repairbench/build.py"  # private generator, run out of process
+        return subprocess.call([sys.executable, "-I", str(script)])
     if args.benchmark != "hotpotqa":
         print(f"prepare: benchmark {args.benchmark} not implemented yet", file=sys.stderr)
         return 2
@@ -81,18 +88,35 @@ def _cmd_run(args: argparse.Namespace) -> int:
     if args.split == "locked":
         print("run: the locked split is only scored by `agentkarma evaluate` after freeze", file=sys.stderr)
         return 2
+    env = load_env()
+    prov = VLLMProvider(args.base_url or env.get("QWEN_BASE_URL", "http://127.0.0.1:8000/v1"), args.model)
+    settings = GenerationSettings(temperature=float(env.get("WORKER_TEMPERATURE", 0.2)), top_p=0.8,
+                                  max_output_tokens=int(env.get("WORKER_MAX_OUTPUT", 768)))
+    if args.benchmark == "repairbench":
+        from agentkarma.benchmarks.repairbench.adapter import RepairBenchInventory
+
+        rb = RepairBenchInventory()
+        variants = [args.variant] if args.variant else rb.variants()
+        with EvaluatorClient() as ev:
+            for vid in variants:
+                ws = rb.workspace_for(vid) if args.method == "static" else repo_root() / "configs/networks/repairbench/single_agent"
+                ids = rb.list_tasks(args.split, vid)[: args.limit] if args.limit else rb.list_tasks(args.split, vid)
+                res = asyncio.run(run_split(bench=rb, split=args.split, workspace_dir=ws, provider=prov,
+                                            settings=settings, method=args.method, experiment=args.experiment,
+                                            seed=args.seed, concurrency=args.concurrency, evaluator=ev, task_ids=ids,
+                                            network_label=f"inventory_{vid}"))
+                o = res["official"]
+                print(f"{vid}: run_id={res['run_id']} n={res['n']} non_ok={res['non_ok']} wall={res['wall_s']:.1f}s "
+                      + " ".join(f"{k}={o[k]:.3f}" for k in rb.metric_keys))
+        return 0
     if args.benchmark != "hotpotqa":
         print(f"run: benchmark {args.benchmark} not implemented yet", file=sys.stderr)
         return 2
     from agentkarma.benchmarks.hotpotqa.adapter import HotpotQA
 
-    env = load_env()
     networks = {"static": "five_agent", "single": "single_agent"}
     net = args.network or networks[args.method]
     ws = repo_root() / "configs/networks" / args.benchmark / net
-    prov = VLLMProvider(args.base_url or env.get("QWEN_BASE_URL", "http://127.0.0.1:8000/v1"), args.model)
-    settings = GenerationSettings(temperature=float(env.get("WORKER_TEMPERATURE", 0.2)), top_p=0.8,
-                                  max_output_tokens=int(env.get("WORKER_MAX_OUTPUT", 768)))
     bench = HotpotQA()
     ids = bench.list_tasks(args.split)[: args.limit] if args.limit else None
     with EvaluatorClient() as ev:
@@ -148,6 +172,7 @@ def build_parser() -> argparse.ArgumentParser:
     ru.add_argument("--experiment", default="E0")
     ru.add_argument("--concurrency", type=int, default=8)
     ru.add_argument("--limit", type=int, default=None)
+    ru.add_argument("--variant", default=None, help="repairbench: run one opaque variant id (default: all)")
     ru.add_argument("--model", default="qwen3-8b")
     ru.add_argument("--base-url", default=None)
     ru.add_argument("--config", default=None)

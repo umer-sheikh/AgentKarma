@@ -1,0 +1,6 @@
+metric,value,ci_low,ci_high,n,run_id,rescored_tag
+success,0.3333333333333333,0.08333333333333333,0.5833333333333334,12,E0pilot__static__inventory_vccd73f__dev__s11__1861b0a6e8a7,v2
+feasible,0.5,0.25,0.75,12,E0pilot__static__inventory_vccd73f__dev__s11__1861b0a6e8a7,v2
+valid_record,1.0,1.0,1.0,12,E0pilot__static__inventory_vccd73f__dev__s11__1861b0a6e8a7,v2
+proof_ok,1.0,1.0,1.0,12,E0pilot__static__inventory_vccd73f__dev__s11__1861b0a6e8a7,v2
+cost_correct,1.0,1.0,1.0,12,E0pilot__static__inventory_vccd73f__dev__s11__1861b0a6e8a7,v2

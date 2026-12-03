@@ -1,0 +1,6 @@
+E0pilot__static__inventory_v75cefd__dev__s11__6988c149e962 success=0.750 feasible=0.750 valid_record=1.000 proof_ok=1.000 cost_correct=1.000
+E0pilot__static__inventory_v9d30f5__dev__s11__e00afd8fc3b0 success=0.083 feasible=0.083 valid_record=0.750 proof_ok=0.750 cost_correct=0.750
+E0pilot__static__inventory_vcb93a0__dev__s11__41a12db7fbfb success=0.000 feasible=1.000 valid_record=1.000 proof_ok=1.000 cost_correct=0.000
+E0pilot__static__inventory_vccd73f__dev__s11__1861b0a6e8a7 success=0.333 feasible=0.500 valid_record=1.000 proof_ok=1.000 cost_correct=1.000
+E0pilot__static__inventory_vf81a81__dev__s11__df571e3a5b6e success=0.833 feasible=0.833 valid_record=1.000 proof_ok=1.000 cost_correct=1.000
+E0pilot__single__inventory_v75cefd__dev__s11__37ab037c7fab success=0.167 feasible=0.167 valid_record=0.833 proof_ok=0.583 cost_correct=0.750

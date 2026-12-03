@@ -1,0 +1,15 @@
+digraph inventory {
+  rankdir=LR; node [shape=box, style=rounded, fontsize=10];
+  planner [label="planner\n(inspect_constraints)"];
+  retriever_a [label="retriever_a\n(search_stock)"];
+  retriever_b [label="retriever_b\n(read_vendor_record)"];
+  integrator [label="integrator\n(no tools)"];
+  verifier_finalizer [label="verifier_finalizer\n(no tools)"];
+  planner -> retriever_a [fontsize=8, label="plan_contract"];
+  planner -> retriever_b [fontsize=8, label="plan_contract"];
+  planner -> integrator [fontsize=8, label="plan_contract"];
+  planner -> verifier_finalizer [fontsize=8, label="plan_contract"];
+  retriever_a -> integrator [fontsize=8, label="stock_contract"];
+  retriever_b -> integrator [fontsize=8, label="vendor_contract"];
+  integrator -> verifier_finalizer [fontsize=8, label="proposal_contract"];
+}
