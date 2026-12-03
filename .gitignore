@@ -1,0 +1,19 @@
+# secrets
+.env
+.env.*
+!.env.example
+# environments / caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+# large / private data (hashes recorded in manifests instead)
+models
+data/public
+benchmark_private/data/
+artifacts/runs/**/contexts/
+artifacts/runs/**/*.sqlite*
+artifacts/runs/**/vllm.log
+*.safetensors

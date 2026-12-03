@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentkarma"
+version = "0.0.1"
+description = "AgentKarma: reputation-guided programming of multi-agent LLM systems (research code)"
+requires-python = ">=3.10"
+dependencies = [
+  "pydantic>=2.5",
+  "networkx>=3.0",
+  "numpy",
+  "scipy",
+  "pandas",
+  "pyarrow",
+  "matplotlib",
+  "pyyaml",
+  "python-dotenv",
+  "openai>=1.0",
+  "anthropic>=0.40",
+  "httpx",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "pytest-asyncio>=0.21", "ruff>=0.4"]
+data = ["datasets>=3,<4.2", "huggingface-hub>=0.34,<1.0"]
+
+[project.scripts]
+agentkarma = "agentkarma.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+markers = ["real: requires a live local Qwen server or Claude API (excluded by default)"]
+addopts = "-m 'not real'"
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+extend-exclude = ["docs/spec", "benchmark_private/hotpotqa/hotpot_evaluate_v1.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501"]
