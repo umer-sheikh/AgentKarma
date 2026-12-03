@@ -1,18 +1,2 @@
-53 passed in 7.43s
-F401 [*] `inventory_world.solve` imported but unused
-  --> benchmark_private/analysis/repairbench_activation.py:16:38
-   |
-14 | ROOT = Path(__file__).resolve().parents[2]
-15 | sys.path.insert(0, str(ROOT / "benchmark_private/repairbench"))
-16 | from inventory_world import options, solve  # noqa: E402
-   |                                      ^^^^^
-help: Remove unused import: `inventory_world.solve`
-   |
-15 | sys.path.insert(0, str(ROOT / "benchmark_private/repairbench"))
-   - from inventory_world import options, solve  # noqa: E402
-16 + from inventory_world import options  # noqa: E402
-17 |
-   |
-
-Found 1 error.
-[*] 1 fixable with `--fix`.
+53 passed in 6.37s
+All checks passed!
