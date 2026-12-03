@@ -1,0 +1,17 @@
+# Pilot optimization settings (planning defaults; frozen at step 08 after measurement).
+optimizer:
+  episodes: 3
+  batch_size: 6
+  max_critic_tasks: 4
+  probe_tasks: 3
+  accept_panel_size: 6
+  concurrency: 8
+  raw_history_chars: 60000
+accept_rule: {min_gain: 0.02, lower_bound: -0.02, max_regression: 0.05}
+cost_model_usd:          # measured in step 05 (Opus 5.5 critic ~0.08-0.10/trace); programmer assumed <=0.20/call
+  critic_call: 0.10
+  programmer_call: 0.20
+methods: [agentkarma, raw_history, lowest_karma, random]
+seeds: [11]
+repairbench_variants: all_faulty   # resolved from the manifest; healthy variant used as negative control
+hotpotqa: {stream_split: opt, panel_split: accept}

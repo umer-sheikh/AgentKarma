@@ -53,7 +53,8 @@ def make_run_id(experiment: str, method: str, network: str, split: str, seed: in
 async def run_split(*, bench: Benchmark, split: str, workspace_dir: Path, provider: ModelProvider,
                     settings: GenerationSettings, method: str, experiment: str, seed: int, concurrency: int,
                     evaluator: EvaluatorClient, task_ids: list[str] | None = None,
-                    runs_root: Path | None = None, save_traces: bool = True, network_label: str | None = None) -> dict:
+                    runs_root: Path | None = None, save_traces: bool = True, network_label: str | None = None,
+                    harness_factory=None) -> dict:
     ws = Workspace(workspace_dir)
     primary = getattr(bench, "primary_metric", "joint_f1")
     metric_keys = getattr(bench, "metric_keys", HOTPOT_KEYS)
@@ -93,9 +94,10 @@ async def run_split(*, bench: Benchmark, split: str, workspace_dir: Path, provid
             task = bench.load_public_task(split, tid)
             t0 = time.perf_counter()
             status, err = "ok", None
+            h = harness_factory(ws) if harness_factory else None
             try:
                 r = await run_task(ws, provider, task, run_id=run_id, settings=settings,
-                                   tools=bench.tool_registry(), store=store,
+                                   tools=bench.tool_registry(), store=store, harness=h,
                                    tool_state=(bench.tool_state_factory(task) or (lambda: None))())
                 final, wu = r.final_output, r.worker_usage
                 status = r.status
@@ -109,6 +111,9 @@ async def run_split(*, bench: Benchmark, split: str, workspace_dir: Path, provid
             except Exception as e:  # noqa: BLE001 - infrastructure failures are recorded, not hidden
                 final, wu, trace_ref, n_tool, tstats = None, {}, None, 0, {}
                 status, err = "infra_error", f"{type(e).__name__}: {e}"
+            finally:
+                if h is not None:
+                    h.close()
             pred = bench.to_prediction(task, final)
             scores = await asyncio.to_thread(evaluator.score, bench.name, split, tid, pred)
             row = {"run_id": run_id, "method": method, "benchmark": bench.name, "split": split, "task_id": tid,

@@ -194,6 +194,158 @@ def _cmd_ledger(args: argparse.Namespace) -> int:
     return 0
 
 
+def _opt_plan(cfg: dict, method: str) -> dict:
+    o = cfg["optimizer"]
+    critic = method in ("agentkarma", "lowest_karma")
+    worker = o["episodes"] * (o["batch_size"] + (2 * o["probe_tasks"] if method == "agentkarma" else 0) + 2 * o["accept_panel_size"])
+    calls_c = o["episodes"] * (2 * o["max_critic_tasks"] if critic else 0)
+    calls_p = o["episodes"] * 2
+    usd = calls_c * cfg["cost_model_usd"]["critic_call"] + calls_p * cfg["cost_model_usd"]["programmer_call"]
+    return {"max_worker_task_runs": worker, "max_critic_calls": calls_c, "max_programmer_calls": calls_p, "worst_case_usd": usd}
+
+
+def _cmd_optimize(args: argparse.Namespace) -> int:
+    import asyncio
+
+    import yaml
+
+    from agentkarma.credit.critic import Critic
+    from agentkarma.credit.ledger import Ledger
+    from agentkarma.programming.optimizer import AcceptRule, Optimizer, OptimizerConfig, prepare_live_dir
+    from agentkarma.programming.programmer import Programmer
+    from agentkarma.providers.base import GenerationSettings
+    from agentkarma.providers.vllm import VLLMProvider
+    from agentkarma.utils import load_env, repo_root
+
+    cfg = yaml.safe_load((repo_root() / args.config).read_text())
+    o = cfg["optimizer"]
+    if args.episodes:
+        o["episodes"] = args.episodes
+    plan = _opt_plan(cfg, args.method)
+    if args.benchmark == "repairbench":
+        from agentkarma.benchmarks.repairbench.adapter import RepairBenchInventory
+
+        bench = RepairBenchInventory()
+        src = bench.workspace_for(args.variant)
+        stream = [("dev", t) for t in bench.list_tasks("dev", args.variant)]
+        panel = [("accept", t) for t in bench.list_tasks("accept", args.variant)]
+        label = f"inventory_{args.variant}"
+    else:
+        from agentkarma.benchmarks.hotpotqa.adapter import HotpotQA
+
+        bench = HotpotQA()
+        src = repo_root() / "configs/networks/hotpotqa/five_agent"
+        stream = [("opt", t) for t in bench.list_tasks("opt")]
+        panel = [("accept", t) for t in bench.list_tasks("accept")]
+        label = "hotpotqa_five_agent"
+    run_id = f"opt__{args.method}__{label}__s{args.seed}__{args.tag}"
+    print(f"optimize {run_id}: episodes={o['episodes']} batch={o['batch_size']} stream={len(stream)} panel={len(panel)}")
+    print(f"  plan (upper bounds): {plan}")
+    if args.dry_run:
+        return 0
+    env = load_env()
+    out = repo_root() / "artifacts/optimization" / run_id
+    if out.exists():
+        print(f"refusing to overwrite existing optimization run {out}", file=sys.stderr)
+        return 2
+    out.mkdir(parents=True)
+    (out / "config.json").write_text(json.dumps({"args": vars(args) | {"func": None}, "config": cfg, "plan": plan}, indent=1, default=str))
+    live = prepare_live_dir(src, out)
+    from agentkarma.providers.anthropic import AnthropicProvider
+    from agentkarma.providers.usage import CostGuard
+
+    guard = CostGuard(stage=args.stage, run_id=run_id)
+    mc = yaml.safe_load((repo_root() / "configs/models/critic.yaml").read_text())
+    critic = None
+    if args.method in ("agentkarma", "lowest_karma"):
+        c = mc["critic"]
+        critic = Critic(AnthropicProvider(c["model_id"], guard, purpose="critic"),
+                        GenerationSettings(max_output_tokens=c["max_output_tokens"], effort=c["effort"], temperature=None,
+                                           timeout_s=c["timeout_s"]))
+    p = mc["programmer"]
+    prog = Programmer(AnthropicProvider(p["model_id"], guard, purpose="programmer"),
+                      GenerationSettings(max_output_tokens=p["max_output_tokens"], effort=p["effort"], temperature=None,
+                                         timeout_s=p["timeout_s"]))
+    worker = VLLMProvider(args.base_url or env.get("QWEN_BASE_URL", "http://127.0.0.1:8000/v1"), "qwen3-8b")
+    ocfg = OptimizerConfig(method=args.method, episodes=o["episodes"], batch_size=o["batch_size"],
+                           max_critic_tasks=o["max_critic_tasks"], probe_tasks=o["probe_tasks"],
+                           accept_panel_size=o["accept_panel_size"], seed=args.seed, concurrency=o["concurrency"],
+                           raw_history_chars=o["raw_history_chars"], accept=AcceptRule(**cfg["accept_rule"]),
+                           family=bench.name)
+    opt = Optimizer(ocfg, bench, live, worker, GenerationSettings(temperature=0.2, top_p=0.8, max_output_tokens=768),
+                    stream, panel, Ledger(out / "ledger.sqlite"), out, critic, prog)
+    summary = asyncio.run(opt.run())
+    print(json.dumps(summary, indent=1, default=str))
+    print(json.dumps(guard.summary()))
+    return 0
+
+
+def _cmd_matrix(args: argparse.Namespace) -> int:
+    import yaml
+
+    from agentkarma.utils import repo_root
+
+    cfg = yaml.safe_load((repo_root() / args.config).read_text())
+    rows = []
+    from agentkarma.benchmarks.repairbench.adapter import RepairBenchInventory
+
+    n_var = len(RepairBenchInventory().variants()) - 1  # faulty variants (healthy is a control)
+    for m in cfg["methods"]:
+        p = _opt_plan(cfg, m)
+        for bench, n in (("repairbench", n_var), ("hotpotqa", 1)):
+            k = n * len(cfg["seeds"])
+            rows.append({"method": m, "benchmark": bench, "runs": k, "worker_task_runs": p["max_worker_task_runs"] * k,
+                         "claude_calls": (p["max_critic_calls"] + p["max_programmer_calls"]) * k,
+                         "worst_case_usd": round(p["worst_case_usd"] * k, 2)})
+    tot = {k: sum(r[k] for r in rows) for k in ("runs", "worker_task_runs", "claude_calls", "worst_case_usd")}
+    print(f"{'method':14s} {'benchmark':12s} {'runs':>5s} {'worker runs':>12s} {'claude calls':>12s} {'worst USD':>10s}")
+    for r in rows:
+        print(f"{r['method']:14s} {r['benchmark']:12s} {r['runs']:5d} {r['worker_task_runs']:12d} {r['claude_calls']:12d} {r['worst_case_usd']:10.2f}")
+    print(f"{'TOTAL':27s} {tot['runs']:5d} {tot['worker_task_runs']:12d} {tot['claude_calls']:12d} {tot['worst_case_usd']:10.2f}")
+    return 0
+
+
+def _cmd_freeze(args: argparse.Namespace) -> int:
+    from agentkarma.evaluation.deploy import freeze
+    from agentkarma.utils import repo_root
+
+    d = repo_root() / "artifacts/optimization" / args.opt_run
+    man = freeze(d / "live_ws", label=args.label or args.opt_run, source={"optimization_run": args.opt_run})
+    print(json.dumps({k: man[k] for k in ("checkpoint_id", "network_version", "label", "frozen_utc")}, indent=1))
+    return 0
+
+
+def _cmd_evaluate(args: argparse.Namespace) -> int:
+    import asyncio
+
+    from agentkarma.evaluation.deploy import evaluate_checkpoint
+    from agentkarma.providers.base import GenerationSettings
+    from agentkarma.providers.vllm import VLLMProvider
+    from agentkarma.utils import load_env
+
+    if not args.no_critic:
+        print("evaluate: frozen deployment requires --no-critic (Claude is never used at deployment)", file=sys.stderr)
+        return 2
+    env = load_env()
+    if args.benchmark == "repairbench":
+        from agentkarma.benchmarks.repairbench.adapter import RepairBenchInventory
+
+        bench = RepairBenchInventory()
+        ids = bench.list_tasks(args.split, args.variant)
+    else:
+        from agentkarma.benchmarks.hotpotqa.adapter import HotpotQA
+
+        bench = HotpotQA()
+        ids = None
+    prov = VLLMProvider(args.base_url or env.get("QWEN_BASE_URL", "http://127.0.0.1:8000/v1"), "qwen3-8b")
+    res = asyncio.run(evaluate_checkpoint(args.checkpoint, bench, args.split, prov,
+                                          GenerationSettings(temperature=0.2, top_p=0.8, max_output_tokens=768),
+                                          seed=args.seed, concurrency=args.concurrency, experiment=args.experiment,
+                                          method=args.method, task_ids=ids))
+    print(json.dumps({k: res[k] for k in ("run_id", "official", "n", "non_ok")}, indent=1))
+    return 0
+
+
 def _not_yet(step: str):
     def f(args: argparse.Namespace) -> int:
         print(f"agentkarma {args.command}: NOT IMPLEMENTED yet (planned in step {step})", file=sys.stderr)
@@ -261,8 +413,43 @@ def build_parser() -> argparse.ArgumentParser:
     lg.add_argument("--family", required=True)
     lg.set_defaults(func=_cmd_ledger)
 
-    for name, step in (("optimize", "07"), ("freeze", "07"), ("matrix", "07"), ("evaluate", "07"),
-                       ("report", "15")):
+    op = sub.add_parser("optimize", help="run the budgeted repair loop (live Claude only with ALLOW_REAL_CLAUDE + OPT_MAX_USD)")
+    op.add_argument("--method", required=True, choices=["agentkarma", "lowest_karma", "random", "trace_only", "raw_history"])
+    op.add_argument("--benchmark", required=True, choices=["repairbench", "hotpotqa"])
+    op.add_argument("--variant", default=None)
+    op.add_argument("--config", default="configs/experiments/pilot.yaml")
+    op.add_argument("--seed", type=int, default=11)
+    op.add_argument("--episodes", type=int, default=None)
+    op.add_argument("--stage", default="s00_07_smoke")
+    op.add_argument("--tag", default="run")
+    op.add_argument("--base-url", default=None)
+    op.add_argument("--dry-run", action="store_true")
+    op.set_defaults(func=_cmd_optimize)
+
+    mx = sub.add_parser("matrix", help="print the dry-run experiment matrix with worst-case costs")
+    mx.add_argument("--config", required=True)
+    mx.add_argument("--dry-run", action="store_true")
+    mx.set_defaults(func=_cmd_matrix)
+
+    fr = sub.add_parser("freeze", help="freeze the final workspace of an optimization run as a checkpoint")
+    fr.add_argument("--opt-run", required=True)
+    fr.add_argument("--label", default=None)
+    fr.set_defaults(func=_cmd_freeze)
+
+    evp = sub.add_parser("evaluate", help="evaluate a frozen checkpoint without any critic (deployment)")
+    evp.add_argument("--checkpoint", required=True)
+    evp.add_argument("--benchmark", required=True, choices=["repairbench", "hotpotqa"])
+    evp.add_argument("--variant", default=None)
+    evp.add_argument("--split", required=True)
+    evp.add_argument("--no-critic", action="store_true")
+    evp.add_argument("--seed", type=int, default=11)
+    evp.add_argument("--concurrency", type=int, default=8)
+    evp.add_argument("--experiment", default="E0")
+    evp.add_argument("--method", default="frozen")
+    evp.add_argument("--base-url", default=None)
+    evp.set_defaults(func=_cmd_evaluate)
+
+    for name, step in (("report", "15"),):
         s = sub.add_parser(name)
         s.add_argument("rest", nargs=argparse.REMAINDER)
         s.set_defaults(func=_not_yet(step))
