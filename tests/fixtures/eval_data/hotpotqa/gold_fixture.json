@@ -1,0 +1,3 @@
+[{"_id": "g1", "answer": "Barack Obama", "supporting_facts": [["A", 0], ["B", 1]], "question": "q1", "context": []},
+ {"_id": "g2", "answer": "yes", "supporting_facts": [["X", 0]], "question": "q2", "context": []},
+ {"_id": "g3", "answer": "Paris France", "supporting_facts": [["P", 0]], "question": "q3", "context": []}]

@@ -1,0 +1,13 @@
+UP031 Use format specifiers instead of percent format
+   --> scripts/analysis/noop_variance_report.py:120:40
+    |
+118 |     fig, axes = plt.subplots(1, 2, figsize=(6.4, 2.5))
+119 |     rng = np.random.default_rng(0)
+120 |     for ax, idx, ylab in ((axes[0], 0, "within-task SD of joint F1\n(K=%d no-op replays)" % meta["K"]),
+    |                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+121 |                           (axes[1], 1, "answer-change rate\nvs. original run")):
+122 |         for i, p in enumerate(POINTS):
+    |
+help: Replace with format specifiers
+
+Found 1 error.

@@ -1,0 +1,40 @@
+metric,value,unit,numerator,denominator,ci_low,ci_high,condition,run_id
+full_record_replay_identical_rate,1.0,fraction,20,20,,,no live agents,s02_noop_variance
+full_record_replay_live_calls,0,calls,,20,,,must be 0,s02_noop_variance
+within_task_sd_joint_f1,0.0,joint F1,,20,0.0,0.0,P_verifier,s02_noop_variance
+pooled_within_task_sd_joint_f1,0.0,joint F1,,20,,,P_verifier,s02_noop_variance
+mean_abs_dev_from_original_joint_f1,0.0,joint F1,,20,0.0,0.0,P_verifier,s02_noop_variance
+answer_change_rate_vs_original,0.0,fraction,,20,0.0,0.0,P_verifier,s02_noop_variance
+tasks_with_any_score_variation,0.0,fraction,0,20,,,P_verifier,s02_noop_variance
+mean_live_calls_per_replay,1.0,calls,100,100,,,P_verifier,s02_noop_variance
+mean_live_tokens_per_replay,437.4,tokens,43740,100,,,P_verifier,s02_noop_variance
+prefix_identical_rate,1.0,fraction,100,100,,,P_verifier,s02_noop_variance
+hash_mismatch_calls,0,calls,0,100,,,P_verifier,s02_noop_variance
+probe_effect_se_upper_K1,0.0,joint F1,,20,,,P_verifier,s02_noop_variance
+probe_effect_se_upper_K3,0.0,joint F1,,20,,,P_verifier,s02_noop_variance
+probe_effect_se_upper_K5,0.0,joint F1,,20,,,P_verifier,s02_noop_variance
+within_task_sd_joint_f1,0.006520506636966264,joint F1,,20,0.0,0.019561519910898793,P_reasoner,s02_noop_variance
+pooled_within_task_sd_joint_f1,0.02916059217599022,joint F1,,20,,,P_reasoner,s02_noop_variance
+mean_abs_dev_from_original_joint_f1,0.0071428571428571435,joint F1,,20,0.0,0.02142857142857143,P_reasoner,s02_noop_variance
+answer_change_rate_vs_original,0.0,fraction,,20,0.0,0.0,P_reasoner,s02_noop_variance
+tasks_with_any_score_variation,0.05,fraction,1,20,,,P_reasoner,s02_noop_variance
+mean_live_calls_per_replay,2.0,calls,200,100,,,P_reasoner,s02_noop_variance
+mean_live_tokens_per_replay,1068.59,tokens,106859,100,,,P_reasoner,s02_noop_variance
+prefix_identical_rate,1.0,fraction,100,100,,,P_reasoner,s02_noop_variance
+hash_mismatch_calls,0,calls,0,100,,,P_reasoner,s02_noop_variance
+probe_effect_se_upper_K1,0.04123930494211614,joint F1,,20,,,P_reasoner,s02_noop_variance
+probe_effect_se_upper_K3,0.02380952380952382,joint F1,,20,,,P_reasoner,s02_noop_variance
+probe_effect_se_upper_K5,0.018442777839082942,joint F1,,20,,,P_reasoner,s02_noop_variance
+within_task_sd_joint_f1,0.044992760586056765,joint F1,,20,0.011712737024998898,0.08534232650337777,P_planner,s02_noop_variance
+pooled_within_task_sd_joint_f1,0.09480182815386629,joint F1,,20,,,P_planner,s02_noop_variance
+mean_abs_dev_from_original_joint_f1,0.08458333333333333,joint F1,,20,0.03125,0.14642857142857144,P_planner,s02_noop_variance
+answer_change_rate_vs_original,0.15999999999999998,fraction,,20,0.04,0.3,P_planner,s02_noop_variance
+tasks_with_any_score_variation,0.25,fraction,5,20,,,P_planner,s02_noop_variance
+mean_live_calls_per_replay,5.0,calls,500,100,,,P_planner,s02_noop_variance
+mean_live_tokens_per_replay,3793.18,tokens,379318,100,,,P_planner,s02_noop_variance
+prefix_identical_rate,1.0,fraction,100,100,,,P_planner,s02_noop_variance
+hash_mismatch_calls,0,calls,0,100,,,P_planner,s02_noop_variance
+probe_effect_se_upper_K1,0.13407003111296123,joint F1,,20,,,P_planner,s02_noop_variance
+probe_effect_se_upper_K3,0.07740536855332968,joint F1,,20,,,P_planner,s02_noop_variance
+probe_effect_se_upper_K5,0.059957940662818614,joint F1,,20,,,P_planner,s02_noop_variance
+same_seed_live_repeat_identical_rate,1.0,fraction,20,20,,,"P_reasoner, seed fixed",s02_noop_variance

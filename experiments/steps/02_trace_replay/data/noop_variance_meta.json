@@ -1,0 +1,58 @@
+{
+ "task_ids": [
+  "5a7650a45542992d0ec060a1",
+  "5a77c1335542992a6e59dfb9",
+  "5a7a1a9d5542990783324e5d",
+  "5a7be3bf5542997c3ec972b3",
+  "5a80825d5542992bc0c4a73e",
+  "5a82571d55429940e5e1a85e",
+  "5a84de6b5542997175ce1f23",
+  "5a88a5945542997e5c09a67b",
+  "5a88af52554299206df2b32c",
+  "5a8a07de55429970aeb70224",
+  "5a8ccb97554299441c6b9f0c",
+  "5ab42efe55429942dd415eba",
+  "5ab6d39555429954757d3386",
+  "5abbddee554299642a094b7a",
+  "5abc07ea5542993f40c73c52",
+  "5abc53ea5542996583600442",
+  "5ac2a92c55429967731025e3",
+  "5ae332305542990afbd1e0d6",
+  "5ae5de5e554299546bf82fa7",
+  "5ae80912554299540e5a56f5"
+ ],
+ "n": 20,
+ "K": 5,
+ "base_seed": 1000,
+ "sample_seed": 2,
+ "points": {
+  "P_verifier": [
+   "verifier_finalizer"
+  ],
+  "P_reasoner": [
+   "reasoner",
+   "verifier_finalizer"
+  ],
+  "P_planner": [
+   "planner",
+   "reasoner",
+   "retriever_a",
+   "retriever_b",
+   "verifier_finalizer"
+  ]
+ },
+ "wall_s": 449.4,
+ "settings": {
+  "max_output_tokens": 768,
+  "temperature": 0.2,
+  "top_p": 0.8,
+  "seed": null,
+  "json_schema": null,
+  "stop": null,
+  "effort": null,
+  "timeout_s": 120.0,
+  "extra": {}
+ },
+ "network": "configs/networks/hotpotqa/five_agent",
+ "network_version": "sha256:2908858941788ff815510bb269c9fb080c05b3567f204c2750b0a3c244632e4c"
+}

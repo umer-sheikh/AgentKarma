@@ -1,0 +1,6 @@
+run_id=E0pilot__static__hotpotqa_five_agent__pilot__s11__1a64841b5e93 n=50 non_ok=0 wall=118.4s
+  em=0.5200 f1=0.6720 sp_em=0.1600 sp_f1=0.5841 joint_em=0.0600 joint_f1=0.4191
+  -> /home/muhammad.sheikh/Downloads/Phd/ml8502_project/AgentKarma/artifacts/runs/E0pilot__static__hotpotqa_five_agent__pilot__s11__1a64841b5e93
+run_id=E0pilot__single__hotpotqa_single_agent__pilot__s11__225a4b8d2f5d n=50 non_ok=0 wall=28.0s
+  em=0.5600 f1=0.6935 sp_em=0.2200 sp_f1=0.6334 joint_em=0.1000 joint_f1=0.4480
+  -> /home/muhammad.sheikh/Downloads/Phd/ml8502_project/AgentKarma/artifacts/runs/E0pilot__single__hotpotqa_single_agent__pilot__s11__225a4b8d2f5d

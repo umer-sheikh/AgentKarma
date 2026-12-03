@@ -1,0 +1,31 @@
+# B1: budget-matched single Qwen agent with the UNION of the five-agent network's access
+# (question + all 10 paragraphs with sentence ids). Same per-task worker caps as five_agent.
+name: hotpotqa_single_agent
+schema_version: "1"
+entry: [solver]
+terminal: solver
+max_feedback_rounds: 0
+worker_budget: {max_calls: 16, max_output_tokens: 5000, max_input_tokens: 60000}
+agents:
+  - id: solver
+    role: solver
+    prompt_file: prompts/solver.md
+    context_builder: build_solver
+    call_cap: 2
+    max_output_tokens: 600
+    output_schema:
+      type: object
+      properties:
+        answer: {type: string}
+        supporting_facts:
+          type: array
+          maxItems: 6
+          items:
+            type: object
+            properties: {title: {type: string}, sent_id: {type: integer}}
+            required: [title, sent_id]
+            additionalProperties: false
+        rationale: {type: string}
+      required: [answer, supporting_facts, rationale]
+      additionalProperties: false
+edges: []

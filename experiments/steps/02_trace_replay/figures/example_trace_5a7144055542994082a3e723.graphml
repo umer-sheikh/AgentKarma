@@ -1,0 +1,285 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+  <key id="d7" for="edge" attr.name="observed" attr.type="boolean" />
+  <key id="d6" for="edge" attr.name="type" attr.type="string" />
+  <key id="d5" for="node" attr.name="round" attr.type="long" />
+  <key id="d4" for="node" attr.name="status" attr.type="string" />
+  <key id="d3" for="node" attr.name="component" attr.type="string" />
+  <key id="d2" for="node" attr.name="agent" attr.type="string" />
+  <key id="d1" for="node" attr.name="kind" attr.type="string" />
+  <key id="d0" for="node" attr.name="index" attr.type="long" />
+  <graph edgedefault="directed">
+    <node id="5a7144055542994082a3e723:e0">
+      <data key="d0">0</data>
+      <data key="d1">task_start</data>
+      <data key="d2" />
+      <data key="d3" />
+      <data key="d4">ok</data>
+      <data key="d5">0</data>
+    </node>
+    <node id="5a7144055542994082a3e723:e1">
+      <data key="d0">1</data>
+      <data key="d1">agent_invocation</data>
+      <data key="d2">planner</data>
+      <data key="d3">agent:planner</data>
+      <data key="d4">ok</data>
+      <data key="d5">0</data>
+    </node>
+    <node id="5a7144055542994082a3e723:e2">
+      <data key="d0">2</data>
+      <data key="d1">model_call</data>
+      <data key="d2">planner</data>
+      <data key="d3">agent:planner</data>
+      <data key="d4">ok</data>
+      <data key="d5">0</data>
+    </node>
+    <node id="5a7144055542994082a3e723:e3">
+      <data key="d0">3</data>
+      <data key="d1">agent_output</data>
+      <data key="d2">planner</data>
+      <data key="d3">agent:planner</data>
+      <data key="d4">ok</data>
+      <data key="d5">0</data>
+    </node>
+    <node id="5a7144055542994082a3e723:e4">
+      <data key="d0">4</data>
+      <data key="d1">message_delivered</data>
+      <data key="d2">retriever_a</data>
+      <data key="d3">edge:planner-&gt;retriever_a</data>
+      <data key="d4">ok</data>
+      <data key="d5">0</data>
+    </node>
+    <node id="5a7144055542994082a3e723:e5">
+      <data key="d0">5</data>
+      <data key="d1">message_delivered</data>
+      <data key="d2">retriever_b</data>
+      <data key="d3">edge:planner-&gt;retriever_b</data>
+      <data key="d4">ok</data>
+      <data key="d5">0</data>
+    </node>
+    <node id="5a7144055542994082a3e723:e6">
+      <data key="d0">6</data>
+      <data key="d1">agent_invocation</data>
+      <data key="d2">retriever_a</data>
+      <data key="d3">agent:retriever_a</data>
+      <data key="d4">ok</data>
+      <data key="d5">0</data>
+    </node>
+    <node id="5a7144055542994082a3e723:e7">
+      <data key="d0">7</data>
+      <data key="d1">model_call</data>
+      <data key="d2">retriever_a</data>
+      <data key="d3">agent:retriever_a</data>
+      <data key="d4">ok</data>
+      <data key="d5">0</data>
+    </node>
+    <node id="5a7144055542994082a3e723:e8">
+      <data key="d0">8</data>
+      <data key="d1">agent_output</data>
+      <data key="d2">retriever_a</data>
+      <data key="d3">agent:retriever_a</data>
+      <data key="d4">ok</data>
+      <data key="d5">0</data>
+    </node>
+    <node id="5a7144055542994082a3e723:e9">
+      <data key="d0">9</data>
+      <data key="d1">agent_invocation</data>
+      <data key="d2">retriever_b</data>
+      <data key="d3">agent:retriever_b</data>
+      <data key="d4">ok</data>
+      <data key="d5">0</data>
+    </node>
+    <node id="5a7144055542994082a3e723:e10">
+      <data key="d0">10</data>
+      <data key="d1">model_call</data>
+      <data key="d2">retriever_b</data>
+      <data key="d3">agent:retriever_b</data>
+      <data key="d4">ok</data>
+      <data key="d5">0</data>
+    </node>
+    <node id="5a7144055542994082a3e723:e11">
+      <data key="d0">11</data>
+      <data key="d1">agent_output</data>
+      <data key="d2">retriever_b</data>
+      <data key="d3">agent:retriever_b</data>
+      <data key="d4">ok</data>
+      <data key="d5">0</data>
+    </node>
+    <node id="5a7144055542994082a3e723:e12">
+      <data key="d0">12</data>
+      <data key="d1">message_delivered</data>
+      <data key="d2">reasoner</data>
+      <data key="d3">edge:retriever_a-&gt;reasoner</data>
+      <data key="d4">ok</data>
+      <data key="d5">0</data>
+    </node>
+    <node id="5a7144055542994082a3e723:e13">
+      <data key="d0">13</data>
+      <data key="d1">message_delivered</data>
+      <data key="d2">reasoner</data>
+      <data key="d3">edge:retriever_b-&gt;reasoner</data>
+      <data key="d4">ok</data>
+      <data key="d5">0</data>
+    </node>
+    <node id="5a7144055542994082a3e723:e14">
+      <data key="d0">14</data>
+      <data key="d1">agent_invocation</data>
+      <data key="d2">reasoner</data>
+      <data key="d3">agent:reasoner</data>
+      <data key="d4">ok</data>
+      <data key="d5">0</data>
+    </node>
+    <node id="5a7144055542994082a3e723:e15">
+      <data key="d0">15</data>
+      <data key="d1">model_call</data>
+      <data key="d2">reasoner</data>
+      <data key="d3">agent:reasoner</data>
+      <data key="d4">ok</data>
+      <data key="d5">0</data>
+    </node>
+    <node id="5a7144055542994082a3e723:e16">
+      <data key="d0">16</data>
+      <data key="d1">agent_output</data>
+      <data key="d2">reasoner</data>
+      <data key="d3">agent:reasoner</data>
+      <data key="d4">ok</data>
+      <data key="d5">0</data>
+    </node>
+    <node id="5a7144055542994082a3e723:e17">
+      <data key="d0">17</data>
+      <data key="d1">message_delivered</data>
+      <data key="d2">verifier_finalizer</data>
+      <data key="d3">edge:reasoner-&gt;verifier_finalizer</data>
+      <data key="d4">ok</data>
+      <data key="d5">0</data>
+    </node>
+    <node id="5a7144055542994082a3e723:e18">
+      <data key="d0">18</data>
+      <data key="d1">agent_invocation</data>
+      <data key="d2">verifier_finalizer</data>
+      <data key="d3">agent:verifier_finalizer</data>
+      <data key="d4">ok</data>
+      <data key="d5">0</data>
+    </node>
+    <node id="5a7144055542994082a3e723:e19">
+      <data key="d0">19</data>
+      <data key="d1">model_call</data>
+      <data key="d2">verifier_finalizer</data>
+      <data key="d3">agent:verifier_finalizer</data>
+      <data key="d4">ok</data>
+      <data key="d5">0</data>
+    </node>
+    <node id="5a7144055542994082a3e723:e20">
+      <data key="d0">20</data>
+      <data key="d1">agent_output</data>
+      <data key="d2">verifier_finalizer</data>
+      <data key="d3">agent:verifier_finalizer</data>
+      <data key="d4">ok</data>
+      <data key="d5">0</data>
+    </node>
+    <node id="5a7144055542994082a3e723:e21">
+      <data key="d0">21</data>
+      <data key="d1">action</data>
+      <data key="d2">verifier_finalizer</data>
+      <data key="d3">agent:verifier_finalizer</data>
+      <data key="d4">ok</data>
+      <data key="d5">0</data>
+    </node>
+    <node id="5a7144055542994082a3e723:e22">
+      <data key="d0">22</data>
+      <data key="d1">task_end</data>
+      <data key="d2" />
+      <data key="d3" />
+      <data key="d4">ok</data>
+      <data key="d5">0</data>
+    </node>
+    <edge source="5a7144055542994082a3e723:e1" target="5a7144055542994082a3e723:e2">
+      <data key="d6">derived_from</data>
+      <data key="d7">True</data>
+    </edge>
+    <edge source="5a7144055542994082a3e723:e2" target="5a7144055542994082a3e723:e3">
+      <data key="d6">derived_from</data>
+      <data key="d7">True</data>
+    </edge>
+    <edge source="5a7144055542994082a3e723:e3" target="5a7144055542994082a3e723:e4">
+      <data key="d6">produced</data>
+      <data key="d7">True</data>
+    </edge>
+    <edge source="5a7144055542994082a3e723:e3" target="5a7144055542994082a3e723:e5">
+      <data key="d6">produced</data>
+      <data key="d7">True</data>
+    </edge>
+    <edge source="5a7144055542994082a3e723:e4" target="5a7144055542994082a3e723:e6">
+      <data key="d6">consumed</data>
+      <data key="d7">True</data>
+    </edge>
+    <edge source="5a7144055542994082a3e723:e5" target="5a7144055542994082a3e723:e9">
+      <data key="d6">consumed</data>
+      <data key="d7">True</data>
+    </edge>
+    <edge source="5a7144055542994082a3e723:e6" target="5a7144055542994082a3e723:e7">
+      <data key="d6">derived_from</data>
+      <data key="d7">True</data>
+    </edge>
+    <edge source="5a7144055542994082a3e723:e7" target="5a7144055542994082a3e723:e8">
+      <data key="d6">derived_from</data>
+      <data key="d7">True</data>
+    </edge>
+    <edge source="5a7144055542994082a3e723:e8" target="5a7144055542994082a3e723:e12">
+      <data key="d6">produced</data>
+      <data key="d7">True</data>
+    </edge>
+    <edge source="5a7144055542994082a3e723:e9" target="5a7144055542994082a3e723:e10">
+      <data key="d6">derived_from</data>
+      <data key="d7">True</data>
+    </edge>
+    <edge source="5a7144055542994082a3e723:e10" target="5a7144055542994082a3e723:e11">
+      <data key="d6">derived_from</data>
+      <data key="d7">True</data>
+    </edge>
+    <edge source="5a7144055542994082a3e723:e11" target="5a7144055542994082a3e723:e13">
+      <data key="d6">produced</data>
+      <data key="d7">True</data>
+    </edge>
+    <edge source="5a7144055542994082a3e723:e12" target="5a7144055542994082a3e723:e14">
+      <data key="d6">consumed</data>
+      <data key="d7">True</data>
+    </edge>
+    <edge source="5a7144055542994082a3e723:e13" target="5a7144055542994082a3e723:e14">
+      <data key="d6">consumed</data>
+      <data key="d7">True</data>
+    </edge>
+    <edge source="5a7144055542994082a3e723:e14" target="5a7144055542994082a3e723:e15">
+      <data key="d6">derived_from</data>
+      <data key="d7">True</data>
+    </edge>
+    <edge source="5a7144055542994082a3e723:e15" target="5a7144055542994082a3e723:e16">
+      <data key="d6">derived_from</data>
+      <data key="d7">True</data>
+    </edge>
+    <edge source="5a7144055542994082a3e723:e16" target="5a7144055542994082a3e723:e17">
+      <data key="d6">produced</data>
+      <data key="d7">True</data>
+    </edge>
+    <edge source="5a7144055542994082a3e723:e17" target="5a7144055542994082a3e723:e18">
+      <data key="d6">consumed</data>
+      <data key="d7">True</data>
+    </edge>
+    <edge source="5a7144055542994082a3e723:e18" target="5a7144055542994082a3e723:e19">
+      <data key="d6">derived_from</data>
+      <data key="d7">True</data>
+    </edge>
+    <edge source="5a7144055542994082a3e723:e19" target="5a7144055542994082a3e723:e20">
+      <data key="d6">derived_from</data>
+      <data key="d7">True</data>
+    </edge>
+    <edge source="5a7144055542994082a3e723:e20" target="5a7144055542994082a3e723:e21">
+      <data key="d6">control_dependency</data>
+      <data key="d7">True</data>
+    </edge>
+    <edge source="5a7144055542994082a3e723:e21" target="5a7144055542994082a3e723:e22">
+      <data key="d6">control_dependency</data>
+      <data key="d7">True</data>
+    </edge>
+  </graph>
+</graphml>

@@ -1,0 +1,12 @@
+metric,value,unit,numerator,denominator,ci_low,ci_high,method,seed,split,config_hash,run_id
+em,0.3333333333333333,fraction,1.0,3,0.0,1.0,static,11,pilot,d552592e7e9b,E0dbg__static__hotpotqa_five_agent__pilot__s11__d552592e7e9b
+f1,0.7222222222222222,fraction,2.166667,3,0.5,1.0,static,11,pilot,d552592e7e9b,E0dbg__static__hotpotqa_five_agent__pilot__s11__d552592e7e9b
+sp_em,0.3333333333333333,fraction,1.0,3,0.0,1.0,static,11,pilot,d552592e7e9b,E0dbg__static__hotpotqa_five_agent__pilot__s11__d552592e7e9b
+sp_f1,0.7222222222222222,fraction,2.166667,3,0.5,1.0,static,11,pilot,d552592e7e9b,E0dbg__static__hotpotqa_five_agent__pilot__s11__d552592e7e9b
+joint_em,0.0,fraction,0.0,3,0.0,0.0,static,11,pilot,d552592e7e9b,E0dbg__static__hotpotqa_five_agent__pilot__s11__d552592e7e9b
+joint_f1,0.5277777777777778,fraction,1.583333,3,0.25,0.6666666666666666,static,11,pilot,d552592e7e9b,E0dbg__static__hotpotqa_five_agent__pilot__s11__d552592e7e9b
+mean_worker_input_tokens,2953.3333333333335,tokens,8860,3,2466.0,3416.0,static,11,pilot,d552592e7e9b,E0dbg__static__hotpotqa_five_agent__pilot__s11__d552592e7e9b
+mean_worker_output_tokens,589.0,tokens,1767,3,414.0,875.0,static,11,pilot,d552592e7e9b,E0dbg__static__hotpotqa_five_agent__pilot__s11__d552592e7e9b
+mean_worker_calls,5.0,calls,15,3,5.0,5.0,static,11,pilot,d552592e7e9b,E0dbg__static__hotpotqa_five_agent__pilot__s11__d552592e7e9b
+mean_latency_ms,16258.366666666669,ms,48775.100000000006,3,12828.4,22575.400000000005,static,11,pilot,d552592e7e9b,E0dbg__static__hotpotqa_five_agent__pilot__s11__d552592e7e9b
+non_ok_task_rate,0.0,fraction,0,3,,,static,11,pilot,d552592e7e9b,E0dbg__static__hotpotqa_five_agent__pilot__s11__d552592e7e9b

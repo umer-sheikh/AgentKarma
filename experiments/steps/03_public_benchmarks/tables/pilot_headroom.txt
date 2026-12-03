@@ -1,0 +1,3 @@
+static sp_prec=0.800 sp_recall=0.490 mean_sp_predicted=1.46 answer_em=0.52 trace_valid=50/50 validation_fail_events=0
+  tasks with <2 predicted sp: 27 / 50
+single sp_prec=0.823 sp_recall=0.554 mean_sp_predicted=1.56 answer_em=0.56 trace_valid=50/50 validation_fail_events=0

@@ -52,7 +52,9 @@ cp .env.example .env && chmod 600 .env      # add ANTHROPIC_API_KEY; never commi
 | `agentkarma doctor --out experiments/steps/00_environment/manifest.json` | implemented (step 00) |
 | `agentkarma budget --stage <stage>` | implemented (step 00) |
 | `agentkarma smoke --out experiments/steps/01_runtime/smoke` | implemented (step 01): live worker latency/throughput/JSON validity + 5-agent toy run |
-| `prepare, run, diagnose, optimize, freeze, matrix, evaluate, report` | planned (steps 03–15) |
+| `agentkarma prepare --benchmark hotpotqa` | implemented (step 03): hashed public/private splits |
+| `agentkarma run --method static\|single --benchmark hotpotqa --split pilot --seed 11` | implemented (step 03); refuses `locked` |
+| `diagnose, optimize, freeze, matrix, evaluate, report` | planned (steps 05–15) |
 
 ## Serve the frozen worker
 
@@ -73,6 +75,14 @@ files are the **editable surface** AgentKarma may patch. Every agent invocation,
 call, delivered or dropped message, memory access and validation is a trace event with
 content-hashed component versions.
 
+## Benchmarks and label isolation
+
+* **HotpotQA distractor**: HF mirror `hotpotqa/hotpot_qa@1908d6a` → official JSON; official
+  `hotpot_evaluate_v1.py` vendored verbatim. Splits pilot 50 / opt 200 / accept 100 (train, hard) and
+  locked 300 (sampled official dev): `data/manifests/hotpotqa_splits.json`.
+* Labels live only in `benchmark_private/` (gitignored data) and are read by a separate evaluator
+  process (`python -I`, no credentials, split allow-list). Optimization code can never score `locked`.
+
 ## Tests
 
 ```bash
@@ -89,4 +99,6 @@ Each step has a git tag `stepNN-pass` once its acceptance gate is met.
 |---|---|---|
 | 00 environment + literature | PASS | 1× RTX 5000 Ada; budget guard; Claude models pinned; 15-item audit → revised hypothesis H1′ ([report](experiments/steps/00_environment/REPORT.md)) |
 | 01 runtime | PASS | typed runtime + 26 tests; live Qwen smoke; 5-agent toy run ([report](experiments/steps/01_runtime/REPORT.md)) |
-| 02–15 | NOT RUN | |
+| 02 trace + replay | PASS | exact recorded replay (20/20), matched no-op + pair probes; no-op variance by snapshot point ([report](experiments/steps/02_trace_replay/REPORT.md)) |
+| 03 public benchmarks | PASS (HotpotQA) / MARBLE deferred | official scorer, isolated evaluator, hashed splits; pilot B0 joint F1 0.419 vs B1 0.448 (n=50, n.s.) ([report](experiments/steps/03_public_benchmarks/REPORT.md)) |
+| 04–15 | NOT RUN | |

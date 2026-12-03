@@ -1,0 +1,54 @@
+{
+ "run_id": "E0pilot__single__hotpotqa_single_agent__pilot__s11__225a4b8d2f5d",
+ "experiment": "E0pilot",
+ "method": "single",
+ "benchmark": "hotpotqa",
+ "split": "pilot",
+ "seed": 11,
+ "config_digest": "225a4b8d2f5d",
+ "network": "hotpotqa_single_agent",
+ "network_version": "sha256:fa79e1fe5cefa525bd531285a706ead8a358e9b6d672faf2ddc04a0ea4b90731",
+ "component_versions": {
+  "agent:solver": "sha256:f11099d6320e33fb868d069585ced29698476eac5a73507d6d2f7b7f4b49eabd"
+ },
+ "worker_model": "qwen3-8b",
+ "settings": {
+  "max_output_tokens": 768,
+  "temperature": 0.2,
+  "top_p": 0.8,
+  "seed": 11,
+  "json_schema": null,
+  "stop": null,
+  "effort": null,
+  "timeout_s": 120.0,
+  "extra": {}
+ },
+ "n_tasks": 50,
+ "split_ids_sha256": "sha256:e6d5eaa14d8a566348d2c47c5872e4723bb259495a69dc55dc74fdcfa2fe6013",
+ "git": {
+  "commit": "41b5122c92961c63ae3f6a3415016487e93ab19c",
+  "dirty": true,
+  "dirty_diff_sha256": "4583e0eaf2bf4442db23c21857b577af6424a97d9efb0bc1e02fb91d5656fc6d"
+ },
+ "started_utc": "2026-12-03T20:38:51.544188+00:00",
+ "status": "complete",
+ "claude_used": false,
+ "finished_utc": "2026-12-03T20:39:19.554953+00:00",
+ "wall_s_this_invocation": 28.0,
+ "resumed_tasks": 0,
+ "official": {
+  "em": 0.56,
+  "f1": 0.6934999999999999,
+  "prec": 0.74,
+  "recall": 0.6755555555555556,
+  "sp_em": 0.22,
+  "sp_f1": 0.6334285714285716,
+  "sp_prec": 0.8233333333333333,
+  "sp_recall": 0.5536666666666665,
+  "joint_em": 0.1,
+  "joint_f1": 0.44796190476190484,
+  "joint_prec": 0.6433333333333334,
+  "joint_recall": 0.37477777777777777
+ },
+ "evaluator_requests": 51
+}

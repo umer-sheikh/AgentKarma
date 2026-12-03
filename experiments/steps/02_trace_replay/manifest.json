@@ -1,0 +1,46 @@
+{
+  "artifacts": [
+    "data/noop_variance.jsonl",
+    "data/noop_variance_meta.json",
+    "metrics.csv",
+    "tables/",
+    "figures/",
+    "logs/"
+  ],
+  "claude_usd": 0.0,
+  "config_sha256": {
+    "configs/networks/hotpotqa/five_agent/harness.py": "f2321a758925beeff4bf4639cfefb1c415cf8a9fdc936db94a7ceb788086015c",
+    "configs/networks/hotpotqa/five_agent/network.yaml": "23101d1a2417d78c491613defc60bd764f708658d7b7d36a415e9e89526c8283",
+    "configs/networks/hotpotqa/five_agent/prompts/planner.md": "87283bab1bdaf42e016c07eea184d8d46839d098ae00a6b6301af4f46b165fa1",
+    "configs/networks/hotpotqa/five_agent/prompts/reasoner.md": "99debe8f85b71bdd06573045f90c98b17c9475005fef9685300e5d21aadd20f6",
+    "configs/networks/hotpotqa/five_agent/prompts/retriever.md": "8571021d94e7bd4f8a7d7bbfd501ecf57e6c581c2d71b12234dd11b4f1c9ecfb",
+    "configs/networks/hotpotqa/five_agent/prompts/verifier.md": "311ef639e877b75d8c1f457fd192501f17d1dfe54961b29c70c5e2b20b74fc4f",
+    "scripts/analysis/noop_variance_report.py": "d2dee30f748f1d52d191a6606cc4338ea3daf35264606c56d694bda6d602568a",
+    "scripts/experiments/noop_variance.py": "ed024389b34ec07b1ecf2b8a9d5422a62237ae695b2717f2afa5bdf2c135eb54"
+  },
+  "created_utc": "2026-12-03T20:50:59.118485+00:00",
+  "data_sha256": {
+    "experiments/steps/02_trace_replay/data/noop_variance.jsonl": "5552d6764c45f36b32de6c57c1214da8411efeaeda49280c7bda0c6f4c1c2f24",
+    "experiments/steps/02_trace_replay/data/noop_variance_meta.json": "8f0af8157b3996142f14e6fea5149583649bc35b7b2ef349aa40fb5f551e1c3e"
+  },
+  "git": {
+    "commit": "41b5122c92961c63ae3f6a3415016487e93ab19c",
+    "dirty": true,
+    "dirty_diff_sha256": "4bc057af64ffbaf53d0bcd1afa20391365e9d87bb815eaa79ef30709a4197bef"
+  },
+  "run_ids": [
+    "s02_noop_variance"
+  ],
+  "seeds": {
+    "K": 5,
+    "noop_base_seed": 1000,
+    "original": 11,
+    "task_sample_seed": 2
+  },
+  "status": "PASS",
+  "step": "02_trace_replay",
+  "worker": {
+    "model": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218"
+  }
+}

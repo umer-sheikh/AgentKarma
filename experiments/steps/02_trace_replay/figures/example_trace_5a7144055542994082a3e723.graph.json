@@ -1,0 +1,348 @@
+{
+ "directed": true,
+ "multigraph": false,
+ "graph": {},
+ "nodes": [
+  {
+   "index": 0,
+   "kind": "task_start",
+   "agent": "",
+   "component": "",
+   "status": "ok",
+   "round": 0,
+   "id": "5a7144055542994082a3e723:e0"
+  },
+  {
+   "index": 1,
+   "kind": "agent_invocation",
+   "agent": "planner",
+   "component": "agent:planner",
+   "status": "ok",
+   "round": 0,
+   "id": "5a7144055542994082a3e723:e1"
+  },
+  {
+   "index": 2,
+   "kind": "model_call",
+   "agent": "planner",
+   "component": "agent:planner",
+   "status": "ok",
+   "round": 0,
+   "id": "5a7144055542994082a3e723:e2"
+  },
+  {
+   "index": 3,
+   "kind": "agent_output",
+   "agent": "planner",
+   "component": "agent:planner",
+   "status": "ok",
+   "round": 0,
+   "id": "5a7144055542994082a3e723:e3"
+  },
+  {
+   "index": 4,
+   "kind": "message_delivered",
+   "agent": "retriever_a",
+   "component": "edge:planner->retriever_a",
+   "status": "ok",
+   "round": 0,
+   "id": "5a7144055542994082a3e723:e4"
+  },
+  {
+   "index": 5,
+   "kind": "message_delivered",
+   "agent": "retriever_b",
+   "component": "edge:planner->retriever_b",
+   "status": "ok",
+   "round": 0,
+   "id": "5a7144055542994082a3e723:e5"
+  },
+  {
+   "index": 6,
+   "kind": "agent_invocation",
+   "agent": "retriever_a",
+   "component": "agent:retriever_a",
+   "status": "ok",
+   "round": 0,
+   "id": "5a7144055542994082a3e723:e6"
+  },
+  {
+   "index": 7,
+   "kind": "model_call",
+   "agent": "retriever_a",
+   "component": "agent:retriever_a",
+   "status": "ok",
+   "round": 0,
+   "id": "5a7144055542994082a3e723:e7"
+  },
+  {
+   "index": 8,
+   "kind": "agent_output",
+   "agent": "retriever_a",
+   "component": "agent:retriever_a",
+   "status": "ok",
+   "round": 0,
+   "id": "5a7144055542994082a3e723:e8"
+  },
+  {
+   "index": 9,
+   "kind": "agent_invocation",
+   "agent": "retriever_b",
+   "component": "agent:retriever_b",
+   "status": "ok",
+   "round": 0,
+   "id": "5a7144055542994082a3e723:e9"
+  },
+  {
+   "index": 10,
+   "kind": "model_call",
+   "agent": "retriever_b",
+   "component": "agent:retriever_b",
+   "status": "ok",
+   "round": 0,
+   "id": "5a7144055542994082a3e723:e10"
+  },
+  {
+   "index": 11,
+   "kind": "agent_output",
+   "agent": "retriever_b",
+   "component": "agent:retriever_b",
+   "status": "ok",
+   "round": 0,
+   "id": "5a7144055542994082a3e723:e11"
+  },
+  {
+   "index": 12,
+   "kind": "message_delivered",
+   "agent": "reasoner",
+   "component": "edge:retriever_a->reasoner",
+   "status": "ok",
+   "round": 0,
+   "id": "5a7144055542994082a3e723:e12"
+  },
+  {
+   "index": 13,
+   "kind": "message_delivered",
+   "agent": "reasoner",
+   "component": "edge:retriever_b->reasoner",
+   "status": "ok",
+   "round": 0,
+   "id": "5a7144055542994082a3e723:e13"
+  },
+  {
+   "index": 14,
+   "kind": "agent_invocation",
+   "agent": "reasoner",
+   "component": "agent:reasoner",
+   "status": "ok",
+   "round": 0,
+   "id": "5a7144055542994082a3e723:e14"
+  },
+  {
+   "index": 15,
+   "kind": "model_call",
+   "agent": "reasoner",
+   "component": "agent:reasoner",
+   "status": "ok",
+   "round": 0,
+   "id": "5a7144055542994082a3e723:e15"
+  },
+  {
+   "index": 16,
+   "kind": "agent_output",
+   "agent": "reasoner",
+   "component": "agent:reasoner",
+   "status": "ok",
+   "round": 0,
+   "id": "5a7144055542994082a3e723:e16"
+  },
+  {
+   "index": 17,
+   "kind": "message_delivered",
+   "agent": "verifier_finalizer",
+   "component": "edge:reasoner->verifier_finalizer",
+   "status": "ok",
+   "round": 0,
+   "id": "5a7144055542994082a3e723:e17"
+  },
+  {
+   "index": 18,
+   "kind": "agent_invocation",
+   "agent": "verifier_finalizer",
+   "component": "agent:verifier_finalizer",
+   "status": "ok",
+   "round": 0,
+   "id": "5a7144055542994082a3e723:e18"
+  },
+  {
+   "index": 19,
+   "kind": "model_call",
+   "agent": "verifier_finalizer",
+   "component": "agent:verifier_finalizer",
+   "status": "ok",
+   "round": 0,
+   "id": "5a7144055542994082a3e723:e19"
+  },
+  {
+   "index": 20,
+   "kind": "agent_output",
+   "agent": "verifier_finalizer",
+   "component": "agent:verifier_finalizer",
+   "status": "ok",
+   "round": 0,
+   "id": "5a7144055542994082a3e723:e20"
+  },
+  {
+   "index": 21,
+   "kind": "action",
+   "agent": "verifier_finalizer",
+   "component": "agent:verifier_finalizer",
+   "status": "ok",
+   "round": 0,
+   "id": "5a7144055542994082a3e723:e21"
+  },
+  {
+   "index": 22,
+   "kind": "task_end",
+   "agent": "",
+   "component": "",
+   "status": "ok",
+   "round": 0,
+   "id": "5a7144055542994082a3e723:e22"
+  }
+ ],
+ "links": [
+  {
+   "type": "derived_from",
+   "observed": true,
+   "source": "5a7144055542994082a3e723:e1",
+   "target": "5a7144055542994082a3e723:e2"
+  },
+  {
+   "type": "derived_from",
+   "observed": true,
+   "source": "5a7144055542994082a3e723:e2",
+   "target": "5a7144055542994082a3e723:e3"
+  },
+  {
+   "type": "produced",
+   "observed": true,
+   "source": "5a7144055542994082a3e723:e3",
+   "target": "5a7144055542994082a3e723:e4"
+  },
+  {
+   "type": "produced",
+   "observed": true,
+   "source": "5a7144055542994082a3e723:e3",
+   "target": "5a7144055542994082a3e723:e5"
+  },
+  {
+   "type": "consumed",
+   "observed": true,
+   "source": "5a7144055542994082a3e723:e4",
+   "target": "5a7144055542994082a3e723:e6"
+  },
+  {
+   "type": "consumed",
+   "observed": true,
+   "source": "5a7144055542994082a3e723:e5",
+   "target": "5a7144055542994082a3e723:e9"
+  },
+  {
+   "type": "derived_from",
+   "observed": true,
+   "source": "5a7144055542994082a3e723:e6",
+   "target": "5a7144055542994082a3e723:e7"
+  },
+  {
+   "type": "derived_from",
+   "observed": true,
+   "source": "5a7144055542994082a3e723:e7",
+   "target": "5a7144055542994082a3e723:e8"
+  },
+  {
+   "type": "produced",
+   "observed": true,
+   "source": "5a7144055542994082a3e723:e8",
+   "target": "5a7144055542994082a3e723:e12"
+  },
+  {
+   "type": "derived_from",
+   "observed": true,
+   "source": "5a7144055542994082a3e723:e9",
+   "target": "5a7144055542994082a3e723:e10"
+  },
+  {
+   "type": "derived_from",
+   "observed": true,
+   "source": "5a7144055542994082a3e723:e10",
+   "target": "5a7144055542994082a3e723:e11"
+  },
+  {
+   "type": "produced",
+   "observed": true,
+   "source": "5a7144055542994082a3e723:e11",
+   "target": "5a7144055542994082a3e723:e13"
+  },
+  {
+   "type": "consumed",
+   "observed": true,
+   "source": "5a7144055542994082a3e723:e12",
+   "target": "5a7144055542994082a3e723:e14"
+  },
+  {
+   "type": "consumed",
+   "observed": true,
+   "source": "5a7144055542994082a3e723:e13",
+   "target": "5a7144055542994082a3e723:e14"
+  },
+  {
+   "type": "derived_from",
+   "observed": true,
+   "source": "5a7144055542994082a3e723:e14",
+   "target": "5a7144055542994082a3e723:e15"
+  },
+  {
+   "type": "derived_from",
+   "observed": true,
+   "source": "5a7144055542994082a3e723:e15",
+   "target": "5a7144055542994082a3e723:e16"
+  },
+  {
+   "type": "produced",
+   "observed": true,
+   "source": "5a7144055542994082a3e723:e16",
+   "target": "5a7144055542994082a3e723:e17"
+  },
+  {
+   "type": "consumed",
+   "observed": true,
+   "source": "5a7144055542994082a3e723:e17",
+   "target": "5a7144055542994082a3e723:e18"
+  },
+  {
+   "type": "derived_from",
+   "observed": true,
+   "source": "5a7144055542994082a3e723:e18",
+   "target": "5a7144055542994082a3e723:e19"
+  },
+  {
+   "type": "derived_from",
+   "observed": true,
+   "source": "5a7144055542994082a3e723:e19",
+   "target": "5a7144055542994082a3e723:e20"
+  },
+  {
+   "type": "control_dependency",
+   "observed": true,
+   "source": "5a7144055542994082a3e723:e20",
+   "target": "5a7144055542994082a3e723:e21"
+  },
+  {
+   "type": "control_dependency",
+   "observed": true,
+   "source": "5a7144055542994082a3e723:e21",
+   "target": "5a7144055542994082a3e723:e22"
+  }
+ ]
+}

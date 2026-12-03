@@ -6,8 +6,8 @@ All steps start as NOT RUN. Claude spend to date is in `artifacts/cost_ledger.js
 |---|---|---|---|---|
 | 00_environment | E0 | PASS (2026-12-04) | [Report](steps/00_environment/REPORT.md) | doctor manifest; `s00_claude_ping` ($0.002) |
 | 01_runtime | E0 | PASS (2026-12-04) | [Report](steps/01_runtime/REPORT.md) | `s01_smoke_20261203T202150`, `s01_network_smoke` (synthetic toy) |
-| 02_trace_replay | E0 | NOT RUN | [Report](steps/02_trace_replay/REPORT.md) | TBD |
-| 03_public_benchmarks | E0 | NOT RUN | [Report](steps/03_public_benchmarks/REPORT.md) | TBD |
+| 02_trace_replay | E0 | PASS (2026-12-04) | [Report](steps/02_trace_replay/REPORT.md) | `s02_noop_variance` (20 pilot tasks × 3 points × K=5) |
+| 03_public_benchmarks | E0 | PASS (HotpotQA); MARBLE DEFERRED | [Report](steps/03_public_benchmarks/REPORT.md) | `E0pilot__static__…1a64841b5e93` (B0), `E0pilot__single__…225a4b8d2f5d` (B1) |
 | 04_controlled_benchmark | E0 | NOT RUN | [Report](steps/04_controlled_benchmark/REPORT.md) | TBD |
 | 05_critic_ledger | E0/E1 | NOT RUN | [Report](steps/05_critic_ledger/REPORT.md) | TBD |
 | 06_probe_patch | E0/E5 | NOT RUN | [Report](steps/06_probe_patch/REPORT.md) | TBD |
@@ -22,5 +22,12 @@ All steps start as NOT RUN. Claude spend to date is in `artifacts/cost_ledger.js
 | 15_paper_assets | E1–E9 | NOT RUN | [Report](steps/15_paper_assets/REPORT.md) | TBD |
 
 ## Protocol changes
+
+| Date | Change | Reason | Version | Affected runs |
+|---|---|---|---|---|
+| 2026-12-04 | Step 02 variance experiment executed after the step-03 HotpotQA adapter | real tasks needed for no-op variance | — | `s02_noop_variance` |
+| 2026-12-04 | HotpotQA train pools restricted to level=hard (D015); HF mirror instead of CMU host (D013) | match dev difficulty; host unreachable | splits seed 20261204 | all HotpotQA runs |
+| 2026-12-04 | Proposed H1′ + B4+L ablation (pending user review) | related-work audit (Meta-Harness ablation) | — | none yet |
+
 
 Record any change before locked evaluation, with reason, version and affected runs.

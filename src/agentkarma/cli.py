@@ -56,6 +56,56 @@ def _cmd_smoke(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_prepare(args: argparse.Namespace) -> int:
+    if args.benchmark != "hotpotqa":
+        print(f"prepare: benchmark {args.benchmark} not implemented yet", file=sys.stderr)
+        return 2
+    from agentkarma.benchmarks.hotpotqa.prepare import default_paths, prepare
+
+    p = default_paths()
+    m = prepare(p["src"], p["public"], p["private"], p["manifest"], (p["src"] / "HF_REVISION").read_text().strip())
+    for k, v in m["splits"].items():
+        print(f"{k:7s} n={v['n']:4d} by_type={v['by_type']} ids={v['ids_sha256'][:23]}")
+    return 0
+
+
+def _cmd_run(args: argparse.Namespace) -> int:
+    import asyncio
+
+    from agentkarma.evaluation.client import EvaluatorClient
+    from agentkarma.evaluation.runner import run_split
+    from agentkarma.providers.base import GenerationSettings
+    from agentkarma.providers.vllm import VLLMProvider
+    from agentkarma.utils import load_env, repo_root
+
+    if args.split == "locked":
+        print("run: the locked split is only scored by `agentkarma evaluate` after freeze", file=sys.stderr)
+        return 2
+    if args.benchmark != "hotpotqa":
+        print(f"run: benchmark {args.benchmark} not implemented yet", file=sys.stderr)
+        return 2
+    from agentkarma.benchmarks.hotpotqa.adapter import HotpotQA
+
+    env = load_env()
+    networks = {"static": "five_agent", "single": "single_agent"}
+    net = args.network or networks[args.method]
+    ws = repo_root() / "configs/networks" / args.benchmark / net
+    prov = VLLMProvider(args.base_url or env.get("QWEN_BASE_URL", "http://127.0.0.1:8000/v1"), args.model)
+    settings = GenerationSettings(temperature=float(env.get("WORKER_TEMPERATURE", 0.2)), top_p=0.8,
+                                  max_output_tokens=int(env.get("WORKER_MAX_OUTPUT", 768)))
+    bench = HotpotQA()
+    ids = bench.list_tasks(args.split)[: args.limit] if args.limit else None
+    with EvaluatorClient() as ev:
+        res = asyncio.run(run_split(bench=bench, split=args.split, workspace_dir=ws, provider=prov, settings=settings,
+                                    method=args.method, experiment=args.experiment, seed=args.seed,
+                                    concurrency=args.concurrency, evaluator=ev, task_ids=ids))
+    o = res["official"]
+    print(f"run_id={res['run_id']} n={res['n']} non_ok={res['non_ok']} wall={res['wall_s']:.1f}s")
+    print("  " + " ".join(f"{k}={o[k]:.4f}" for k in ("em", "f1", "sp_em", "sp_f1", "joint_em", "joint_f1")))
+    print(f"  -> {res['out']}")
+    return 0
+
+
 def _not_yet(step: str):
     def f(args: argparse.Namespace) -> int:
         print(f"agentkarma {args.command}: NOT IMPLEMENTED yet (planned in step {step})", file=sys.stderr)
@@ -84,7 +134,26 @@ def build_parser() -> argparse.ArgumentParser:
     sm.add_argument("--out", default="experiments/steps/01_runtime/smoke")
     sm.set_defaults(func=_cmd_smoke)
 
-    for name, step in (("prepare", "03"), ("run", "03"), ("diagnose", "05"),
+    pr = sub.add_parser("prepare", help="build public tasks, private gold and hashed split manifest")
+    pr.add_argument("--benchmark", required=True)
+    pr.add_argument("--config", default=None)
+    pr.set_defaults(func=_cmd_prepare)
+
+    ru = sub.add_parser("run", help="run a (non-optimized) network on a non-locked split")
+    ru.add_argument("--method", required=True, choices=["static", "single"])
+    ru.add_argument("--benchmark", required=True)
+    ru.add_argument("--split", required=True)
+    ru.add_argument("--seed", type=int, default=11)
+    ru.add_argument("--network", default=None)
+    ru.add_argument("--experiment", default="E0")
+    ru.add_argument("--concurrency", type=int, default=8)
+    ru.add_argument("--limit", type=int, default=None)
+    ru.add_argument("--model", default="qwen3-8b")
+    ru.add_argument("--base-url", default=None)
+    ru.add_argument("--config", default=None)
+    ru.set_defaults(func=_cmd_run)
+
+    for name, step in (("diagnose", "05"),
                        ("optimize", "07"), ("freeze", "07"), ("matrix", "07"), ("evaluate", "07"),
                        ("report", "15")):
         s = sub.add_parser(name)

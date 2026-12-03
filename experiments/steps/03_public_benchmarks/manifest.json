@@ -1,0 +1,51 @@
+{
+  "artifacts": [
+    "tables/",
+    "logs/",
+    "../../../artifacts/runs/E0pilot__static__hotpotqa_five_agent__pilot__s11__1a64841b5e93/",
+    "../../../artifacts/runs/E0pilot__single__hotpotqa_single_agent__pilot__s11__225a4b8d2f5d/"
+  ],
+  "claude_usd": 0.0,
+  "config_sha256": {
+    "benchmark_private/evaluator_server.py": "9ad66a79a55d8f2da209bb439911b4f311d2b9fa471db4b4e5c861860cf2668d",
+    "benchmark_private/hotpotqa/hotpot_evaluate_v1.py": "d35fc91a6db21d791dbdda11daf3856e9359f5701d54e3eefba20d88fecc02c0",
+    "benchmark_private/hotpotqa/score.py": "8dfcbc21fd4be8976a8ac3154b25902f77d59c8157de8e4132c93287787915c1",
+    "configs/networks/hotpotqa/five_agent/harness.py": "f2321a758925beeff4bf4639cfefb1c415cf8a9fdc936db94a7ceb788086015c",
+    "configs/networks/hotpotqa/five_agent/network.yaml": "23101d1a2417d78c491613defc60bd764f708658d7b7d36a415e9e89526c8283",
+    "configs/networks/hotpotqa/five_agent/prompts/planner.md": "87283bab1bdaf42e016c07eea184d8d46839d098ae00a6b6301af4f46b165fa1",
+    "configs/networks/hotpotqa/five_agent/prompts/reasoner.md": "99debe8f85b71bdd06573045f90c98b17c9475005fef9685300e5d21aadd20f6",
+    "configs/networks/hotpotqa/five_agent/prompts/retriever.md": "8571021d94e7bd4f8a7d7bbfd501ecf57e6c581c2d71b12234dd11b4f1c9ecfb",
+    "configs/networks/hotpotqa/five_agent/prompts/verifier.md": "311ef639e877b75d8c1f457fd192501f17d1dfe54961b29c70c5e2b20b74fc4f",
+    "configs/networks/hotpotqa/single_agent/harness.py": "4c3efb15cca8cb4e0e2c371904afffb4c7e1aa56cb1c9d22dada0ed0164e4426",
+    "configs/networks/hotpotqa/single_agent/network.yaml": "da1740d04149c21a58f5d951c94377fd406f8282b473cc5dd5c396c4d3e0dffb",
+    "configs/networks/hotpotqa/single_agent/prompts/solver.md": "52a794968136d186b9ec17312b119f2d6e7bdb6fa6ad63cbb7c096a2b422f169",
+    "data/manifests/hotpotqa_splits.json": "6a1db84081607c9e6ca6e2b9c1301b9c6897203aa5f7b1f691c3204f64c5fa22"
+  },
+  "created_utc": "2026-12-03T20:50:59.145886+00:00",
+  "data": {
+    "config": "distractor",
+    "hf_dataset": "hotpotqa/hotpot_qa",
+    "official_scorer_sha256": "d35fc91a6db21d791dbdda11daf3856e9359f5701d54e3eefba20d88fecc02c0",
+    "revision": "1908d6afbbead072334abe2965f91bd2709910ab",
+    "split_seed": 20261204
+  },
+  "git": {
+    "commit": "41b5122c92961c63ae3f6a3415016487e93ab19c",
+    "dirty": true,
+    "dirty_diff_sha256": "4bc057af64ffbaf53d0bcd1afa20391365e9d87bb815eaa79ef30709a4197bef"
+  },
+  "marble": {
+    "blocker": "Docker Compose required; podman unusable (no crun, no /run/user); no native postgres; singularity-ce 4.1.1 available (untested port)",
+    "status": "DEFERRED"
+  },
+  "run_ids": [
+    "E0pilot__static__hotpotqa_five_agent__pilot__s11__1a64841b5e93",
+    "E0pilot__single__hotpotqa_single_agent__pilot__s11__225a4b8d2f5d",
+    "E0dbg__static__hotpotqa_five_agent__pilot__s11__d552592e7e9b (debug, unused)"
+  ],
+  "seeds": {
+    "run": 11
+  },
+  "status": "PASS (HotpotQA); MARBLE DEFERRED",
+  "step": "03_public_benchmarks"
+}
