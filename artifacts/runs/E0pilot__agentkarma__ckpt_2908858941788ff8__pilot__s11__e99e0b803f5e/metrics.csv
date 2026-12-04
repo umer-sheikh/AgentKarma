@@ -1,0 +1,12 @@
+metric,value,unit,numerator,denominator,ci_low,ci_high,method,seed,split,config_hash,run_id
+em,0.52,fraction,26.0,50,0.38,0.66,agentkarma,11,pilot,e99e0b803f5e,E0pilot__agentkarma__ckpt_2908858941788ff8__pilot__s11__e99e0b803f5e
+f1,0.666974358974359,fraction,33.348718,50,0.5509666666666667,0.7776410256410256,agentkarma,11,pilot,e99e0b803f5e,E0pilot__agentkarma__ckpt_2908858941788ff8__pilot__s11__e99e0b803f5e
+sp_em,0.14,fraction,7.0,50,0.06,0.24,agentkarma,11,pilot,e99e0b803f5e,E0pilot__agentkarma__ckpt_2908858941788ff8__pilot__s11__e99e0b803f5e
+sp_f1,0.5974285714285716,fraction,29.871429,50,0.5226666666666666,0.6667619047619047,agentkarma,11,pilot,e99e0b803f5e,E0pilot__agentkarma__ckpt_2908858941788ff8__pilot__s11__e99e0b803f5e
+joint_em,0.06,fraction,3.0,50,0.0,0.14,agentkarma,11,pilot,e99e0b803f5e,E0pilot__agentkarma__ckpt_2908858941788ff8__pilot__s11__e99e0b803f5e
+joint_f1,0.42741558441558447,fraction,21.370779,50,0.3399861471861471,0.5109414502164503,agentkarma,11,pilot,e99e0b803f5e,E0pilot__agentkarma__ckpt_2908858941788ff8__pilot__s11__e99e0b803f5e
+mean_worker_input_tokens,3144.42,tokens,157221,50,3014.2389999999996,3271.0314999999996,agentkarma,11,pilot,e99e0b803f5e,E0pilot__agentkarma__ckpt_2908858941788ff8__pilot__s11__e99e0b803f5e
+mean_worker_output_tokens,617.62,tokens,30881,50,580.0195,656.7239999999999,agentkarma,11,pilot,e99e0b803f5e,E0pilot__agentkarma__ckpt_2908858941788ff8__pilot__s11__e99e0b803f5e
+mean_worker_calls,5.0,calls,250,50,5.0,5.0,agentkarma,11,pilot,e99e0b803f5e,E0pilot__agentkarma__ckpt_2908858941788ff8__pilot__s11__e99e0b803f5e
+mean_latency_ms,24430.276,ms,1221513.8,50,23155.819249999997,25736.6702,agentkarma,11,pilot,e99e0b803f5e,E0pilot__agentkarma__ckpt_2908858941788ff8__pilot__s11__e99e0b803f5e
+non_ok_task_rate,0.0,fraction,0,50,,,agentkarma,11,pilot,e99e0b803f5e,E0pilot__agentkarma__ckpt_2908858941788ff8__pilot__s11__e99e0b803f5e

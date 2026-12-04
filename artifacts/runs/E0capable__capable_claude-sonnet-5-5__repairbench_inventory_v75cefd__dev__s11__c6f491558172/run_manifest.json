@@ -1,0 +1,59 @@
+{
+ "run_id": "E0capable__capable_claude-sonnet-5-5__repairbench_inventory_v75cefd__dev__s11__c6f491558172",
+ "experiment": "E0capable",
+ "method": "capable_claude-sonnet-5-5",
+ "benchmark": "repairbench_inventory",
+ "split": "dev",
+ "seed": 11,
+ "config_digest": "c6f491558172",
+ "network": "repairbench_inventory_v75cefd",
+ "network_version": "sha256:02ce6f08984a046d5f521b183df93087fcef0ebf5a91a6c96a96952230c7b030",
+ "component_versions": {
+  "agent:planner": "sha256:95845e876b727143dd881050b9d8ec6296171db4161e250ba191b1b0e09e4fdd",
+  "agent:retriever_a": "sha256:227112934f72c7a9dc4830ddf0f1c6d75b6c02b7e02a3c1008a3acdd79fac6d2",
+  "agent:retriever_b": "sha256:3495f51dc4b993d3c7d2355bbb1239a1d3b31e8914fc68b78c00886f4afeb70d",
+  "agent:integrator": "sha256:71d715af1960c1a950da229a4451e8754e124bacae527d7792b1a6e208ab6385",
+  "agent:verifier_finalizer": "sha256:b0a3c2d02694e023aeb645e7054edc97aa66a7c1046cce023ee506f56790399d",
+  "edge:planner->retriever_a": "sha256:55a1e8812746c709a30465901649dfd5ececfde7e2e1cd56f2e33943dde192bb",
+  "edge:planner->retriever_b": "sha256:e8e6056ad718f5ed1888fe28b323cb4f9eae9a1fa5aacb5e78c2eb6d4f27d95d",
+  "edge:planner->integrator": "sha256:e10148696fd8e3669e8ff3cfbede8dc246a5cc44e817283d862fdd8110f9b595",
+  "edge:planner->verifier_finalizer": "sha256:c378fa2de5e057c3d8302cc15204baac0fe6baf964f042f8684b1a44157f268f",
+  "edge:retriever_a->integrator": "sha256:7ed81cb23b710c3b26936eae277cd4f8f4b12cd13686bbaf47c27503ad46e114",
+  "edge:retriever_b->integrator": "sha256:a0990f8145f9f65997051d9daf21a20ec41cda595f6f14e30b024c65e17305fd",
+  "edge:integrator->verifier_finalizer": "sha256:28e175c106949234ecec9cc7c8fbeddb70c7f44f370898678a2236ec8d045dde"
+ },
+ "worker_model": "claude-sonnet-5-5",
+ "code_digest": "sha256:6be78742b732586c29a60efd821531d86a729535d48f9f18b40686579f7a935b",
+ "settings": {
+  "max_output_tokens": 1200,
+  "temperature": null,
+  "top_p": null,
+  "seed": 11,
+  "json_schema": null,
+  "stop": null,
+  "effort": null,
+  "timeout_s": 120.0,
+  "extra": {}
+ },
+ "n_tasks": 2,
+ "split_ids_sha256": "sha256:59af17aebc4d1e165a282f469fd9194de0c6c174dd0aab8d09cf7e025324c053",
+ "git": {
+  "commit": "ec30b826efc55dbef5550ff953fc5e8b9f8b8c9c",
+  "dirty": true,
+  "dirty_diff_sha256": "8fa8c23ccf0eb2d1493875185f81663e96dc15eb1965f80e9fd573a2b5fd777e"
+ },
+ "started_utc": "2026-12-04T06:34:38.167678+00:00",
+ "status": "complete",
+ "claude_used": false,
+ "finished_utc": "2026-12-04T06:35:01.043330+00:00",
+ "wall_s_this_invocation": 22.9,
+ "resumed_tasks": 0,
+ "official": {
+  "success": 1.0,
+  "feasible": 1.0,
+  "valid_record": 1.0,
+  "proof_ok": 1.0,
+  "cost_correct": 1.0
+ },
+ "evaluator_requests": 3
+}

@@ -1,0 +1,21 @@
+
+$ /home/muhammad.sheikh/Downloads/Phd/ml8502_project/AgentKarma/.venv/bin/agentkarma optimize --method random --benchmark repairbench --episodes 3 --batch-size 4 --stage s08_pilot --seed 11 --tag pilot --variant vccd73f
+optimize opt__random__inventory_vccd73f__s11__pilot: episodes=3 batch=4 stream=12 panel=6
+  plan (upper bounds): {'max_worker_task_runs': 48, 'max_critic_calls': 0, 'max_programmer_calls': 6, 'worst_case_usd': 1.2000000000000002}
+{
+ "status": "completed",
+ "episodes_run": 3,
+ "final_version": "sha256:896a857bb30d62d5aa7efe017edffcdeaa3a73ac318e9a0c8d897ff67febabbd",
+ "costs": {
+  "worker_task_runs": 36,
+  "worker_input_tokens": 203076,
+  "worker_output_tokens": 54032,
+  "claude_usd": 0.173639,
+  "claude_input_tokens": 21187,
+  "claude_output_tokens": 5462,
+  "probe_replays": 0
+ },
+ "wall_s": 430.6,
+ "method": "random"
+}
+{"global_spent_usd": 10.883696, "global_cap_usd": 100.0, "stage": "s08_pilot", "stage_spent_usd": 6.79515, "stage_cap_usd": 15.0, "run_id": "opt__random__inventory_vccd73f__s11__pilot", "run_spent_usd": 0.173639, "run_cap_usd": 2.0}

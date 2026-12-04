@@ -1,0 +1,14 @@
+
+$ /home/muhammad.sheikh/Downloads/Phd/ml8502_project/AgentKarma/.venv/bin/agentkarma evaluate --checkpoint 9157962ee1a949ae --benchmark repairbench --split locked --no-critic --experiment E0pilot --method lowest_karma --seed 11 --concurrency 8 --variant vf81a81
+{
+ "run_id": "E0pilot__lowest_karma__ckpt_9157962ee1a949ae__locked__s11__e38b88bb288f",
+ "official": {
+  "success": 0.9166666666666666,
+  "feasible": 1.0,
+  "valid_record": 1.0,
+  "proof_ok": 1.0,
+  "cost_correct": 1.0
+ },
+ "n": 12,
+ "non_ok": 0
+}

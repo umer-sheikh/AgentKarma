@@ -1,0 +1,109 @@
+# HotpotQA distractor, five logical agents sharing one frozen Qwen3-8B.
+# Access (documented in docs/protocol.md):
+#   planner            question + the 10 paragraph titles (no sentences)
+#   retriever_a        question + plan + paragraphs 0-4 with sentence ids
+#   retriever_b        question + plan + paragraphs 5-9 with sentence ids
+#   reasoner           question + evidence messages from both retrievers
+#   verifier_finalizer question + reasoner proposal + the exact cited sentences (looked up by id)
+name: hotpotqa_five_agent
+schema_version: "1"
+entry: [planner]
+terminal: verifier_finalizer
+max_feedback_rounds: 0          # optional bounded verify->reason round; enabled only by config
+worker_budget: {max_calls: 16, max_output_tokens: 5000, max_input_tokens: 60000}
+agents:
+  - id: planner
+    role: planner
+    prompt_file: prompts/planner.md
+    context_builder: build_planner
+    call_cap: 2
+    max_output_tokens: 300
+    output_schema:
+      type: object
+      properties:
+        subquestions: {type: array, items: {type: string}, maxItems: 4}
+        focus_titles: {type: array, items: {type: string}, maxItems: 4}
+      required: [subquestions, focus_titles]
+      additionalProperties: false
+  - id: retriever_a
+    role: retriever
+    prompt_file: prompts/retriever.md
+    context_builder: build_retriever
+    context_policy: {paragraph_slice: [0, 5]}
+    call_cap: 2
+    max_output_tokens: 500
+    output_schema: &retriever_schema
+      type: object
+      properties:
+        evidence:
+          type: array
+          maxItems: 6
+          items:
+            type: object
+            properties:
+              title: {type: string}
+              sent_id: {type: integer}
+              text: {type: string}
+            required: [title, sent_id, text]
+            additionalProperties: false
+        partial_answer: {type: string}
+      required: [evidence, partial_answer]
+      additionalProperties: false
+  - id: retriever_b
+    role: retriever
+    prompt_file: prompts/retriever.md
+    context_builder: build_retriever
+    context_policy: {paragraph_slice: [5, 10]}
+    call_cap: 2
+    max_output_tokens: 500
+    output_schema: *retriever_schema
+  - id: reasoner
+    role: reasoner
+    prompt_file: prompts/reasoner.md
+    context_builder: build_reasoner
+    call_cap: 2
+    max_output_tokens: 400
+    output_schema: &answer_schema
+      type: object
+      properties:
+        answer: {type: string}
+        supporting_facts:
+          type: array
+          maxItems: 6
+          items:
+            type: object
+            properties: {title: {type: string}, sent_id: {type: integer}}
+            required: [title, sent_id]
+            additionalProperties: false
+        rationale: {type: string}
+      required: [answer, supporting_facts, rationale]
+      additionalProperties: false
+  - id: verifier_finalizer
+    role: verifier
+    prompt_file: prompts/verifier.md
+    context_builder: build_verifier
+    call_cap: 2
+    max_output_tokens: 400
+    output_schema:
+      type: object
+      properties:
+        answer: {type: string}
+        supporting_facts:
+          type: array
+          maxItems: 6
+          items:
+            type: object
+            properties: {title: {type: string}, sent_id: {type: integer}}
+            required: [title, sent_id]
+            additionalProperties: false
+        verdict: {enum: [accept, revise]}
+        issue: {type: string}
+      required: [answer, supporting_facts, verdict, issue]
+      additionalProperties: false
+edges:
+  - {sender: planner, recipient: retriever_a, contract: pass_plan, required_fields: [subquestions]}
+  - {sender: planner, recipient: retriever_b, contract: pass_plan, required_fields: [subquestions]}
+  - {sender: retriever_a, recipient: reasoner, contract: pass_evidence, required_fields: [evidence]}
+  - {sender: retriever_b, recipient: reasoner, contract: pass_evidence, required_fields: [evidence]}
+  - {sender: reasoner, recipient: verifier_finalizer, contract: pass_proposal, required_fields: [answer, supporting_facts]}
+  - {sender: verifier_finalizer, recipient: reasoner, contract: pass_revision, condition: needs_revision, feedback: true}

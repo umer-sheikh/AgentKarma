@@ -1,0 +1,58 @@
+{
+ "args": {
+  "command": "optimize",
+  "method": "random",
+  "benchmark": "repairbench",
+  "domain": null,
+  "variant": "vccd73f",
+  "config": "configs/experiments/pilot.yaml",
+  "seed": 11,
+  "episodes": 3,
+  "batch_size": 4,
+  "stage": "s08_pilot",
+  "tag": "pilot",
+  "base_url": null,
+  "dry_run": false,
+  "func": null
+ },
+ "config": {
+  "optimizer": {
+   "episodes": 3,
+   "batch_size": 4,
+   "max_critic_tasks": 4,
+   "probe_tasks": 3,
+   "accept_panel_size": 6,
+   "concurrency": 8,
+   "raw_history_chars": 60000
+  },
+  "accept_rule": {
+   "min_gain": 0.02,
+   "lower_bound": -0.02,
+   "max_regression": 0.05
+  },
+  "cost_model_usd": {
+   "critic_call": 0.1,
+   "programmer_call": 0.2
+  },
+  "methods": [
+   "agentkarma",
+   "raw_history",
+   "lowest_karma",
+   "random"
+  ],
+  "seeds": [
+   11
+  ],
+  "repairbench_variants": "all_faulty",
+  "hotpotqa": {
+   "stream_split": "opt",
+   "panel_split": "accept"
+  }
+ },
+ "plan": {
+  "max_worker_task_runs": 48,
+  "max_critic_calls": 0,
+  "max_programmer_calls": 6,
+  "worst_case_usd": 1.2000000000000002
+ }
+}

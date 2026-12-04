@@ -3,8 +3,9 @@
 import json
 import shutil
 
-from agentkarma.evaluation import deploy
 from tests_support import toy_spec_dir
+
+from agentkarma.evaluation import deploy
 
 
 def test_freeze_same_content_appends_alias(tmp_path, monkeypatch):

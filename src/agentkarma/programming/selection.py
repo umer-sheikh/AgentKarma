@@ -2,11 +2,18 @@
 
 P(a) = F_a * max(0, mu_a + beta*sigma_a) * (1 + eta*L_a) / max(c_a, c_min)
   F_a     smoothed recurrence of negative evidence per eligible task: (neg + a0) / (n + a0 + b0)
-  mu_a    expected persistent repair benefit: patch_uplift mean if any, else repair_uplift (shrunk), else a
-          fixed common prior mu0 (cold start; never a fabricated causal estimate); evidence source logged
-  sigma_a uncertainty of the chosen mu source (prior sigma0 at cold start)
+  mu_a    expected persistent repair benefit. Prior N(mu0, sigma0^2) (cold start; never a fabricated causal
+          estimate), updated by a normal-normal posterior with the uplift observations of the first channel that
+          has any (patch_uplift, else repair_uplift), observation noise obs_sd (D025). A tried-and-failed
+          component therefore becomes LESS optimistic than an untried one (before D025 the raw channel mean and
+          its wide uncertainty replaced the prior, which re-selected a failed target).
+  sigma_a posterior sd of mu_a
   L_a     downstream influence proxy: fraction of agents reachable from the component (incl. itself)
-  c_a     predicted probe cost: fraction of agents that must run live to probe the component
+  c_a     predicted repair-attempt cost (D025): (1 - probe_share) + probe_share * live_fraction, where the
+          component-independent part is the acceptance panel (and programmer call) and only the probe replays
+          scale with the fraction of agents that must run live. Before D025 c_a was the live fraction alone,
+          which made the terminal agent ~3x cheaper than upstream components and biased selection toward the
+          place where errors surface (pilot finding, step 08).
 This is a heuristic ranking, not a regret-optimal policy.
 """
 
@@ -30,6 +37,8 @@ class PriorityConfig:
     a0: float = 1.0
     b0: float = 1.0
     c_min: float = 0.2
+    obs_sd: float = 0.5        # sd of one uplift observation (pilot probe deltas are in [-1, 1], mostly 0/±0.5)
+    probe_share: float = 1 / 3  # probe worker calls / (probe + panel) per attempt: 2*probe_tasks vs 2*panel (pilot 6 vs 12)
 
 
 def _combine(rows: list[dict], ch: str) -> tuple[float | None, float | None, int]:
@@ -56,14 +65,17 @@ def priorities(ledger: Ledger, spec: NetworkSpec, versions: dict[str, str], fami
         source = "prior"
         mu, sigma = cfg.mu0, cfg.sigma0
         for ch in ("patch_uplift", "repair_uplift"):
-            m, u, n = _combine(rows, ch)
+            m, _u, n = _combine(rows, ch)
             if n:
-                mu, sigma, source = m, u, f"{ch}(n={n})"
+                prec = 1 / cfg.sigma0 ** 2 + n / cfg.obs_sd ** 2
+                mu = (cfg.mu0 / cfg.sigma0 ** 2 + n * m / cfg.obs_sd ** 2) / prec
+                sigma = prec ** -0.5
+                source = f"{ch}(n={n})+prior"
                 break
         live = affected_agents(spec, [cid])
         root = cid.split(":", 1)[1].split("->")[-1]
         L = (len(nx.descendants(g, root)) + 1) / n_agents if root in g else 0.0
-        c = max(len(live) / n_agents, cfg.c_min)
+        c = max((1 - cfg.probe_share) + cfg.probe_share * len(live) / n_agents, cfg.c_min)
         P = F * max(0.0, mu + cfg.beta * sigma) * (1 + cfg.eta * L) / c
         prov_m, _, prov_n = _combine(rows, "local_credit_provisional")
         out.append({"component_id": cid, "version": versions[cid][:19], "priority": P, "F": F, "mu": mu, "sigma": sigma,

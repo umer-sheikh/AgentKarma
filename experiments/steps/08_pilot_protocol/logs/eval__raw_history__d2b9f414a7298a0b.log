@@ -1,0 +1,14 @@
+
+$ /home/muhammad.sheikh/Downloads/Phd/ml8502_project/AgentKarma/.venv/bin/agentkarma evaluate --checkpoint d2b9f414a7298a0b --benchmark repairbench --split locked --no-critic --experiment E0pilot --method raw_history --seed 11 --concurrency 8 --variant vf81a81
+{
+ "run_id": "E0pilot__raw_history__ckpt_d2b9f414a7298a0b__locked__s11__7a431634937a",
+ "official": {
+  "success": 0.8333333333333334,
+  "feasible": 0.9166666666666666,
+  "valid_record": 0.9166666666666666,
+  "proof_ok": 0.9166666666666666,
+  "cost_correct": 0.9166666666666666
+ },
+ "n": 12,
+ "non_ok": 1
+}

@@ -1,0 +1,132 @@
+name: inventory_ordering
+schema_version: "1"
+entry: [planner]
+terminal: verifier_finalizer
+max_feedback_rounds: 0
+worker_budget: {max_calls: 28, max_output_tokens: 7000, max_input_tokens: 90000}
+agents:
+  - id: planner
+    role: planner
+    prompt_file: prompts/planner.md
+    context_builder: build_planner
+    allowed_tools: [inspect_constraints]
+    call_cap: 3
+    max_output_tokens: 400
+    output_schema:
+      type: object
+      properties:
+        constraints_record_id: {type: string}
+        required_units: {type: integer}
+        budget_usd: {type: number}
+        max_lead_time_days: {type: integer}
+        product_ids: {type: array, items: {type: string}}
+        supplier_ids: {type: array, items: {type: string}}
+      required: [constraints_record_id, required_units, budget_usd, max_lead_time_days, product_ids, supplier_ids]
+      additionalProperties: false
+  - id: retriever_a
+    role: stock_retriever
+    prompt_file: prompts/stock.md
+    context_builder: build_stock
+    allowed_tools: [search_stock]
+    call_cap: 6
+    max_output_tokens: 700
+    output_schema:
+      type: object
+      properties:
+        records:
+          type: array
+          items:
+            type: object
+            properties:
+              record_id: {type: string}
+              supplier_id: {type: string}
+              product_id: {type: string}
+              available_packs: {type: integer}
+              pack_size: {type: integer}
+            required: [record_id, supplier_id, product_id, available_packs, pack_size]
+            additionalProperties: false
+      required: [records]
+      additionalProperties: false
+  - id: retriever_b
+    role: vendor_retriever
+    prompt_file: prompts/vendor.md
+    context_builder: build_vendor
+    allowed_tools: [read_vendor_record]
+    context_policy: {tool_adapters: {read_vendor_record: adapt_vendor}}
+    call_cap: 6
+    max_output_tokens: 700
+    output_schema:
+      type: object
+      properties:
+        vendors:
+          type: array
+          items:
+            type: object
+            properties:
+              record_id: {type: string}
+              supplier_id: {type: string}
+              lead_time_days: {type: integer}
+              prices:
+                type: array
+                items:
+                  type: object
+                  properties: {product_id: {type: string}, price_per_pack: {type: number}}
+                  required: [product_id, price_per_pack]
+                  additionalProperties: false
+            required: [record_id, supplier_id, lead_time_days, prices]
+            additionalProperties: false
+      required: [vendors]
+      additionalProperties: false
+  - id: integrator
+    role: integrator
+    prompt_file: prompts/integrator.md
+    context_builder: build_integrator
+    context_policy: {max_stock_rows: 3}
+    call_cap: 2
+    max_output_tokens: 900
+    output_schema:
+      type: object
+      properties:
+        options:
+          type: array
+          items:
+            type: object
+            properties:
+              supplier_id: {type: string}
+              product_id: {type: string}
+              packs: {type: integer}
+              total_cost: {type: number}
+              lead_time_days: {type: integer}
+              available_packs: {type: integer}
+              stock_record_id: {type: string}
+              vendor_record_id: {type: string}
+            required: [supplier_id, product_id, packs, total_cost, lead_time_days, available_packs, stock_record_id, vendor_record_id]
+            additionalProperties: false
+      required: [options]
+      additionalProperties: false
+  - id: verifier_finalizer
+    role: verifier
+    prompt_file: prompts/verifier.md
+    context_builder: build_verifier
+    output_validator: check_order
+    call_cap: 2
+    max_output_tokens: 400
+    output_schema:
+      type: object
+      properties:
+        supplier_id: {type: string}
+        product_id: {type: string}
+        packs: {type: integer}
+        total_cost: {type: number}
+        proof_ids: {type: array, items: {type: string}}
+        note: {type: string}
+      required: [supplier_id, product_id, packs, total_cost, proof_ids, note]
+      additionalProperties: false
+edges:
+  - {sender: planner, recipient: retriever_a, contract: plan_contract, required_fields: [product_ids]}
+  - {sender: planner, recipient: retriever_b, contract: plan_contract, required_fields: [supplier_ids]}
+  - {sender: planner, recipient: integrator, contract: plan_contract, required_fields: [required_units]}
+  - {sender: planner, recipient: verifier_finalizer, contract: plan_contract, required_fields: [budget_usd, max_lead_time_days]}
+  - {sender: retriever_a, recipient: integrator, contract: stock_contract, required_fields: [records]}
+  - {sender: retriever_b, recipient: integrator, contract: vendor_contract, required_fields: [vendors]}
+  - {sender: integrator, recipient: verifier_finalizer, contract: proposal_contract, required_fields: [options]}

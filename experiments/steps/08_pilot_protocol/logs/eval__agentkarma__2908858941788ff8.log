@@ -1,0 +1,21 @@
+
+$ /home/muhammad.sheikh/Downloads/Phd/ml8502_project/AgentKarma/.venv/bin/agentkarma evaluate --checkpoint 2908858941788ff8 --benchmark hotpotqa --split pilot --no-critic --experiment E0pilot --method agentkarma --seed 11 --concurrency 8
+{
+ "run_id": "E0pilot__agentkarma__ckpt_2908858941788ff8__pilot__s11__e99e0b803f5e",
+ "official": {
+  "em": 0.52,
+  "f1": 0.666974358974359,
+  "prec": 0.72,
+  "recall": 0.6455555555555555,
+  "sp_em": 0.14,
+  "sp_f1": 0.5974285714285716,
+  "sp_prec": 0.82,
+  "sp_recall": 0.5003333333333332,
+  "joint_em": 0.06,
+  "joint_f1": 0.42741558441558447,
+  "joint_prec": 0.65,
+  "joint_recall": 0.3431111111111111
+ },
+ "n": 50,
+ "non_ok": 0
+}

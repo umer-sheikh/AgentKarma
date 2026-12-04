@@ -1,0 +1,2 @@
+pair_a_joint dev_w001,dev_w002,dev_w003,dev_w004,dev_w005,dev_w007,dev_w013,dev_w015,dev_w016,dev_w017
+pair_b_joint dev_w000,dev_w006,dev_w009,dev_w010,dev_w016

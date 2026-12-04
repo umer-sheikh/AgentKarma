@@ -1,0 +1,12 @@
+{
+ "run_id": "E0pilot__agentkarmaD025__ckpt_236fa6e0c17bbc5d__locked__s11__5294eb41107f",
+ "official": {
+  "success": 0.9166666666666666,
+  "feasible": 1.0,
+  "valid_record": 1.0,
+  "proof_ok": 1.0,
+  "cost_correct": 1.0
+ },
+ "n": 12,
+ "non_ok": 0
+}

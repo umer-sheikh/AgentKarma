@@ -39,6 +39,10 @@ class RepairBenchV2(Benchmark):
             raise RuntimeError(f"world file hash mismatch for {self.name}/{split}")
         return json.loads(p.read_text())
 
+    def split_content_hash(self, split: str) -> str:
+        info = self.manifest["splits"][split]
+        return f"{info['public_worlds_sha256']}:{self.manifest['fault_manifest_sha256']}:{info.get('level')}"
+
     def splits(self) -> list[str]:
         return sorted(self.manifest["splits"])
 

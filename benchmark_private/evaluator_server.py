@@ -86,6 +86,8 @@ class Server:
             ids = req["task_ids"]
             rows = [self.score_task(bench, split, t, req["predictions"].get(t) or {}) for t in ids]
             keys = ("success", "feasible", "valid_record", "proof_ok", "cost_correct")
+            if bench.startswith("arb2_"):  # v2 domains declare their own metric keys
+                keys = tuple(getattr(self.mod(bench), "METRIC_KEYS", keys))
             return {"official": {k: sum(r[k] for r in rows) / len(rows) for k in keys}, "n": len(rows)}
         if op == "ping":
             return {"ok": True, "allowed": sorted(self.allowed)}

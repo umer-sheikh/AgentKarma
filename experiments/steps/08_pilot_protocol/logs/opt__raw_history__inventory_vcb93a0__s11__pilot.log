@@ -1,0 +1,21 @@
+
+$ /home/muhammad.sheikh/Downloads/Phd/ml8502_project/AgentKarma/.venv/bin/agentkarma optimize --method raw_history --benchmark repairbench --episodes 3 --batch-size 4 --stage s08_pilot --seed 11 --tag pilot --variant vcb93a0
+optimize opt__raw_history__inventory_vcb93a0__s11__pilot: episodes=3 batch=4 stream=12 panel=6
+  plan (upper bounds): {'max_worker_task_runs': 48, 'max_critic_calls': 0, 'max_programmer_calls': 6, 'worst_case_usd': 1.2000000000000002}
+{
+ "status": "completed",
+ "episodes_run": 3,
+ "final_version": "sha256:2deb323389dcc86ccd35ee9a4122b68838460ee845dd4ab5b99e0da7e64cdb8e",
+ "costs": {
+  "worker_task_runs": 30,
+  "worker_input_tokens": 186111,
+  "worker_output_tokens": 50566,
+  "claude_usd": 0.30113,
+  "claude_input_tokens": 49869,
+  "claude_output_tokens": 5761,
+  "probe_replays": 0
+ },
+ "wall_s": 409.8,
+ "method": "raw_history"
+}
+{"global_spent_usd": 7.282949, "global_cap_usd": 100.0, "stage": "s08_pilot", "stage_spent_usd": 3.194403, "stage_cap_usd": 15.0, "run_id": "opt__raw_history__inventory_vcb93a0__s11__pilot", "run_spent_usd": 0.30113, "run_cap_usd": 2.0}

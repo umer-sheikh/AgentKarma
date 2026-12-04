@@ -282,7 +282,7 @@ def _cmd_optimize(args: argparse.Namespace) -> int:
                            accept_panel_size=o["accept_panel_size"], seed=args.seed, concurrency=o["concurrency"],
                            raw_history_chars=o["raw_history_chars"], accept=AcceptRule(**cfg["accept_rule"]),
                            family=bench.name)
-    opt = Optimizer(ocfg, bench, live, worker, GenerationSettings(temperature=0.2, top_p=0.8, max_output_tokens=768),
+    opt = Optimizer(ocfg, bench, live, worker, GenerationSettings(temperature=0.2, top_p=0.8, max_output_tokens=768, timeout_s=300),
                     stream, panel, Ledger(out / "ledger.sqlite"), out, critic, prog)
     summary = asyncio.run(opt.run())
     print(json.dumps(summary, indent=1, default=str))
@@ -354,7 +354,7 @@ def _cmd_evaluate(args: argparse.Namespace) -> int:
         ids = None
     prov = VLLMProvider(args.base_url or env.get("QWEN_BASE_URL", "http://127.0.0.1:8000/v1"), "qwen3-8b")
     res = asyncio.run(evaluate_checkpoint(args.checkpoint, bench, args.split, prov,
-                                          GenerationSettings(temperature=0.2, top_p=0.8, max_output_tokens=768),
+                                          GenerationSettings(temperature=0.2, top_p=0.8, max_output_tokens=768, timeout_s=300),
                                           seed=args.seed, concurrency=args.concurrency, experiment=args.experiment,
                                           method=args.method, task_ids=ids))
     print(json.dumps({k: res[k] for k in ("run_id", "official", "n", "non_ok")}, indent=1))

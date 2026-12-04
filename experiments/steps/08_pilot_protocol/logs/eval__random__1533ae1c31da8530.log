@@ -1,0 +1,14 @@
+
+$ /home/muhammad.sheikh/Downloads/Phd/ml8502_project/AgentKarma/.venv/bin/agentkarma evaluate --checkpoint 1533ae1c31da8530 --benchmark repairbench --split locked --no-critic --experiment E0pilot --method random --seed 11 --concurrency 8 --variant v9d30f5
+{
+ "run_id": "E0pilot__random__ckpt_1533ae1c31da8530__locked__s11__d5d5b18e43fd",
+ "official": {
+  "success": 0.0,
+  "feasible": 0.0,
+  "valid_record": 0.5833333333333334,
+  "proof_ok": 0.5,
+  "cost_correct": 0.5
+ },
+ "n": 12,
+ "non_ok": 5
+}

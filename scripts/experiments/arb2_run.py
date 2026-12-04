@@ -45,7 +45,7 @@ async def run(a) -> None:
     if a.worker == "qwen3-8b":
         from agentkarma.providers.vllm import VLLMProvider
         prov = VLLMProvider(load_env().get("QWEN_BASE_URL", "http://127.0.0.1:8000/v1"), "qwen3-8b")
-        st = GenerationSettings(temperature=0.2, top_p=0.8, max_output_tokens=768)
+        st = GenerationSettings(temperature=0.2, top_p=0.8, max_output_tokens=768, timeout_s=300)
         guard = None
     else:
         from agentkarma.providers.anthropic import AnthropicProvider
@@ -53,7 +53,7 @@ async def run(a) -> None:
         assert os.environ.get("ALLOW_REAL_CLAUDE") == "1", "capable worker needs ALLOW_REAL_CLAUDE=1 and OPT_MAX_USD"
         guard = CostGuard(stage="s04b_benchmark", run_id=f"capable:{a.domain}:{a.split}:{a.tag}")
         prov = AnthropicProvider(a.worker, guard, purpose="capable_worker")
-        st = GenerationSettings(max_output_tokens=1200, temperature=None, timeout_s=120)
+        st = GenerationSettings(max_output_tokens=1200, temperature=None, timeout_s=300)
     with EvaluatorClient(allowed_splits=(a.split,)) as ev:
         for vid in vids:
             ids = bench.list_tasks(a.split, vid)[: a.limit or None]

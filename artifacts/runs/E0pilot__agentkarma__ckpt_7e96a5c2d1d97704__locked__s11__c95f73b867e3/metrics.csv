@@ -1,0 +1,11 @@
+metric,value,unit,numerator,denominator,ci_low,ci_high,method,seed,split,config_hash,run_id
+success,0.9166666666666666,fraction,11.0,12,0.75,1.0,agentkarma,11,locked,c95f73b867e3,E0pilot__agentkarma__ckpt_7e96a5c2d1d97704__locked__s11__c95f73b867e3
+feasible,1.0,fraction,12.0,12,1.0,1.0,agentkarma,11,locked,c95f73b867e3,E0pilot__agentkarma__ckpt_7e96a5c2d1d97704__locked__s11__c95f73b867e3
+valid_record,1.0,fraction,12.0,12,1.0,1.0,agentkarma,11,locked,c95f73b867e3,E0pilot__agentkarma__ckpt_7e96a5c2d1d97704__locked__s11__c95f73b867e3
+proof_ok,1.0,fraction,12.0,12,1.0,1.0,agentkarma,11,locked,c95f73b867e3,E0pilot__agentkarma__ckpt_7e96a5c2d1d97704__locked__s11__c95f73b867e3
+cost_correct,1.0,fraction,12.0,12,1.0,1.0,agentkarma,11,locked,c95f73b867e3,E0pilot__agentkarma__ckpt_7e96a5c2d1d97704__locked__s11__c95f73b867e3
+mean_worker_input_tokens,5590.333333333333,tokens,67084,12,4913.635416666667,6128.61875,agentkarma,11,locked,c95f73b867e3,E0pilot__agentkarma__ckpt_7e96a5c2d1d97704__locked__s11__c95f73b867e3
+mean_worker_output_tokens,1558.4166666666667,tokens,18701,12,1361.4166666666667,1716.25,agentkarma,11,locked,c95f73b867e3,E0pilot__agentkarma__ckpt_7e96a5c2d1d97704__locked__s11__c95f73b867e3
+mean_worker_calls,11.333333333333334,calls,136,12,10.583333333333334,11.833333333333334,agentkarma,11,locked,c95f73b867e3,E0pilot__agentkarma__ckpt_7e96a5c2d1d97704__locked__s11__c95f73b867e3
+mean_latency_ms,62092.799999999996,ms,745113.5999999999,12,54114.1875,68499.21416666667,agentkarma,11,locked,c95f73b867e3,E0pilot__agentkarma__ckpt_7e96a5c2d1d97704__locked__s11__c95f73b867e3
+non_ok_task_rate,0.0,fraction,0,12,,,agentkarma,11,locked,c95f73b867e3,E0pilot__agentkarma__ckpt_7e96a5c2d1d97704__locked__s11__c95f73b867e3

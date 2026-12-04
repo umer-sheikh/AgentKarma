@@ -153,3 +153,46 @@ def test_priority_tie_broken_by_stronger_harm(tmp_path):
             parts=vers)
     pr = priorities(led, ws.spec, vers, "f")
     assert pr[0]["priority"] == pytest.approx(pr[1]["priority"]) and pr[0]["component_id"] == "edge:a->join"
+
+
+def test_d025_upstream_cause_beats_terminal_symptom(tmp_path):
+    """Pilot regression (D025): an upstream agent blamed more often must outrank the terminal agent even though the
+    terminal agent is cheaper to probe (only itself runs live)."""
+    from tests_support import toy_spec_dir
+
+    from agentkarma.programming.selection import priorities
+    from agentkarma.runtime.registry import Workspace
+
+    ws = Workspace(toy_spec_dir(tmp_path))
+    vers = ws.component_versions()
+    led = L(tmp_path)
+    for t in range(6):  # agent:a blamed in 5/6 tasks, agent:final (symptom) in 3/6
+        votes = [vote("agent:a", -0.5 if t < 5 else 0.3, ver=vers["agent:a"]),
+                 vote("agent:final", -0.4 if t < 3 else 0.2, ver=vers["agent:final"])]
+        rec(led, f"t{t}", votes, parts=vers)
+    pr = {r["component_id"]: r for r in priorities(led, ws.spec, vers, "f")}
+    assert pr["agent:a"]["priority"] > pr["agent:final"]["priority"]
+    assert pr["agent:final"]["cost"] < pr["agent:a"]["cost"] <= 1.0
+
+
+def test_d025_failed_attempt_demotes_target(tmp_path):
+    """A component whose repair attempt showed zero uplift must become less optimistic than an untried one."""
+    from tests_support import toy_spec_dir
+
+    from agentkarma.programming.selection import priorities
+    from agentkarma.runtime.registry import Workspace
+
+    ws = Workspace(toy_spec_dir(tmp_path))
+    vers = ws.component_versions()
+    led = L(tmp_path)
+    for t in range(4):
+        rec(led, f"t{t}", [vote("agent:join", -0.6, ver=vers["agent:join"]), vote("agent:b", -0.6, ver=vers["agent:b"])],
+            parts=vers)
+    before = {r["component_id"]: r for r in priorities(led, ws.spec, vers, "f")}
+    led.record_patch_attempt(targets=["agent:join"], operator="context", family="f", uplift=0.0, healthy_regression=None,
+                             outcome="probe_rejected", reason="no effect", parent_version="n", candidate_hash="h",
+                             versions=vers)
+    after = {r["component_id"]: r for r in priorities(led, ws.spec, vers, "f")}
+    assert after["agent:join"]["mu"] + after["agent:join"]["sigma"] < before["agent:join"]["mu"] + before["agent:join"]["sigma"]
+    assert after["agent:join"]["mu"] + after["agent:join"]["sigma"] < after["agent:b"]["mu"] + after["agent:b"]["sigma"]
+    assert after["agent:join"]["mu_source"].startswith("patch_uplift")

@@ -1,0 +1,1 @@
+{"domain": "records", "split": "dev", "variant": "v6681ad", "worker": "qwen3-8b", "seed": 11, "run_id": "E0arb2rec_it1__static__arb2_records_v6681ad__dev__s11__f728918739f5", "n": 10, "non_ok": 0, "official": {"success": 1.0, "precision": 1.0, "recall": 1.0, "id_set_correct": 1.0, "proof_ok": 1.0}}

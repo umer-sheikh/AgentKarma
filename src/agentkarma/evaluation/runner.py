@@ -61,6 +61,9 @@ async def run_split(*, bench: Benchmark, split: str, workspace_dir: Path, provid
     success_key = "joint_em" if primary == "joint_f1" else primary
     ids = task_ids or bench.list_tasks(split)
     split_hash = sha256_obj(sorted(ids))
+    content = getattr(bench, "split_content_hash", None)
+    if content is not None:  # world content enters the run identity: regenerated worlds never resume old runs
+        split_hash = sha256_obj({"ids": split_hash, "content": content(split)})
     settings = settings.model_copy(update={"seed": seed})
     digest = config_digest(ws, settings, provider.model_id, split_hash, seed)
     run_id = make_run_id(experiment, method, network_label or ws.spec.name, split, seed, digest)

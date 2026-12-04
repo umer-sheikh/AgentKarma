@@ -1,0 +1,11 @@
+metric,value,unit,numerator,denominator,ci_low,ci_high,method,seed,split,config_hash,run_id
+success,0.9166666666666666,fraction,11.0,12,0.75,1.0,lowest_karma,11,locked,e38b88bb288f,E0pilot__lowest_karma__ckpt_9157962ee1a949ae__locked__s11__e38b88bb288f
+feasible,1.0,fraction,12.0,12,1.0,1.0,lowest_karma,11,locked,e38b88bb288f,E0pilot__lowest_karma__ckpt_9157962ee1a949ae__locked__s11__e38b88bb288f
+valid_record,1.0,fraction,12.0,12,1.0,1.0,lowest_karma,11,locked,e38b88bb288f,E0pilot__lowest_karma__ckpt_9157962ee1a949ae__locked__s11__e38b88bb288f
+proof_ok,1.0,fraction,12.0,12,1.0,1.0,lowest_karma,11,locked,e38b88bb288f,E0pilot__lowest_karma__ckpt_9157962ee1a949ae__locked__s11__e38b88bb288f
+cost_correct,1.0,fraction,12.0,12,1.0,1.0,lowest_karma,11,locked,e38b88bb288f,E0pilot__lowest_karma__ckpt_9157962ee1a949ae__locked__s11__e38b88bb288f
+mean_worker_input_tokens,5721.916666666667,tokens,68663,12,5035.9625,6266.3395833333325,lowest_karma,11,locked,e38b88bb288f,E0pilot__lowest_karma__ckpt_9157962ee1a949ae__locked__s11__e38b88bb288f
+mean_worker_output_tokens,1551.9166666666667,tokens,18623,12,1357.7479166666667,1705.75,lowest_karma,11,locked,e38b88bb288f,E0pilot__lowest_karma__ckpt_9157962ee1a949ae__locked__s11__e38b88bb288f
+mean_worker_calls,11.333333333333334,calls,136,12,10.583333333333334,11.833333333333334,lowest_karma,11,locked,e38b88bb288f,E0pilot__lowest_karma__ckpt_9157962ee1a949ae__locked__s11__e38b88bb288f
+mean_latency_ms,62229.225000000006,ms,746750.7,12,54486.84104166667,68159.62479166668,lowest_karma,11,locked,e38b88bb288f,E0pilot__lowest_karma__ckpt_9157962ee1a949ae__locked__s11__e38b88bb288f
+non_ok_task_rate,0.0,fraction,0,12,,,lowest_karma,11,locked,e38b88bb288f,E0pilot__lowest_karma__ckpt_9157962ee1a949ae__locked__s11__e38b88bb288f
