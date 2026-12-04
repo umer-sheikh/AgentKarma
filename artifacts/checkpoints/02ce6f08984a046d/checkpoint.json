@@ -19,5 +19,15 @@
  "frozen_utc": "2026-12-03T22:24:09.711677+00:00",
  "source": {
   "optimization_run": "opt__agentkarma__inventory_v9d30f5__s11__s07trial3"
- }
+ },
+ "aliases": [
+  {
+   "label": "static_v75cefd",
+   "frozen_utc": "2026-12-04T06:32:05.119480+00:00",
+   "source": {
+    "static_variant": "v75cefd"
+   },
+   "note": "restored 2026-12-04: freeze() had overwritten this record (fixed to append aliases)"
+  }
+ ]
 }

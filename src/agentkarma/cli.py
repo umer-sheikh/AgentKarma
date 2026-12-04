@@ -221,6 +221,8 @@ def _cmd_optimize(args: argparse.Namespace) -> int:
     o = cfg["optimizer"]
     if args.episodes:
         o["episodes"] = args.episodes
+    if args.batch_size:
+        o["batch_size"] = args.batch_size
     plan = _opt_plan(cfg, args.method)
     if args.benchmark == "repairbench":
         from agentkarma.benchmarks.repairbench.adapter import RepairBenchInventory
@@ -230,6 +232,14 @@ def _cmd_optimize(args: argparse.Namespace) -> int:
         stream = [("dev", t) for t in bench.list_tasks("dev", args.variant)]
         panel = [("accept", t) for t in bench.list_tasks("accept", args.variant)]
         label = f"inventory_{args.variant}"
+    elif args.benchmark == "arb2":
+        from agentkarma.benchmarks.repairbench.v2 import RepairBenchV2
+
+        bench = RepairBenchV2(args.domain)
+        src = bench.workspace_for(args.variant)
+        stream = [("dev", t) for t in bench.list_tasks("dev", args.variant)]
+        panel = [("accept", t) for t in bench.list_tasks("accept", args.variant)]
+        label = f"arb2_{args.domain}_{args.variant}"
     else:
         from agentkarma.benchmarks.hotpotqa.adapter import HotpotQA
 
@@ -332,6 +342,11 @@ def _cmd_evaluate(args: argparse.Namespace) -> int:
 
         bench = RepairBenchInventory()
         ids = bench.list_tasks(args.split, args.variant)
+    elif args.benchmark == "arb2":
+        from agentkarma.benchmarks.repairbench.v2 import RepairBenchV2
+
+        bench = RepairBenchV2(args.domain)
+        ids = bench.list_tasks(args.split, args.variant)
     else:
         from agentkarma.benchmarks.hotpotqa.adapter import HotpotQA
 
@@ -415,11 +430,13 @@ def build_parser() -> argparse.ArgumentParser:
 
     op = sub.add_parser("optimize", help="run the budgeted repair loop (live Claude only with ALLOW_REAL_CLAUDE + OPT_MAX_USD)")
     op.add_argument("--method", required=True, choices=["agentkarma", "lowest_karma", "random", "trace_only", "raw_history"])
-    op.add_argument("--benchmark", required=True, choices=["repairbench", "hotpotqa"])
+    op.add_argument("--benchmark", required=True, choices=["repairbench", "hotpotqa", "arb2"])
+    op.add_argument("--domain", default=None, help="arb2 domain: inventory | scheduling | records")
     op.add_argument("--variant", default=None)
     op.add_argument("--config", default="configs/experiments/pilot.yaml")
     op.add_argument("--seed", type=int, default=11)
     op.add_argument("--episodes", type=int, default=None)
+    op.add_argument("--batch-size", type=int, default=None)
     op.add_argument("--stage", default="s00_07_smoke")
     op.add_argument("--tag", default="run")
     op.add_argument("--base-url", default=None)
@@ -438,7 +455,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     evp = sub.add_parser("evaluate", help="evaluate a frozen checkpoint without any critic (deployment)")
     evp.add_argument("--checkpoint", required=True)
-    evp.add_argument("--benchmark", required=True, choices=["repairbench", "hotpotqa"])
+    evp.add_argument("--benchmark", required=True, choices=["repairbench", "hotpotqa", "arb2"])
+    evp.add_argument("--domain", default=None, help="arb2 domain: inventory | scheduling | records")
     evp.add_argument("--variant", default=None)
     evp.add_argument("--split", required=True)
     evp.add_argument("--no-critic", action="store_true")

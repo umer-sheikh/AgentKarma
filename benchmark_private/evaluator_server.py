@@ -34,6 +34,10 @@ class Server:
                 self._mods[bench] = _load("hp_score", "hotpotqa/score.py")
             elif bench == "repairbench_inventory":
                 self._mods[bench] = _load("rb_inventory", "repairbench/inventory_world.py")
+            elif bench.startswith("arb2_"):  # AgentRepairBench v2: one self-contained world module per domain
+                d = bench.removeprefix("arb2_")
+                assert d in ("inventory", "scheduling", "records"), d
+                self._mods[bench] = _load(f"rb2_{d}", f"repairbench/domains/{d}/world.py")
             else:
                 raise ValueError(f"unknown benchmark {bench}")
         return self._mods[bench]
@@ -48,6 +52,10 @@ class Server:
                 self._gold[key] = {o["_id"]: o for o in items}
             elif bench == "repairbench_inventory":
                 self._gold[key] = json.loads((self.data_dir / "repairbench/inventory" / f"gold_{split}.json").read_text())
+            elif bench.startswith("arb2_"):
+                d = bench.removeprefix("arb2_")
+                assert d in ("inventory", "scheduling", "records"), d
+                self._gold[key] = json.loads((self.data_dir / "repairbench/v2" / d / f"gold_{split}.json").read_text())
             else:
                 raise ValueError(f"unknown benchmark {bench}")
         return self._gold[key]

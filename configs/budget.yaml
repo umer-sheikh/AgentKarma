@@ -1,11 +1,14 @@
 # Claude API spend controls (USD). Enforced by agentkarma.providers.usage.CostGuard.
 # User approval history:
 #   2026-12-04: planned $50 for all experiments, absolute maximum $100.
+#   2026-12-04: user "please start working" on the proposed step-08 pilot ($15 cap) and asked for a complete
+#               benchmark calibrated with a capable model -> s08_pilot 8 -> 15; new stage s04b_benchmark 8.
 global_cap_usd: 100.0
-planned_total_usd: 50.0
+planned_total_usd: 65.0   # sum of stage caps after 2026-12-04 reallocation; hard max stays 100
 stage_caps_usd:
   s00_07_smoke: 5.0   # raised from 3.0 on 2026-12-04 (measured critic cost $0.077/trace); reserve lowered
-  s08_pilot: 8.0
+  s04b_benchmark: 8.0   # capable-model (Sonnet 5.5 worker) calibration of the complete AgentRepairBench
+  s08_pilot: 15.0
   s09_13_main: 33.0
   s14_reliability: 3.0
   reserve: 1.0

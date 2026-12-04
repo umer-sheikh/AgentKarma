@@ -44,6 +44,9 @@ def collect_inputs(run_dir: Path, task_ids: list[str] | None = None, bench=None)
 def _workspace_for(man: dict) -> Path:
     net = man["run_id"].split("__")[2]  # run ids embed the network label (variant-specific for repairbench)
     root = repo_root()
+    if net.startswith("arb2_"):  # AgentRepairBench v2: arb2_<domain>_<variant>
+        _, dom, vid = net.split("_", 2)
+        return root / "data/repairbench/v2" / dom / "variants" / vid
     if net.startswith("inventory_v"):
         return root / "data/repairbench/inventory/variants" / net.split("_", 1)[1]
     if net == "inventory_single_agent":

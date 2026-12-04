@@ -1,0 +1,20 @@
+# AgentRepairBench v2 (complete benchmark): 3 domains x 14 variants, shared (paired) worlds per split.
+version: "v2.0"
+domains: [inventory, scheduling, records]
+# Difficulty calibration (step 04b): healthy network run on cal_L<k> worlds with Qwen3-8B (K seeds) and a
+# capable reference worker (Claude Sonnet 5.5). The frozen level per domain is chosen by the pre-registered
+# rule below, BEFORE any final split is generated; final worlds are never filtered by any method's outcome.
+calibration:
+  levels: [1, 2, 3, 4]
+  worlds_per_level: 8
+  seed_base: 900000
+  small_model_seeds: [11, 12]
+  rule: "largest level with healthy Qwen3-8B success >= 0.75 (pooled over seeds) AND capable worker success >= 0.90; if none, level 1"
+splits:            # name: [world_seed_base, n_worlds]
+  dev: [100000, 20]
+  accept: [200000, 10]
+  locked: [300000, 15]
+level:             # frozen per domain after calibration (null = not frozen yet)
+  inventory: null
+  scheduling: null
+  records: null

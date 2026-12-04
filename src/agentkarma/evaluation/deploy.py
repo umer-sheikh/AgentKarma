@@ -24,10 +24,22 @@ def freeze(workspace_dir: Path, label: str, source: dict | None = None) -> dict:
     d = repo_root() / CKPT_ROOT / cid
     if not d.exists():
         shutil.copytree(ws.root, d / "ws", ignore=shutil.ignore_patterns("__pycache__"))
-    man = {"checkpoint_id": cid, "network_version": ws.network_version(), "component_versions": ws.component_versions(),
-           "label": label, "frozen_utc": datetime.now(timezone.utc).isoformat(), "source": source or {}}
-    with open(d / "checkpoint.json", "w") as f:
+    now = datetime.now(timezone.utc).isoformat()
+    mp = d / "checkpoint.json"
+    if mp.exists():
+        # identical network content frozen again (e.g. a repair that restores a known network): keep the first
+        # record and append an alias, never overwrite provenance
+        man = json.loads(mp.read_text())
+        alias = {"label": label, "frozen_utc": now, "source": source or {}}
+        if all(x.get("label") != label for x in [man] + man.get("aliases", [])):
+            man.setdefault("aliases", []).append(alias)
+    else:
+        man = {"checkpoint_id": cid, "network_version": ws.network_version(), "component_versions": ws.component_versions(),
+               "label": label, "frozen_utc": now, "source": source or {}}
+    tmp = mp.with_suffix(".json.tmp")
+    with open(tmp, "w") as f:
         json.dump(man, f, indent=1)
+    tmp.replace(mp)
     return man
 
 
