@@ -16,5 +16,5 @@ splits:            # name: [world_seed_base, n_worlds]
   locked: [300000, 15]
 level:             # frozen per domain after calibration (null = not frozen yet)
   inventory: null
-  scheduling: null
-  records: null
+  scheduling: 4   # frozen 2026-12-04 by the calibration rule (step 04b)
+  records: 3      # frozen 2026-12-04 by the calibration rule (step 04b)
