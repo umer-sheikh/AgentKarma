@@ -1,0 +1,4 @@
+inventory cal_L1: qwen rc=0 capable rc=0
+inventory cal_L2: qwen rc=0 capable rc=0
+inventory cal_L3: qwen rc=0 capable rc=0
+inventory cal_L4: qwen rc=0 capable rc=0

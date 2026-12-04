@@ -110,4 +110,6 @@ Each step has a git tag `stepNN-pass` once its acceptance gate is met.
 | 05 critic + ledger | PASS | 36/36 valid critic responses, 0/218 votes rejected; edge fault Hit@1 3/3; no blame on healthy; latent faults invisible to single-trace critique ([report](experiments/steps/05_critic_ledger/REPORT.md)) |
 | 06 probes + sandbox | PASS | namespace sandbox (adversarial test), typed patch guard, rollback; real matched probes: feasible edge/context repairs Δ=+0.5, a "neutral" edit Δ=−0.25 ([report](experiments/steps/06_probe_patch/REPORT.md)) |
 | 07 optimizer | PASS | real loop recovered a planted edge fault with the reference-equal 1-line patch (panel 0.00→0.83), frozen Claude-free deployment ([report](experiments/steps/07_optimizer/REPORT.md)) |
-| 08–15 | NOT RUN | step 08 pilot requires budget approval |
+| 04b AgentRepairBench v2 | PASS | 3 domains (inventory, scheduling, records) × 14 variants (healthy, 2 shams, 6 faults, 2 interacting pairs, multi-repair, 2 held-out); difficulty frozen by Qwen3-8B vs Claude Sonnet 5.5 calibration ([report](experiments/steps/04b_benchmark_complete/REPORT.md), [card](docs/benchmark_card.md)) |
+| 08 pilot | IN PROGRESS | pilot on v1.1: AgentKarma 0.54 vs raw-history 0.73 (locked, n=12); selection bias fixed (D025); main-study caps await approval ([report](experiments/steps/08_pilot_protocol/REPORT.md)) |
+| 09–15 | NOT RUN | require approval of main-study caps |

@@ -1,0 +1,11 @@
+metric,value,unit,numerator,denominator,ci_low,ci_high,method,seed,split,config_hash,run_id
+success,0.25,fraction,5.0,20,0.05,0.45,static,11,dev,3bfe047e5ab7,E0arb2final__static__arb2_records_v3041e5__dev__s11__3bfe047e5ab7
+precision,0.4,fraction,8.0,20,0.2,0.6,static,11,dev,3bfe047e5ab7,E0arb2final__static__arb2_records_v3041e5__dev__s11__3bfe047e5ab7
+recall,0.3416666666666667,fraction,6.833333,20,0.16666666666666666,0.525,static,11,dev,3bfe047e5ab7,E0arb2final__static__arb2_records_v3041e5__dev__s11__3bfe047e5ab7
+id_set_correct,0.35,fraction,7.0,20,0.15,0.55,static,11,dev,3bfe047e5ab7,E0arb2final__static__arb2_records_v3041e5__dev__s11__3bfe047e5ab7
+proof_ok,0.35,fraction,7.0,20,0.15,0.55,static,11,dev,3bfe047e5ab7,E0arb2final__static__arb2_records_v3041e5__dev__s11__3bfe047e5ab7
+mean_worker_input_tokens,17282.35,tokens,345647,20,15935.539999999999,18707.2025,static,11,dev,3bfe047e5ab7,E0arb2final__static__arb2_records_v3041e5__dev__s11__3bfe047e5ab7
+mean_worker_output_tokens,3582.25,tokens,71645,20,3228.7,4037.66125,static,11,dev,3bfe047e5ab7,E0arb2final__static__arb2_records_v3041e5__dev__s11__3bfe047e5ab7
+mean_worker_calls,17.3,calls,346,20,16.8,17.75,static,11,dev,3bfe047e5ab7,E0arb2final__static__arb2_records_v3041e5__dev__s11__3bfe047e5ab7
+mean_latency_ms,127125.04500000001,ms,2542500.9,20,111877.21837499998,147221.4755,static,11,dev,3bfe047e5ab7,E0arb2final__static__arb2_records_v3041e5__dev__s11__3bfe047e5ab7
+non_ok_task_rate,0.0,fraction,0,20,,,static,11,dev,3bfe047e5ab7,E0arb2final__static__arb2_records_v3041e5__dev__s11__3bfe047e5ab7

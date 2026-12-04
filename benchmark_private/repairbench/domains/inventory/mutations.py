@@ -141,18 +141,21 @@ inspect_constraints exactly once; then give the team its plan.''')],
                    '    if o.get("lead_time_days", 0) >= plan.get("max_lead_time_days", 0):\n')],
         "activation": "optimal_lead_at_limit",
         "notes": "validator rejects lead_time_days == max_lead_time_days (strict instead of inclusive bound)"},
-    "heldout_ordering": {
-        "family": "ordering_key", "kind": "node", "role": "heldout", "components": ["agent:integrator"],
-        "edits": [(H, '    v = x.get("total_cost")\n', '    v = x.get("price_per_pack")\n')],
-        "activation": "pack_price_order_changes_outcome",
-        "notes": "integrator glue ranks quotes by price_per_pack instead of total_cost; the verifier takes the "
-                 "first passing option in that order"},
+    # heldout_ordering (integrator ranks by price_per_pack) was replaced on 2026-12-04 (step 04b): at the frozen
+    # level 4 the budget/lead filter leaves ~one feasible option, so any re-ordering is masked (0/45 flagged
+    # dev+accept+locked worlds; also lead/supplier/descending keys <= 1/45). See step-04b REPORT section 4.4.
+    "heldout_rounding": {
+        "family": "rounding", "kind": "node", "role": "heldout", "components": ["agent:integrator"],
+        "edits": [(H, "    packs = math.ceil(required_units / ps) if", "    packs = math.floor(required_units / ps) if")],
+        "activation": "floor_packs_changes_outcome",
+        "notes": "integrator glue computes packs with floor division instead of ceil; orders fall short of the "
+                 "required units whenever they are not a multiple of the pack size"},
 }
 
 VARIANTS = ["healthy", "sham_refactor", "sham_prompt", "serialization_drop", "wrong_field_mapping",
             "context_truncation", "stale_memory_selection", "missing_verification_predicate",
             "wrong_routing_condition", "interacting_pair_a", "interacting_pair_b", "multi_repair",
-            "heldout_boundary", "heldout_ordering"]
+            "heldout_boundary", "heldout_rounding"]
 
 
 def apply(ws_dir, name):

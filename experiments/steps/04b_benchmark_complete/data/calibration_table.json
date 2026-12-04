@@ -1,0 +1,288 @@
+{
+ "rule": "largest level with healthy Qwen3-8B success >= 0.75 (pooled over seeds) AND capable worker success >= 0.90; if none, level 1",
+ "rows": [
+  {
+   "domain": "inventory",
+   "level": 1,
+   "n_worlds": 8,
+   "small_success": 1.0,
+   "small_runs": 16,
+   "capable_success": 1.0,
+   "capable_runs": 8,
+   "meets_rule": true,
+   "T1_small_solvable": 8,
+   "T2_capable_only": 0,
+   "T3_unsolved": 0
+  },
+  {
+   "domain": "inventory",
+   "level": 2,
+   "n_worlds": 8,
+   "small_success": 1.0,
+   "small_runs": 16,
+   "capable_success": 1.0,
+   "capable_runs": 8,
+   "meets_rule": true,
+   "T1_small_solvable": 8,
+   "T2_capable_only": 0,
+   "T3_unsolved": 0
+  },
+  {
+   "domain": "inventory",
+   "level": 3,
+   "n_worlds": 8,
+   "small_success": 1.0,
+   "small_runs": 16,
+   "capable_success": 1.0,
+   "capable_runs": 8,
+   "meets_rule": true,
+   "T1_small_solvable": 8,
+   "T2_capable_only": 0,
+   "T3_unsolved": 0
+  },
+  {
+   "domain": "inventory",
+   "level": 4,
+   "n_worlds": 8,
+   "small_success": 1.0,
+   "small_runs": 16,
+   "capable_success": 1.0,
+   "capable_runs": 8,
+   "meets_rule": true,
+   "T1_small_solvable": 8,
+   "T2_capable_only": 0,
+   "T3_unsolved": 0
+  },
+  {
+   "domain": "scheduling",
+   "level": 1,
+   "n_worlds": 8,
+   "small_success": 1.0,
+   "small_runs": 16,
+   "capable_success": 1.0,
+   "capable_runs": 8,
+   "meets_rule": true,
+   "T1_small_solvable": 8,
+   "T2_capable_only": 0,
+   "T3_unsolved": 0
+  },
+  {
+   "domain": "scheduling",
+   "level": 2,
+   "n_worlds": 8,
+   "small_success": 1.0,
+   "small_runs": 16,
+   "capable_success": 1.0,
+   "capable_runs": 8,
+   "meets_rule": true,
+   "T1_small_solvable": 8,
+   "T2_capable_only": 0,
+   "T3_unsolved": 0
+  },
+  {
+   "domain": "scheduling",
+   "level": 3,
+   "n_worlds": 8,
+   "small_success": 0.875,
+   "small_runs": 16,
+   "capable_success": 1.0,
+   "capable_runs": 8,
+   "meets_rule": true,
+   "T1_small_solvable": 7,
+   "T2_capable_only": 1,
+   "T3_unsolved": 0
+  },
+  {
+   "domain": "scheduling",
+   "level": 4,
+   "n_worlds": 8,
+   "small_success": 1.0,
+   "small_runs": 16,
+   "capable_success": 1.0,
+   "capable_runs": 8,
+   "meets_rule": true,
+   "T1_small_solvable": 8,
+   "T2_capable_only": 0,
+   "T3_unsolved": 0
+  },
+  {
+   "domain": "records",
+   "level": 1,
+   "n_worlds": 8,
+   "small_success": 1.0,
+   "small_runs": 16,
+   "capable_success": 1.0,
+   "capable_runs": 8,
+   "meets_rule": true,
+   "T1_small_solvable": 8,
+   "T2_capable_only": 0,
+   "T3_unsolved": 0
+  },
+  {
+   "domain": "records",
+   "level": 2,
+   "n_worlds": 8,
+   "small_success": 1.0,
+   "small_runs": 16,
+   "capable_success": 1.0,
+   "capable_runs": 8,
+   "meets_rule": true,
+   "T1_small_solvable": 8,
+   "T2_capable_only": 0,
+   "T3_unsolved": 0
+  },
+  {
+   "domain": "records",
+   "level": 3,
+   "n_worlds": 8,
+   "small_success": 1.0,
+   "small_runs": 16,
+   "capable_success": 1.0,
+   "capable_runs": 8,
+   "meets_rule": true,
+   "T1_small_solvable": 8,
+   "T2_capable_only": 0,
+   "T3_unsolved": 0
+  },
+  {
+   "domain": "records",
+   "level": 4,
+   "n_worlds": 8,
+   "small_success": 0.625,
+   "small_runs": 16,
+   "capable_success": 0.875,
+   "capable_runs": 8,
+   "meets_rule": false,
+   "T1_small_solvable": 5,
+   "T2_capable_only": 2,
+   "T3_unsolved": 1
+  }
+ ],
+ "chosen_level": {
+  "inventory": 4,
+  "scheduling": 4,
+  "records": 3
+ },
+ "tiers": {
+  "inventory/cal_L1": {
+   "cal_L1_w000": "T1_small_solvable",
+   "cal_L1_w001": "T1_small_solvable",
+   "cal_L1_w002": "T1_small_solvable",
+   "cal_L1_w003": "T1_small_solvable",
+   "cal_L1_w004": "T1_small_solvable",
+   "cal_L1_w005": "T1_small_solvable",
+   "cal_L1_w006": "T1_small_solvable",
+   "cal_L1_w007": "T1_small_solvable"
+  },
+  "inventory/cal_L2": {
+   "cal_L2_w000": "T1_small_solvable",
+   "cal_L2_w001": "T1_small_solvable",
+   "cal_L2_w002": "T1_small_solvable",
+   "cal_L2_w003": "T1_small_solvable",
+   "cal_L2_w004": "T1_small_solvable",
+   "cal_L2_w005": "T1_small_solvable",
+   "cal_L2_w006": "T1_small_solvable",
+   "cal_L2_w007": "T1_small_solvable"
+  },
+  "inventory/cal_L3": {
+   "cal_L3_w000": "T1_small_solvable",
+   "cal_L3_w001": "T1_small_solvable",
+   "cal_L3_w002": "T1_small_solvable",
+   "cal_L3_w003": "T1_small_solvable",
+   "cal_L3_w004": "T1_small_solvable",
+   "cal_L3_w005": "T1_small_solvable",
+   "cal_L3_w006": "T1_small_solvable",
+   "cal_L3_w007": "T1_small_solvable"
+  },
+  "inventory/cal_L4": {
+   "cal_L4_w000": "T1_small_solvable",
+   "cal_L4_w001": "T1_small_solvable",
+   "cal_L4_w002": "T1_small_solvable",
+   "cal_L4_w003": "T1_small_solvable",
+   "cal_L4_w004": "T1_small_solvable",
+   "cal_L4_w005": "T1_small_solvable",
+   "cal_L4_w006": "T1_small_solvable",
+   "cal_L4_w007": "T1_small_solvable"
+  },
+  "scheduling/cal_L1": {
+   "cal_L1_w000": "T1_small_solvable",
+   "cal_L1_w001": "T1_small_solvable",
+   "cal_L1_w002": "T1_small_solvable",
+   "cal_L1_w003": "T1_small_solvable",
+   "cal_L1_w004": "T1_small_solvable",
+   "cal_L1_w005": "T1_small_solvable",
+   "cal_L1_w006": "T1_small_solvable",
+   "cal_L1_w007": "T1_small_solvable"
+  },
+  "scheduling/cal_L2": {
+   "cal_L2_w000": "T1_small_solvable",
+   "cal_L2_w001": "T1_small_solvable",
+   "cal_L2_w002": "T1_small_solvable",
+   "cal_L2_w003": "T1_small_solvable",
+   "cal_L2_w004": "T1_small_solvable",
+   "cal_L2_w005": "T1_small_solvable",
+   "cal_L2_w006": "T1_small_solvable",
+   "cal_L2_w007": "T1_small_solvable"
+  },
+  "scheduling/cal_L3": {
+   "cal_L3_w000": "T1_small_solvable",
+   "cal_L3_w001": "T1_small_solvable",
+   "cal_L3_w002": "T1_small_solvable",
+   "cal_L3_w003": "T1_small_solvable",
+   "cal_L3_w004": "T1_small_solvable",
+   "cal_L3_w005": "T2_capable_only",
+   "cal_L3_w006": "T1_small_solvable",
+   "cal_L3_w007": "T1_small_solvable"
+  },
+  "scheduling/cal_L4": {
+   "cal_L4_w000": "T1_small_solvable",
+   "cal_L4_w001": "T1_small_solvable",
+   "cal_L4_w002": "T1_small_solvable",
+   "cal_L4_w003": "T1_small_solvable",
+   "cal_L4_w004": "T1_small_solvable",
+   "cal_L4_w005": "T1_small_solvable",
+   "cal_L4_w006": "T1_small_solvable",
+   "cal_L4_w007": "T1_small_solvable"
+  },
+  "records/cal_L1": {
+   "cal_L1_w000": "T1_small_solvable",
+   "cal_L1_w001": "T1_small_solvable",
+   "cal_L1_w002": "T1_small_solvable",
+   "cal_L1_w003": "T1_small_solvable",
+   "cal_L1_w004": "T1_small_solvable",
+   "cal_L1_w005": "T1_small_solvable",
+   "cal_L1_w006": "T1_small_solvable",
+   "cal_L1_w007": "T1_small_solvable"
+  },
+  "records/cal_L2": {
+   "cal_L2_w000": "T1_small_solvable",
+   "cal_L2_w001": "T1_small_solvable",
+   "cal_L2_w002": "T1_small_solvable",
+   "cal_L2_w003": "T1_small_solvable",
+   "cal_L2_w004": "T1_small_solvable",
+   "cal_L2_w005": "T1_small_solvable",
+   "cal_L2_w006": "T1_small_solvable",
+   "cal_L2_w007": "T1_small_solvable"
+  },
+  "records/cal_L3": {
+   "cal_L3_w000": "T1_small_solvable",
+   "cal_L3_w001": "T1_small_solvable",
+   "cal_L3_w002": "T1_small_solvable",
+   "cal_L3_w003": "T1_small_solvable",
+   "cal_L3_w004": "T1_small_solvable",
+   "cal_L3_w005": "T1_small_solvable",
+   "cal_L3_w006": "T1_small_solvable",
+   "cal_L3_w007": "T1_small_solvable"
+  },
+  "records/cal_L4": {
+   "cal_L4_w000": "T1_small_solvable",
+   "cal_L4_w001": "T1_small_solvable",
+   "cal_L4_w002": "T2_capable_only",
+   "cal_L4_w003": "T3_unsolved",
+   "cal_L4_w004": "T1_small_solvable",
+   "cal_L4_w005": "T2_capable_only",
+   "cal_L4_w006": "T1_small_solvable",
+   "cal_L4_w007": "T1_small_solvable"
+  }
+ }
+}

@@ -1,0 +1,12 @@
+metric,value,unit,numerator,denominator,ci_low,ci_high,method,seed,split,config_hash,run_id
+success,0.7,fraction,7.0,10,0.4,1.0,static,11,dev,340a583e4928,E0arb2dev__static__arb2_scheduling_vcb3ef4__dev__s11__340a583e4928
+feasible,0.7,fraction,7.0,10,0.4,1.0,static,11,dev,340a583e4928,E0arb2dev__static__arb2_scheduling_vcb3ef4__dev__s11__340a583e4928
+valid_record,0.7,fraction,7.0,10,0.4,1.0,static,11,dev,340a583e4928,E0arb2dev__static__arb2_scheduling_vcb3ef4__dev__s11__340a583e4928
+objective_optimal,0.7,fraction,7.0,10,0.4,1.0,static,11,dev,340a583e4928,E0arb2dev__static__arb2_scheduling_vcb3ef4__dev__s11__340a583e4928
+makespan_correct,0.7,fraction,7.0,10,0.4,1.0,static,11,dev,340a583e4928,E0arb2dev__static__arb2_scheduling_vcb3ef4__dev__s11__340a583e4928
+proof_ok,0.7,fraction,7.0,10,0.4,1.0,static,11,dev,340a583e4928,E0arb2dev__static__arb2_scheduling_vcb3ef4__dev__s11__340a583e4928
+mean_worker_input_tokens,4201.6,tokens,42016,10,3929.7925,4482.907499999999,static,11,dev,340a583e4928,E0arb2dev__static__arb2_scheduling_vcb3ef4__dev__s11__340a583e4928
+mean_worker_output_tokens,1523.9,tokens,15239,10,1414.7,1641.8049999999998,static,11,dev,340a583e4928,E0arb2dev__static__arb2_scheduling_vcb3ef4__dev__s11__340a583e4928
+mean_worker_calls,9.3,calls,93,10,9.0,9.6,static,11,dev,340a583e4928,E0arb2dev__static__arb2_scheduling_vcb3ef4__dev__s11__340a583e4928
+mean_latency_ms,62433.88999999999,ms,624338.8999999999,10,56358.77275,68499.07449999999,static,11,dev,340a583e4928,E0arb2dev__static__arb2_scheduling_vcb3ef4__dev__s11__340a583e4928
+non_ok_task_rate,0.3,fraction,3,10,,,static,11,dev,340a583e4928,E0arb2dev__static__arb2_scheduling_vcb3ef4__dev__s11__340a583e4928

@@ -1,0 +1,59 @@
+{
+ "run_id": "E0arb2final__static__arb2_inventory_v96d587__dev__s11__9e28a89d3fad",
+ "experiment": "E0arb2final",
+ "method": "static",
+ "benchmark": "arb2_inventory",
+ "split": "dev",
+ "seed": 11,
+ "config_digest": "9e28a89d3fad",
+ "network": "arb2_inventory_v96d587",
+ "network_version": "sha256:82abb87e2678f05261410bd55b6b234d7a4487093a077353e6e150162262bef3",
+ "component_versions": {
+  "agent:planner": "sha256:f509db4f042bc08a0d804d00f214223b0ced718131898458ddbb589e5eb6b52a",
+  "agent:retriever_a": "sha256:84fb5bd243140cf8e43028aec2a22a63f502ea93f4592f598d4d1cf03e9c9898",
+  "agent:retriever_b": "sha256:3318b0162841487d0b07200958ab21e676fa7d4f1e9e29f5238deff87a8657c8",
+  "agent:integrator": "sha256:b0e794dce11011de413f1248fe54ecb2aa888c6508e9291964f3e9d54f6600d7",
+  "agent:verifier_finalizer": "sha256:43147d0e3f4c65f6cb71836d4a99641aca72bde71feedc2c29b0d51c409db6b3",
+  "edge:planner->retriever_a": "sha256:55a1e8812746c709a30465901649dfd5ececfde7e2e1cd56f2e33943dde192bb",
+  "edge:planner->retriever_b": "sha256:e8e6056ad718f5ed1888fe28b323cb4f9eae9a1fa5aacb5e78c2eb6d4f27d95d",
+  "edge:planner->integrator": "sha256:cf8cc06bd157729c49db8f2f047a5bf0d56a961575be9e106a4532cfa243b88a",
+  "edge:planner->verifier_finalizer": "sha256:c378fa2de5e057c3d8302cc15204baac0fe6baf964f042f8684b1a44157f268f",
+  "edge:retriever_a->integrator": "sha256:7ed81cb23b710c3b26936eae277cd4f8f4b12cd13686bbaf47c27503ad46e114",
+  "edge:retriever_b->integrator": "sha256:a0990f8145f9f65997051d9daf21a20ec41cda595f6f14e30b024c65e17305fd",
+  "edge:integrator->verifier_finalizer": "sha256:bb73ad5dc608d91360a675da902ce199ad79d7ee37e1ede2123195c5849f69c5"
+ },
+ "worker_model": "qwen3-8b",
+ "code_digest": "sha256:65771ad901b68c1c72b3a4005f01ffa06135a728c26c593b548a2910b3f6b5e9",
+ "settings": {
+  "max_output_tokens": 768,
+  "temperature": 0.2,
+  "top_p": 0.8,
+  "seed": 11,
+  "json_schema": null,
+  "stop": null,
+  "effort": null,
+  "timeout_s": 300.0,
+  "extra": {}
+ },
+ "n_tasks": 20,
+ "split_ids_sha256": "sha256:3ad760237e59cea2f1f662178e822490d322682bd7ab0b0086bf879864a384cf",
+ "git": {
+  "commit": "948ed05432f18d3eacfc25964929d3f3d91dfb15",
+  "dirty": true,
+  "dirty_diff_sha256": "90acfc73f37312816524793a0cde8e98f3946a8683463eda9f922a6d8bb4f1a4"
+ },
+ "started_utc": "2026-12-04T13:12:10.465687+00:00",
+ "status": "complete",
+ "claude_used": false,
+ "finished_utc": "2026-12-04T13:19:18.924395+00:00",
+ "wall_s_this_invocation": 428.4,
+ "resumed_tasks": 0,
+ "official": {
+  "success": 0.9,
+  "feasible": 0.9,
+  "valid_record": 0.9,
+  "proof_ok": 0.9,
+  "cost_correct": 0.9
+ },
+ "evaluator_requests": 231
+}

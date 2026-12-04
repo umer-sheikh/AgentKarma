@@ -1,0 +1,11 @@
+metric,value,unit,numerator,denominator,ci_low,ci_high,method,seed,split,config_hash,run_id
+success,1.0,fraction,8.0,8,1.0,1.0,oneoff,11,dev,1c9872a9a839,E0arb2inv__oneoff__arb2_inventory_oneoff_mr_consumer_repair__dev__s11__1c9872a9a839
+feasible,1.0,fraction,8.0,8,1.0,1.0,oneoff,11,dev,1c9872a9a839,E0arb2inv__oneoff__arb2_inventory_oneoff_mr_consumer_repair__dev__s11__1c9872a9a839
+valid_record,1.0,fraction,8.0,8,1.0,1.0,oneoff,11,dev,1c9872a9a839,E0arb2inv__oneoff__arb2_inventory_oneoff_mr_consumer_repair__dev__s11__1c9872a9a839
+proof_ok,1.0,fraction,8.0,8,1.0,1.0,oneoff,11,dev,1c9872a9a839,E0arb2inv__oneoff__arb2_inventory_oneoff_mr_consumer_repair__dev__s11__1c9872a9a839
+cost_correct,1.0,fraction,8.0,8,1.0,1.0,oneoff,11,dev,1c9872a9a839,E0arb2inv__oneoff__arb2_inventory_oneoff_mr_consumer_repair__dev__s11__1c9872a9a839
+mean_worker_input_tokens,6636.25,tokens,53090,8,6039.5,7408.375,oneoff,11,dev,1c9872a9a839,E0arb2inv__oneoff__arb2_inventory_oneoff_mr_consumer_repair__dev__s11__1c9872a9a839
+mean_worker_output_tokens,1961.625,tokens,15693,8,1773.75,2190.50625,oneoff,11,dev,1c9872a9a839,E0arb2inv__oneoff__arb2_inventory_oneoff_mr_consumer_repair__dev__s11__1c9872a9a839
+mean_worker_calls,11.5,calls,92,8,11.125,12.0,oneoff,11,dev,1c9872a9a839,E0arb2inv__oneoff__arb2_inventory_oneoff_mr_consumer_repair__dev__s11__1c9872a9a839
+mean_latency_ms,70243.4375,ms,561947.5,8,64964.307499999995,76895.57781249999,oneoff,11,dev,1c9872a9a839,E0arb2inv__oneoff__arb2_inventory_oneoff_mr_consumer_repair__dev__s11__1c9872a9a839
+non_ok_task_rate,0.0,fraction,0,8,,,oneoff,11,dev,1c9872a9a839,E0arb2inv__oneoff__arb2_inventory_oneoff_mr_consumer_repair__dev__s11__1c9872a9a839

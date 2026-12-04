@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/muhammad.sheikh/Downloads/Phd/ml8502_project/AgentKarma/scripts/experiments/arb2_run.py", line 91, in <module>
+    main()
+  File "/home/muhammad.sheikh/Downloads/Phd/ml8502_project/AgentKarma/scripts/experiments/arb2_run.py", line 87, in main
+    asyncio.run(run(ap.parse_args()))
+  File "/home/muhammad.sheikh/.conda/envs/vllm310/lib/python3.10/asyncio/runners.py", line 44, in run
+    return loop.run_until_complete(main)
+  File "/home/muhammad.sheikh/.conda/envs/vllm310/lib/python3.10/asyncio/base_events.py", line 649, in run_until_complete
+    return future.result()
+  File "/home/muhammad.sheikh/Downloads/Phd/ml8502_project/AgentKarma/scripts/experiments/arb2_run.py", line 57, in run
+    with EvaluatorClient(allowed_splits=(a.split,)) as ev:
+  File "/home/muhammad.sheikh/Downloads/Phd/ml8502_project/AgentKarma/src/agentkarma/evaluation/client.py", line 24, in __init__
+    raise PermissionError("locked split requires allow_locked=True (final evaluation CLI only)")
+PermissionError: locked split requires allow_locked=True (final evaluation CLI only)

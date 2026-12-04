@@ -43,7 +43,7 @@ addopts = "-m 'not real'"
 [tool.ruff]
 line-length = 110
 target-version = "py310"
-extend-exclude = ["docs/spec", "benchmark_private/hotpotqa/hotpot_evaluate_v1.py"]
+extend-exclude = ["docs/spec", "benchmark_private/hotpotqa/hotpot_evaluate_v1.py", "artifacts"]  # artifacts: archived model-written harness copies
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP"]

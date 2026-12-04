@@ -176,7 +176,7 @@ def test_variant_list():
     assert M.VARIANTS == ["healthy", "sham_refactor", "sham_prompt", "serialization_drop", "wrong_field_mapping",
                           "context_truncation", "stale_memory_selection", "missing_verification_predicate",
                           "wrong_routing_condition", "interacting_pair_a", "interacting_pair_b", "multi_repair",
-                          "heldout_boundary", "heldout_ordering"]
+                          "heldout_boundary", "heldout_rounding"]
     flags = W.activation_flags(W.gen_world(100000, "x", 2))
     for n in M.VARIANTS:
         m = M.MUTATIONS[n]
@@ -184,7 +184,7 @@ def test_variant_list():
         assert m["activation"] is None or m["activation"] in flags
         if m["kind"] == "pair":
             assert len(m["components"]) == 2
-    assert [n for n in M.VARIANTS if M.MUTATIONS[n]["role"] == "heldout"] == ["heldout_boundary", "heldout_ordering"]
+    assert [n for n in M.VARIANTS if M.MUTATIONS[n]["role"] == "heldout"] == ["heldout_boundary", "heldout_rounding"]
 
 
 def _copy(tmp_path, tag):

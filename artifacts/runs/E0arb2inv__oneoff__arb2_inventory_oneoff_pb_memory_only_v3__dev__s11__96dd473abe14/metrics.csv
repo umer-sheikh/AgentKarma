@@ -1,0 +1,11 @@
+metric,value,unit,numerator,denominator,ci_low,ci_high,method,seed,split,config_hash,run_id
+success,1.0,fraction,8.0,8,1.0,1.0,oneoff,11,dev,96dd473abe14,E0arb2inv__oneoff__arb2_inventory_oneoff_pb_memory_only_v3__dev__s11__96dd473abe14
+feasible,1.0,fraction,8.0,8,1.0,1.0,oneoff,11,dev,96dd473abe14,E0arb2inv__oneoff__arb2_inventory_oneoff_pb_memory_only_v3__dev__s11__96dd473abe14
+valid_record,1.0,fraction,8.0,8,1.0,1.0,oneoff,11,dev,96dd473abe14,E0arb2inv__oneoff__arb2_inventory_oneoff_pb_memory_only_v3__dev__s11__96dd473abe14
+proof_ok,1.0,fraction,8.0,8,1.0,1.0,oneoff,11,dev,96dd473abe14,E0arb2inv__oneoff__arb2_inventory_oneoff_pb_memory_only_v3__dev__s11__96dd473abe14
+cost_correct,1.0,fraction,8.0,8,1.0,1.0,oneoff,11,dev,96dd473abe14,E0arb2inv__oneoff__arb2_inventory_oneoff_pb_memory_only_v3__dev__s11__96dd473abe14
+mean_worker_input_tokens,6636.25,tokens,53090,8,6039.5,7408.375,oneoff,11,dev,96dd473abe14,E0arb2inv__oneoff__arb2_inventory_oneoff_pb_memory_only_v3__dev__s11__96dd473abe14
+mean_worker_output_tokens,1961.625,tokens,15693,8,1773.75,2190.50625,oneoff,11,dev,96dd473abe14,E0arb2inv__oneoff__arb2_inventory_oneoff_pb_memory_only_v3__dev__s11__96dd473abe14
+mean_worker_calls,11.5,calls,92,8,11.125,12.0,oneoff,11,dev,96dd473abe14,E0arb2inv__oneoff__arb2_inventory_oneoff_pb_memory_only_v3__dev__s11__96dd473abe14
+mean_latency_ms,60900.3,ms,487202.39999999997,8,56419.35,66437.68781249998,oneoff,11,dev,96dd473abe14,E0arb2inv__oneoff__arb2_inventory_oneoff_pb_memory_only_v3__dev__s11__96dd473abe14
+non_ok_task_rate,0.0,fraction,0,8,,,oneoff,11,dev,96dd473abe14,E0arb2inv__oneoff__arb2_inventory_oneoff_pb_memory_only_v3__dev__s11__96dd473abe14

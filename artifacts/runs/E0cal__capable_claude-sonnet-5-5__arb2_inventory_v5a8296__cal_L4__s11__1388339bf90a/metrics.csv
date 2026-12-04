@@ -1,0 +1,11 @@
+metric,value,unit,numerator,denominator,ci_low,ci_high,method,seed,split,config_hash,run_id
+success,1.0,fraction,8.0,8,1.0,1.0,capable_claude-sonnet-5-5,11,cal_L4,1388339bf90a,E0cal__capable_claude-sonnet-5-5__arb2_inventory_v5a8296__cal_L4__s11__1388339bf90a
+feasible,1.0,fraction,8.0,8,1.0,1.0,capable_claude-sonnet-5-5,11,cal_L4,1388339bf90a,E0cal__capable_claude-sonnet-5-5__arb2_inventory_v5a8296__cal_L4__s11__1388339bf90a
+valid_record,1.0,fraction,8.0,8,1.0,1.0,capable_claude-sonnet-5-5,11,cal_L4,1388339bf90a,E0cal__capable_claude-sonnet-5-5__arb2_inventory_v5a8296__cal_L4__s11__1388339bf90a
+proof_ok,1.0,fraction,8.0,8,1.0,1.0,capable_claude-sonnet-5-5,11,cal_L4,1388339bf90a,E0cal__capable_claude-sonnet-5-5__arb2_inventory_v5a8296__cal_L4__s11__1388339bf90a
+cost_correct,1.0,fraction,8.0,8,1.0,1.0,capable_claude-sonnet-5-5,11,cal_L4,1388339bf90a,E0cal__capable_claude-sonnet-5-5__arb2_inventory_v5a8296__cal_L4__s11__1388339bf90a
+mean_worker_input_tokens,15687.875,tokens,125503,8,14511.925,16757.940625,capable_claude-sonnet-5-5,11,cal_L4,1388339bf90a,E0cal__capable_claude-sonnet-5-5__arb2_inventory_v5a8296__cal_L4__s11__1388339bf90a
+mean_worker_output_tokens,4509.5,tokens,36076,8,4259.996875,4741.390625,capable_claude-sonnet-5-5,11,cal_L4,1388339bf90a,E0cal__capable_claude-sonnet-5-5__arb2_inventory_v5a8296__cal_L4__s11__1388339bf90a
+mean_worker_calls,15.5,calls,124,8,15.0,15.875,capable_claude-sonnet-5-5,11,cal_L4,1388339bf90a,E0cal__capable_claude-sonnet-5-5__arb2_inventory_v5a8296__cal_L4__s11__1388339bf90a
+mean_latency_ms,31505.0625,ms,252040.5,8,29933.804375,33028.325,capable_claude-sonnet-5-5,11,cal_L4,1388339bf90a,E0cal__capable_claude-sonnet-5-5__arb2_inventory_v5a8296__cal_L4__s11__1388339bf90a
+non_ok_task_rate,0.0,fraction,0,8,,,capable_claude-sonnet-5-5,11,cal_L4,1388339bf90a,E0cal__capable_claude-sonnet-5-5__arb2_inventory_v5a8296__cal_L4__s11__1388339bf90a

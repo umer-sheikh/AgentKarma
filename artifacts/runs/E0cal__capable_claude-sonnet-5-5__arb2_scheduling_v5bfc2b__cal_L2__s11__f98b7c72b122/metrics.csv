@@ -1,0 +1,12 @@
+metric,value,unit,numerator,denominator,ci_low,ci_high,method,seed,split,config_hash,run_id
+success,1.0,fraction,8.0,8,1.0,1.0,capable_claude-sonnet-5-5,11,cal_L2,f98b7c72b122,E0cal__capable_claude-sonnet-5-5__arb2_scheduling_v5bfc2b__cal_L2__s11__f98b7c72b122
+feasible,1.0,fraction,8.0,8,1.0,1.0,capable_claude-sonnet-5-5,11,cal_L2,f98b7c72b122,E0cal__capable_claude-sonnet-5-5__arb2_scheduling_v5bfc2b__cal_L2__s11__f98b7c72b122
+valid_record,1.0,fraction,8.0,8,1.0,1.0,capable_claude-sonnet-5-5,11,cal_L2,f98b7c72b122,E0cal__capable_claude-sonnet-5-5__arb2_scheduling_v5bfc2b__cal_L2__s11__f98b7c72b122
+objective_optimal,1.0,fraction,8.0,8,1.0,1.0,capable_claude-sonnet-5-5,11,cal_L2,f98b7c72b122,E0cal__capable_claude-sonnet-5-5__arb2_scheduling_v5bfc2b__cal_L2__s11__f98b7c72b122
+makespan_correct,1.0,fraction,8.0,8,1.0,1.0,capable_claude-sonnet-5-5,11,cal_L2,f98b7c72b122,E0cal__capable_claude-sonnet-5-5__arb2_scheduling_v5bfc2b__cal_L2__s11__f98b7c72b122
+proof_ok,1.0,fraction,8.0,8,1.0,1.0,capable_claude-sonnet-5-5,11,cal_L2,f98b7c72b122,E0cal__capable_claude-sonnet-5-5__arb2_scheduling_v5bfc2b__cal_L2__s11__f98b7c72b122
+mean_worker_input_tokens,2814.5,tokens,22516,8,2563.125,3122.9187499999994,capable_claude-sonnet-5-5,11,cal_L2,f98b7c72b122,E0cal__capable_claude-sonnet-5-5__arb2_scheduling_v5bfc2b__cal_L2__s11__f98b7c72b122
+mean_worker_output_tokens,1531.25,tokens,12250,8,1382.875,1709.1406249999998,capable_claude-sonnet-5-5,11,cal_L2,f98b7c72b122,E0cal__capable_claude-sonnet-5-5__arb2_scheduling_v5bfc2b__cal_L2__s11__f98b7c72b122
+mean_worker_calls,9.0,calls,72,8,9.0,9.0,capable_claude-sonnet-5-5,11,cal_L2,f98b7c72b122,E0cal__capable_claude-sonnet-5-5__arb2_scheduling_v5bfc2b__cal_L2__s11__f98b7c72b122
+mean_latency_ms,20829.0875,ms,166632.7,8,16223.760000000002,29034.649999999998,capable_claude-sonnet-5-5,11,cal_L2,f98b7c72b122,E0cal__capable_claude-sonnet-5-5__arb2_scheduling_v5bfc2b__cal_L2__s11__f98b7c72b122
+non_ok_task_rate,0.0,fraction,0,8,,,capable_claude-sonnet-5-5,11,cal_L2,f98b7c72b122,E0cal__capable_claude-sonnet-5-5__arb2_scheduling_v5bfc2b__cal_L2__s11__f98b7c72b122

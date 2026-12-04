@@ -1,0 +1,12 @@
+metric,value,unit,numerator,denominator,ci_low,ci_high,method,seed,split,config_hash,run_id
+success,1.0,fraction,8.0,8,1.0,1.0,capable_claude-sonnet-5-5,11,cal_L4,52fba53068eb,E0cal__capable_claude-sonnet-5-5__arb2_scheduling_v5bfc2b__cal_L4__s11__52fba53068eb
+feasible,1.0,fraction,8.0,8,1.0,1.0,capable_claude-sonnet-5-5,11,cal_L4,52fba53068eb,E0cal__capable_claude-sonnet-5-5__arb2_scheduling_v5bfc2b__cal_L4__s11__52fba53068eb
+valid_record,1.0,fraction,8.0,8,1.0,1.0,capable_claude-sonnet-5-5,11,cal_L4,52fba53068eb,E0cal__capable_claude-sonnet-5-5__arb2_scheduling_v5bfc2b__cal_L4__s11__52fba53068eb
+objective_optimal,1.0,fraction,8.0,8,1.0,1.0,capable_claude-sonnet-5-5,11,cal_L4,52fba53068eb,E0cal__capable_claude-sonnet-5-5__arb2_scheduling_v5bfc2b__cal_L4__s11__52fba53068eb
+makespan_correct,1.0,fraction,8.0,8,1.0,1.0,capable_claude-sonnet-5-5,11,cal_L4,52fba53068eb,E0cal__capable_claude-sonnet-5-5__arb2_scheduling_v5bfc2b__cal_L4__s11__52fba53068eb
+proof_ok,1.0,fraction,8.0,8,1.0,1.0,capable_claude-sonnet-5-5,11,cal_L4,52fba53068eb,E0cal__capable_claude-sonnet-5-5__arb2_scheduling_v5bfc2b__cal_L4__s11__52fba53068eb
+mean_worker_input_tokens,4051.5,tokens,32412,8,3772.75,4337.0,capable_claude-sonnet-5-5,11,cal_L4,52fba53068eb,E0cal__capable_claude-sonnet-5-5__arb2_scheduling_v5bfc2b__cal_L4__s11__52fba53068eb
+mean_worker_output_tokens,1960.0,tokens,15680,8,1869.875,2058.625,capable_claude-sonnet-5-5,11,cal_L4,52fba53068eb,E0cal__capable_claude-sonnet-5-5__arb2_scheduling_v5bfc2b__cal_L4__s11__52fba53068eb
+mean_worker_calls,10.0,calls,80,8,10.0,10.0,capable_claude-sonnet-5-5,11,cal_L4,52fba53068eb,E0cal__capable_claude-sonnet-5-5__arb2_scheduling_v5bfc2b__cal_L4__s11__52fba53068eb
+mean_latency_ms,19488.525,ms,155908.2,8,18721.3,20134.897499999995,capable_claude-sonnet-5-5,11,cal_L4,52fba53068eb,E0cal__capable_claude-sonnet-5-5__arb2_scheduling_v5bfc2b__cal_L4__s11__52fba53068eb
+non_ok_task_rate,0.0,fraction,0,8,,,capable_claude-sonnet-5-5,11,cal_L4,52fba53068eb,E0cal__capable_claude-sonnet-5-5__arb2_scheduling_v5bfc2b__cal_L4__s11__52fba53068eb

@@ -17,3 +17,7 @@ artifacts/runs/**/contexts/
 artifacts/runs/**/*.sqlite*
 artifacts/runs/**/vllm.log
 *.safetensors
+# ARB v2 calibration / dev-validation runs: raw request/response payloads stay on local disk (≈800 MB);
+# traces (with payload hashes), predictions, task results and manifests are committed.
+artifacts/runs/E0arb2*/payloads/
+artifacts/runs/E0cal*/payloads/

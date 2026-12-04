@@ -1,0 +1,11 @@
+metric,value,unit,numerator,denominator,ci_low,ci_high,method,seed,split,config_hash,run_id
+success,1.0,fraction,8.0,8,1.0,1.0,oneoff,11,dev,096b7ebe5a73,E0arb2inv__oneoff__arb2_inventory_oneoff_pa_consumer_only_v3__dev__s11__096b7ebe5a73
+feasible,1.0,fraction,8.0,8,1.0,1.0,oneoff,11,dev,096b7ebe5a73,E0arb2inv__oneoff__arb2_inventory_oneoff_pa_consumer_only_v3__dev__s11__096b7ebe5a73
+valid_record,1.0,fraction,8.0,8,1.0,1.0,oneoff,11,dev,096b7ebe5a73,E0arb2inv__oneoff__arb2_inventory_oneoff_pa_consumer_only_v3__dev__s11__096b7ebe5a73
+proof_ok,1.0,fraction,8.0,8,1.0,1.0,oneoff,11,dev,096b7ebe5a73,E0arb2inv__oneoff__arb2_inventory_oneoff_pa_consumer_only_v3__dev__s11__096b7ebe5a73
+cost_correct,1.0,fraction,8.0,8,1.0,1.0,oneoff,11,dev,096b7ebe5a73,E0arb2inv__oneoff__arb2_inventory_oneoff_pa_consumer_only_v3__dev__s11__096b7ebe5a73
+mean_worker_input_tokens,6690.75,tokens,53526,8,6294.375,7075.625,oneoff,11,dev,096b7ebe5a73,E0arb2inv__oneoff__arb2_inventory_oneoff_pa_consumer_only_v3__dev__s11__096b7ebe5a73
+mean_worker_output_tokens,1916.125,tokens,15329,8,1806.75,2030.375,oneoff,11,dev,096b7ebe5a73,E0arb2inv__oneoff__arb2_inventory_oneoff_pa_consumer_only_v3__dev__s11__096b7ebe5a73
+mean_worker_calls,11.625,calls,93,8,11.25,11.875,oneoff,11,dev,096b7ebe5a73,E0arb2inv__oneoff__arb2_inventory_oneoff_pa_consumer_only_v3__dev__s11__096b7ebe5a73
+mean_latency_ms,57215.7875,ms,457726.3,8,54242.49,60263.6875,oneoff,11,dev,096b7ebe5a73,E0arb2inv__oneoff__arb2_inventory_oneoff_pa_consumer_only_v3__dev__s11__096b7ebe5a73
+non_ok_task_rate,0.0,fraction,0,8,,,oneoff,11,dev,096b7ebe5a73,E0arb2inv__oneoff__arb2_inventory_oneoff_pa_consumer_only_v3__dev__s11__096b7ebe5a73

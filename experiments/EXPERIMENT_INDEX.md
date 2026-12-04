@@ -12,7 +12,8 @@ All steps start as NOT RUN. Claude spend to date is in `artifacts/cost_ledger.js
 | 05_critic_ledger | E0/E1 | PASS (2026-12-04) | [Report](steps/05_critic_ledger/REPORT.md) | critic tags `s05check` (Opus, 20), `s05second` (Sonnet, 8), `s05rawtool*`; ledger `step05_check.sqlite`; $2.67 |
 | 06_probe_patch | E0/E5 | PASS (2026-12-04) | [Report](steps/06_probe_patch/REPORT.md) | `s06_probe` valid (`data/`); first run INVALID (replay without tools) preserved |
 | 07_optimizer | E0 | PASS (2026-12-04) | [Report](steps/07_optimizer/REPORT.md) | `opt__agentkarma__inventory_v9d30f5__s11__s07trial3` (accepted reference-equal repair); trials 1–2 INVALID; ckpt `02ce6f08984a046d` |
-| 08_pilot_protocol | E0 | NOT RUN | [Report](steps/08_pilot_protocol/REPORT.md) | TBD |
+| 04b_benchmark_complete | E0 | PASS (2026-12-04) | [Report](steps/04b_benchmark_complete/REPORT.md) | ARB v2: 3 domains × 14 variants; calibration `E0cal` (Qwen3-8B vs Sonnet 5.5 reference worker); final dev `E0arb2final`; accept tiers |
+| 08_pilot_protocol | E0 | IN PROGRESS (pilot done; main caps await approval) | [Report](steps/08_pilot_protocol/REPORT.md) | pilot matrix on v1.1 + post-D025 reruns; $11.32 |
 | 09_baselines | E1–E4 | NOT RUN | [Report](steps/09_baselines/REPORT.md) | TBD |
 | 10_controlled_main | E1/E2 | NOT RUN | [Report](steps/10_controlled_main/REPORT.md) | TBD |
 | 11_natural_main | E3 | NOT RUN | [Report](steps/11_natural_main/REPORT.md) | TBD |

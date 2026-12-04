@@ -136,6 +136,8 @@
 | **C (lean)** | 4 methods (AK, B4, B4+L, random) × 24 faults (3 domains × 6 singles + 2 pairs) + AK/B4 on 6 controls; transfer; one ablation | ≈ 37 + 4.7 + 1.5 + 4.7 + 4 ≈ **$52** | ≈ 9 h |
 
 - Option B would bring the project total to about $92 of the $100 hard cap. Option C would bring it to about $70.
+  - **Update after step 04b** (cumulative spend $21.28): B → about **$96**, which leaves almost no reserve for reruns; C → about **$73**.
+  - Variant counts per domain are unchanged by the inventory held-out replacement.
 - **USER APPROVAL REQUIRED:** the main-study option and caps, the Sonnet 5.5 critic for the main study, D028, and H1′ as the primary preregistered hypothesis.
 - **Next (after approval):** freeze `configs/experiments/main.yaml`, then steps 09/10.
 

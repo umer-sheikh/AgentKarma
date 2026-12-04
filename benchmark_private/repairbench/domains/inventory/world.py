@@ -115,7 +115,7 @@ def search_order_rows(world, limit=None):
 
 
 def simulate(world, field="contract_price_per_pack", pick="latest", max_rows=None, sort="total",
-             strict_lead=False, check_lead=True, check_stock=True, option_cap=None):
+             strict_lead=False, check_lead=True, check_stock=True, option_cap=None, floor_packs=False):
     """Order produced by the network if every LLM step follows its instructions exactly."""
     c = world["constraints"]
     q = c["required_units"]
@@ -127,7 +127,7 @@ def simulate(world, field="contract_price_per_pack", pick="latest", max_rows=Non
         price = prices[r["supplier_id"]].get(r["product_id"])
         if price is None:
             continue
-        packs = math.ceil(q / r["pack_size"])
+        packs = (q // r["pack_size"]) if floor_packs else math.ceil(q / r["pack_size"])
         if check_stock and packs > r["available_packs"]:
             continue
         quotes.append({"supplier_id": r["supplier_id"], "product_id": r["product_id"], "packs": packs,
@@ -172,6 +172,7 @@ def activation_flags(world):
         "units_required": True,
         "optimal_lead_at_limit": _fails(world, strict_lead=True),
         "pack_price_order_changes_outcome": _fails(world, sort="pack_price"),
+        "floor_packs_changes_outcome": _fails(world, floor_packs=True),
         "n_stock_feasible_options": len(options(world)),
         "n_suppliers": n_sup,
     }

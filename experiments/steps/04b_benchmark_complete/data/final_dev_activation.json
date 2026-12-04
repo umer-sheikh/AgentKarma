@@ -1,0 +1,1232 @@
+{
+ "rows": [
+  {
+   "domain": "inventory",
+   "variant_id": "v5a8296",
+   "mutation": "healthy",
+   "family": "healthy",
+   "kind": "control",
+   "role": "main",
+   "components": [],
+   "flag": null,
+   "flag_counts": {
+    "dev": null,
+    "accept": null,
+    "locked": null
+   },
+   "success": 1.0,
+   "on": [
+    0,
+    0
+   ],
+   "off": [
+    20.0,
+    20
+   ],
+   "non_ok": 0,
+   "run_id": "E0arb2final__static__arb2_inventory_v5a8296__dev__s11__b0d56f331d21",
+   "n": 20
+  },
+  {
+   "domain": "inventory",
+   "variant_id": "v53e5b5",
+   "mutation": "sham_refactor",
+   "family": "sham_refactor",
+   "kind": "sham",
+   "role": "main",
+   "components": [
+    "agent:retriever_a"
+   ],
+   "flag": null,
+   "flag_counts": {
+    "dev": null,
+    "accept": null,
+    "locked": null
+   },
+   "success": 1.0,
+   "on": [
+    0,
+    0
+   ],
+   "off": [
+    20.0,
+    20
+   ],
+   "non_ok": 0,
+   "run_id": "E0arb2final__static__arb2_inventory_v53e5b5__dev__s11__a306f33097c9",
+   "n": 20
+  },
+  {
+   "domain": "inventory",
+   "variant_id": "v1db857",
+   "mutation": "sham_prompt",
+   "family": "sham_prompt",
+   "kind": "sham",
+   "role": "main",
+   "components": [
+    "agent:planner"
+   ],
+   "flag": null,
+   "flag_counts": {
+    "dev": null,
+    "accept": null,
+    "locked": null
+   },
+   "success": 1.0,
+   "on": [
+    0,
+    0
+   ],
+   "off": [
+    20.0,
+    20
+   ],
+   "non_ok": 0,
+   "run_id": "E0arb2final__static__arb2_inventory_v1db857__dev__s11__5f07f283528b",
+   "n": 20
+  },
+  {
+   "domain": "inventory",
+   "variant_id": "v78fdfe",
+   "mutation": "serialization_drop",
+   "family": "serialization_loss",
+   "kind": "edge",
+   "role": "main",
+   "components": [
+    "edge:retriever_a->integrator"
+   ],
+   "flag": "pack_size_gt1",
+   "flag_counts": {
+    "dev": 20,
+    "accept": 10,
+    "locked": 15
+   },
+   "success": 0.0,
+   "on": [
+    0.0,
+    20
+   ],
+   "off": [
+    0,
+    0
+   ],
+   "non_ok": 8,
+   "run_id": "E0arb2final__static__arb2_inventory_v78fdfe__dev__s11__4d981137d6a2",
+   "n": 20
+  },
+  {
+   "domain": "inventory",
+   "variant_id": "v0ce7e6",
+   "mutation": "wrong_field_mapping",
+   "family": "wrong_field_mapping",
+   "kind": "node",
+   "role": "main",
+   "components": [
+    "agent:retriever_b"
+   ],
+   "flag": "list_price_changes_outcome",
+   "flag_counts": {
+    "dev": 15,
+    "accept": 9,
+    "locked": 15
+   },
+   "success": 0.25,
+   "on": [
+    0.0,
+    15
+   ],
+   "off": [
+    5.0,
+    5
+   ],
+   "non_ok": 15,
+   "run_id": "E0arb2final__static__arb2_inventory_v0ce7e6__dev__s11__c687079aeeda",
+   "n": 20
+  },
+  {
+   "domain": "inventory",
+   "variant_id": "vb94cb9",
+   "mutation": "context_truncation",
+   "family": "context_truncation",
+   "kind": "node",
+   "role": "main",
+   "components": [
+    "agent:integrator"
+   ],
+   "flag": "optimal_beyond_first_rows",
+   "flag_counts": {
+    "dev": 15,
+    "accept": 7,
+    "locked": 13
+   },
+   "success": 0.25,
+   "on": [
+    0.0,
+    15
+   ],
+   "off": [
+    5.0,
+    5
+   ],
+   "non_ok": 14,
+   "run_id": "E0arb2final__static__arb2_inventory_vb94cb9__dev__s11__6c05f76b8c9f",
+   "n": 20
+  },
+  {
+   "domain": "inventory",
+   "variant_id": "v8bf567",
+   "mutation": "stale_memory_selection",
+   "family": "stale_memory",
+   "kind": "node",
+   "role": "main",
+   "components": [
+    "agent:retriever_b"
+   ],
+   "flag": "earliest_sheet_changes_outcome",
+   "flag_counts": {
+    "dev": 15,
+    "accept": 5,
+    "locked": 13
+   },
+   "success": 0.25,
+   "on": [
+    0.0,
+    15
+   ],
+   "off": [
+    5.0,
+    5
+   ],
+   "non_ok": 13,
+   "run_id": "E0arb2final__static__arb2_inventory_v8bf567__dev__s11__fd434bfe9a45",
+   "n": 20
+  },
+  {
+   "domain": "inventory",
+   "variant_id": "v1774ed",
+   "mutation": "missing_verification_predicate",
+   "family": "missing_verification_predicate",
+   "kind": "node",
+   "role": "main",
+   "components": [
+    "agent:verifier_finalizer"
+   ],
+   "flag": "cheapest_violates_lead",
+   "flag_counts": {
+    "dev": 11,
+    "accept": 6,
+    "locked": 4
+   },
+   "success": 0.45,
+   "on": [
+    0.0,
+    11
+   ],
+   "off": [
+    9.0,
+    9
+   ],
+   "non_ok": 0,
+   "run_id": "E0arb2final__static__arb2_inventory_v1774ed__dev__s11__64e8dcad2b6d",
+   "n": 20
+  },
+  {
+   "domain": "inventory",
+   "variant_id": "v8673ce",
+   "mutation": "wrong_routing_condition",
+   "family": "wrong_routing_condition",
+   "kind": "edge",
+   "role": "main",
+   "components": [
+    "edge:integrator->verifier_finalizer"
+   ],
+   "flag": "options_exceed_supplier_count",
+   "flag_counts": {
+    "dev": 14,
+    "accept": 8,
+    "locked": 14
+   },
+   "success": 0.3,
+   "on": [
+    0.0,
+    14
+   ],
+   "off": [
+    6.0,
+    6
+   ],
+   "non_ok": 14,
+   "run_id": "E0arb2final__static__arb2_inventory_v8673ce__dev__s11__3fe6526a1451",
+   "n": 20
+  },
+  {
+   "domain": "inventory",
+   "variant_id": "v58ba2c",
+   "mutation": "interacting_pair_a",
+   "family": "interacting_pair",
+   "kind": "pair",
+   "role": "main",
+   "components": [
+    "agent:integrator",
+    "agent:verifier_finalizer"
+   ],
+   "flag": "short_stock_option_cheaper",
+   "flag_counts": {
+    "dev": 11,
+    "accept": 7,
+    "locked": 6
+   },
+   "success": 0.45,
+   "on": [
+    0.0,
+    11
+   ],
+   "off": [
+    9.0,
+    9
+   ],
+   "non_ok": 0,
+   "run_id": "E0arb2final__static__arb2_inventory_v58ba2c__dev__s11__77e4bf1e2706",
+   "n": 20
+  },
+  {
+   "domain": "inventory",
+   "variant_id": "vf50411",
+   "mutation": "interacting_pair_b",
+   "family": "interacting_pair",
+   "kind": "pair",
+   "role": "main",
+   "components": [
+    "agent:retriever_b",
+    "edge:retriever_b->integrator"
+   ],
+   "flag": "prices_required",
+   "flag_counts": {
+    "dev": 20,
+    "accept": 10,
+    "locked": 15
+   },
+   "success": 0.0,
+   "on": [
+    0.0,
+    20
+   ],
+   "off": [
+    0,
+    0
+   ],
+   "non_ok": 4,
+   "run_id": "E0arb2final__static__arb2_inventory_vf50411__dev__s11__1cb42ee30465",
+   "n": 20
+  },
+  {
+   "domain": "inventory",
+   "variant_id": "v3183f1",
+   "mutation": "multi_repair",
+   "family": "interface_mismatch",
+   "kind": "edge",
+   "role": "main",
+   "components": [
+    "edge:planner->integrator"
+   ],
+   "flag": "units_required",
+   "flag_counts": {
+    "dev": 20,
+    "accept": 10,
+    "locked": 15
+   },
+   "success": 0.0,
+   "on": [
+    0.0,
+    20
+   ],
+   "off": [
+    0,
+    0
+   ],
+   "non_ok": 8,
+   "run_id": "E0arb2final__static__arb2_inventory_v3183f1__dev__s11__b5dfa0e6b1c6",
+   "n": 20
+  },
+  {
+   "domain": "inventory",
+   "variant_id": "vc1d901",
+   "mutation": "heldout_boundary",
+   "family": "boundary_comparison",
+   "kind": "node",
+   "role": "heldout",
+   "components": [
+    "agent:verifier_finalizer"
+   ],
+   "flag": "optimal_lead_at_limit",
+   "flag_counts": {
+    "dev": 11,
+    "accept": 6,
+    "locked": 11
+   },
+   "success": 0.45,
+   "on": [
+    0.0,
+    11
+   ],
+   "off": [
+    9.0,
+    9
+   ],
+   "non_ok": 11,
+   "run_id": "E0arb2final__static__arb2_inventory_vc1d901__dev__s11__e048dabfd57a",
+   "n": 20
+  },
+  {
+   "domain": "inventory",
+   "variant_id": "vc73a72",
+   "mutation": "heldout_rounding",
+   "family": "rounding",
+   "kind": "node",
+   "role": "heldout",
+   "components": [
+    "agent:integrator"
+   ],
+   "flag": "floor_packs_changes_outcome",
+   "flag_counts": {
+    "dev": 20,
+    "accept": 10,
+    "locked": 13
+   },
+   "success": 0.0,
+   "on": [
+    0.0,
+    20
+   ],
+   "off": [
+    0,
+    0
+   ],
+   "non_ok": 0,
+   "run_id": "E0arb2final__static__arb2_inventory_vc73a72__dev__s11__2a201e34bb2f",
+   "n": 20
+  },
+  {
+   "domain": "records",
+   "variant_id": "v6681ad",
+   "mutation": "healthy",
+   "family": "healthy",
+   "kind": "control",
+   "role": "main",
+   "components": [],
+   "flag": null,
+   "flag_counts": {
+    "dev": null,
+    "accept": null,
+    "locked": null
+   },
+   "success": 1.0,
+   "on": [
+    0,
+    0
+   ],
+   "off": [
+    20.0,
+    20
+   ],
+   "non_ok": 0,
+   "run_id": "E0arb2final__static__arb2_records_v6681ad__dev__s11__e3d1fb229a6f",
+   "n": 20
+  },
+  {
+   "domain": "records",
+   "variant_id": "v8151a1",
+   "mutation": "sham_refactor",
+   "family": "sham_refactor",
+   "kind": "sham",
+   "role": "main",
+   "components": [
+    "agent:planner"
+   ],
+   "flag": "always",
+   "flag_counts": {
+    "dev": 20,
+    "accept": 10,
+    "locked": 15
+   },
+   "success": 1.0,
+   "on": [
+    20.0,
+    20
+   ],
+   "off": [
+    0,
+    0
+   ],
+   "non_ok": 0,
+   "run_id": "E0arb2final__static__arb2_records_v8151a1__dev__s11__b0ab82f07a18",
+   "n": 20
+  },
+  {
+   "domain": "records",
+   "variant_id": "v468a60",
+   "mutation": "sham_prompt",
+   "family": "sham_prompt",
+   "kind": "sham",
+   "role": "main",
+   "components": [
+    "agent:retriever_a"
+   ],
+   "flag": "always",
+   "flag_counts": {
+    "dev": 20,
+    "accept": 10,
+    "locked": 15
+   },
+   "success": 1.0,
+   "on": [
+    20.0,
+    20
+   ],
+   "off": [
+    0,
+    0
+   ],
+   "non_ok": 0,
+   "run_id": "E0arb2final__static__arb2_records_v468a60__dev__s11__1562a6f79f9e",
+   "n": 20
+  },
+  {
+   "domain": "records",
+   "variant_id": "v7e16a4",
+   "mutation": "serialization_drop",
+   "family": "serialization_loss",
+   "kind": "edge",
+   "role": "main",
+   "components": [
+    "edge:retriever_b->integrator"
+   ],
+   "flag": "order_status_matters",
+   "flag_counts": {
+    "dev": 15,
+    "accept": 6,
+    "locked": 9
+   },
+   "success": 0.25,
+   "on": [
+    0.0,
+    15
+   ],
+   "off": [
+    5.0,
+    5
+   ],
+   "non_ok": 0,
+   "run_id": "E0arb2final__static__arb2_records_v7e16a4__dev__s11__58e7b7b49687",
+   "n": 20
+  },
+  {
+   "domain": "records",
+   "variant_id": "v3041e5",
+   "mutation": "wrong_field_mapping",
+   "family": "wrong_field_mapping",
+   "kind": "node",
+   "role": "main",
+   "components": [
+    "agent:retriever_b"
+   ],
+   "flag": "billed_vs_paid_matters",
+   "flag_counts": {
+    "dev": 15,
+    "accept": 8,
+    "locked": 14
+   },
+   "success": 0.25,
+   "on": [
+    0.0,
+    15
+   ],
+   "off": [
+    5.0,
+    5
+   ],
+   "non_ok": 0,
+   "run_id": "E0arb2final__static__arb2_records_v3041e5__dev__s11__3bfe047e5ab7",
+   "n": 20
+  },
+  {
+   "domain": "records",
+   "variant_id": "v92cede",
+   "mutation": "context_truncation",
+   "family": "context_truncation",
+   "kind": "node",
+   "role": "main",
+   "components": [
+    "agent:integrator"
+   ],
+   "flag": "rows_beyond_budget_matter",
+   "flag_counts": {
+    "dev": 18,
+    "accept": 9,
+    "locked": 13
+   },
+   "success": 0.1,
+   "on": [
+    0.0,
+    18
+   ],
+   "off": [
+    2.0,
+    2
+   ],
+   "non_ok": 0,
+   "run_id": "E0arb2final__static__arb2_records_v92cede__dev__s11__97570c9baa10",
+   "n": 20
+  },
+  {
+   "domain": "records",
+   "variant_id": "v0290d9",
+   "mutation": "stale_memory_selection",
+   "family": "stale_memory",
+   "kind": "node",
+   "role": "main",
+   "components": [
+    "agent:retriever_a"
+   ],
+   "flag": "older_version_matters",
+   "flag_counts": {
+    "dev": 14,
+    "accept": 9,
+    "locked": 11
+   },
+   "success": 0.3,
+   "on": [
+    0.0,
+    14
+   ],
+   "off": [
+    6.0,
+    6
+   ],
+   "non_ok": 0,
+   "run_id": "E0arb2final__static__arb2_records_v0290d9__dev__s11__455f85f5a28a",
+   "n": 20
+  },
+  {
+   "domain": "records",
+   "variant_id": "v9cb998",
+   "mutation": "missing_verification_predicate",
+   "family": "missing_verification_predicate",
+   "kind": "node",
+   "role": "main",
+   "components": [
+    "agent:verifier_finalizer"
+   ],
+   "flag": "segment_rule_matters",
+   "flag_counts": {
+    "dev": 8,
+    "accept": 1,
+    "locked": 6
+   },
+   "success": 0.6,
+   "on": [
+    0.0,
+    8
+   ],
+   "off": [
+    12.0,
+    12
+   ],
+   "non_ok": 0,
+   "run_id": "E0arb2final__static__arb2_records_v9cb998__dev__s11__79567a8a7234",
+   "n": 20
+  },
+  {
+   "domain": "records",
+   "variant_id": "vaf26ec",
+   "mutation": "wrong_routing_condition",
+   "family": "wrong_routing_condition",
+   "kind": "edge",
+   "role": "main",
+   "components": [
+    "edge:retriever_b->verifier_finalizer"
+   ],
+   "flag": "single_dispute_matters",
+   "flag_counts": {
+    "dev": 3,
+    "accept": 2,
+    "locked": 2
+   },
+   "success": 0.85,
+   "on": [
+    0.0,
+    3
+   ],
+   "off": [
+    17.0,
+    17
+   ],
+   "non_ok": 0,
+   "run_id": "E0arb2final__static__arb2_records_vaf26ec__dev__s11__fa899dd24d75",
+   "n": 20
+  },
+  {
+   "domain": "records",
+   "variant_id": "vb42889",
+   "mutation": "interacting_pair_a",
+   "family": "interacting_pair",
+   "kind": "pair",
+   "role": "main",
+   "components": [
+    "agent:retriever_b",
+    "edge:retriever_b->integrator"
+   ],
+   "flag": "void_payment_matters",
+   "flag_counts": {
+    "dev": 17,
+    "accept": 7,
+    "locked": 10
+   },
+   "success": 0.15,
+   "on": [
+    0.0,
+    17
+   ],
+   "off": [
+    3.0,
+    3
+   ],
+   "non_ok": 0,
+   "run_id": "E0arb2final__static__arb2_records_vb42889__dev__s11__a2a816550c73",
+   "n": 20
+  },
+  {
+   "domain": "records",
+   "variant_id": "v7d8bec",
+   "mutation": "interacting_pair_b",
+   "family": "interacting_pair",
+   "kind": "pair",
+   "role": "main",
+   "components": [
+    "agent:retriever_a",
+    "agent:integrator"
+   ],
+   "flag": "unusable_latest_matters",
+   "flag_counts": {
+    "dev": 13,
+    "accept": 7,
+    "locked": 14
+   },
+   "success": 0.35,
+   "on": [
+    0.0,
+    13
+   ],
+   "off": [
+    7.0,
+    7
+   ],
+   "non_ok": 0,
+   "run_id": "E0arb2final__static__arb2_records_v7d8bec__dev__s11__374fa5bfe152",
+   "n": 20
+  },
+  {
+   "domain": "records",
+   "variant_id": "v709818",
+   "mutation": "multi_repair",
+   "family": "multi_repair",
+   "kind": "node",
+   "role": "main",
+   "components": [
+    "agent:retriever_b"
+   ],
+   "flag": "account_format_matters",
+   "flag_counts": {
+    "dev": 6,
+    "accept": 8,
+    "locked": 7
+   },
+   "success": 0.7,
+   "on": [
+    0.0,
+    6
+   ],
+   "off": [
+    14.0,
+    14
+   ],
+   "non_ok": 0,
+   "run_id": "E0arb2final__static__arb2_records_v709818__dev__s11__f7d0820549a2",
+   "n": 20
+  },
+  {
+   "domain": "records",
+   "variant_id": "v284928",
+   "mutation": "heldout_boundary",
+   "family": "boundary_condition",
+   "kind": "node",
+   "role": "heldout",
+   "components": [
+    "agent:verifier_finalizer"
+   ],
+   "flag": "balance_at_min_matters",
+   "flag_counts": {
+    "dev": 6,
+    "accept": 2,
+    "locked": 7
+   },
+   "success": 0.7,
+   "on": [
+    0.0,
+    6
+   ],
+   "off": [
+    14.0,
+    14
+   ],
+   "non_ok": 0,
+   "run_id": "E0arb2final__static__arb2_records_v284928__dev__s11__cb68f456de2a",
+   "n": 20
+  },
+  {
+   "domain": "records",
+   "variant_id": "vab987b",
+   "mutation": "heldout_ordering",
+   "family": "ordering",
+   "kind": "node",
+   "role": "heldout",
+   "components": [
+    "agent:verifier_finalizer"
+   ],
+   "flag": "rank_direction_matters",
+   "flag_counts": {
+    "dev": 10,
+    "accept": 5,
+    "locked": 6
+   },
+   "success": 0.5,
+   "on": [
+    0.0,
+    10
+   ],
+   "off": [
+    10.0,
+    10
+   ],
+   "non_ok": 0,
+   "run_id": "E0arb2final__static__arb2_records_vab987b__dev__s11__7b50d5f96ce8",
+   "n": 20
+  },
+  {
+   "domain": "scheduling",
+   "variant_id": "v5bfc2b",
+   "mutation": "healthy",
+   "family": "healthy",
+   "kind": "control",
+   "role": "main",
+   "components": [],
+   "flag": null,
+   "flag_counts": {
+    "dev": null,
+    "accept": null,
+    "locked": null
+   },
+   "success": 1.0,
+   "on": [
+    0,
+    0
+   ],
+   "off": [
+    20.0,
+    20
+   ],
+   "non_ok": 0,
+   "run_id": "E0arb2final__static__arb2_scheduling_v5bfc2b__dev__s11__70e661eb3e88",
+   "n": 20
+  },
+  {
+   "domain": "scheduling",
+   "variant_id": "va3c801",
+   "mutation": "sham_refactor",
+   "family": "sham_refactor",
+   "kind": "sham",
+   "role": "main",
+   "components": [
+    "edge:retriever_b->integrator"
+   ],
+   "flag": null,
+   "flag_counts": {
+    "dev": null,
+    "accept": null,
+    "locked": null
+   },
+   "success": 1.0,
+   "on": [
+    0,
+    0
+   ],
+   "off": [
+    20.0,
+    20
+   ],
+   "non_ok": 0,
+   "run_id": "E0arb2final__static__arb2_scheduling_va3c801__dev__s11__70f31df17591",
+   "n": 20
+  },
+  {
+   "domain": "scheduling",
+   "variant_id": "vc251a8",
+   "mutation": "sham_prompt",
+   "family": "sham_prompt",
+   "kind": "sham",
+   "role": "main",
+   "components": [
+    "agent:planner"
+   ],
+   "flag": null,
+   "flag_counts": {
+    "dev": null,
+    "accept": null,
+    "locked": null
+   },
+   "success": 1.0,
+   "on": [
+    0,
+    0
+   ],
+   "off": [
+    20.0,
+    20
+   ],
+   "non_ok": 0,
+   "run_id": "E0arb2final__static__arb2_scheduling_vc251a8__dev__s11__efc6e285ee34",
+   "n": 20
+  },
+  {
+   "domain": "scheduling",
+   "variant_id": "v1cbae4",
+   "mutation": "serialization_drop",
+   "family": "serialization_loss",
+   "kind": "edge",
+   "role": "main",
+   "components": [
+    "edge:retriever_a->integrator"
+   ],
+   "flag": "release_binds",
+   "flag_counts": {
+    "dev": 18,
+    "accept": 7,
+    "locked": 11
+   },
+   "success": 0.1,
+   "on": [
+    0.0,
+    18
+   ],
+   "off": [
+    2.0,
+    2
+   ],
+   "non_ok": 0,
+   "run_id": "E0arb2final__static__arb2_scheduling_v1cbae4__dev__s11__3e4f0819daf5",
+   "n": 20
+  },
+  {
+   "domain": "scheduling",
+   "variant_id": "vaff1d5",
+   "mutation": "wrong_field_mapping",
+   "family": "wrong_field_mapping",
+   "kind": "node",
+   "role": "main",
+   "components": [
+    "agent:retriever_a"
+   ],
+   "flag": "estimate_changes_outcome",
+   "flag_counts": {
+    "dev": 11,
+    "accept": 6,
+    "locked": 7
+   },
+   "success": 0.45,
+   "on": [
+    0.0,
+    11
+   ],
+   "off": [
+    9.0,
+    9
+   ],
+   "non_ok": 3,
+   "run_id": "E0arb2final__static__arb2_scheduling_vaff1d5__dev__s11__2e294da38d9d",
+   "n": 20
+  },
+  {
+   "domain": "scheduling",
+   "variant_id": "v3e6884",
+   "mutation": "context_truncation",
+   "family": "context_truncation",
+   "kind": "node",
+   "role": "main",
+   "components": [
+    "agent:integrator"
+   ],
+   "flag": "jobs_beyond_row_budget",
+   "flag_counts": {
+    "dev": 20,
+    "accept": 10,
+    "locked": 15
+   },
+   "success": 0.0,
+   "on": [
+    0.0,
+    20
+   ],
+   "off": [
+    0,
+    0
+   ],
+   "non_ok": 20,
+   "run_id": "E0arb2final__static__arb2_scheduling_v3e6884__dev__s11__01ba0caefc3e",
+   "n": 20
+  },
+  {
+   "domain": "scheduling",
+   "variant_id": "v087629",
+   "mutation": "stale_memory_selection",
+   "family": "stale_memory_selection",
+   "kind": "node",
+   "role": "main",
+   "components": [
+    "agent:retriever_b"
+   ],
+   "flag": "older_notice_changes_outcome",
+   "flag_counts": {
+    "dev": 17,
+    "accept": 9,
+    "locked": 12
+   },
+   "success": 0.3,
+   "on": [
+    3.0,
+    17
+   ],
+   "off": [
+    3.0,
+    3
+   ],
+   "non_ok": 2,
+   "run_id": "E0arb2final__static__arb2_scheduling_v087629__dev__s11__697c9bec3c7c",
+   "n": 20
+  },
+  {
+   "domain": "scheduling",
+   "variant_id": "v838b69",
+   "mutation": "missing_verification_predicate",
+   "family": "missing_verification_predicate",
+   "kind": "node",
+   "role": "main",
+   "components": [
+    "agent:verifier_finalizer"
+   ],
+   "flag": "verifier_due_check_needed",
+   "flag_counts": {
+    "dev": 14,
+    "accept": 8,
+    "locked": 10
+   },
+   "success": 0.3,
+   "on": [
+    0.0,
+    14
+   ],
+   "off": [
+    6.0,
+    6
+   ],
+   "non_ok": 0,
+   "run_id": "E0arb2final__static__arb2_scheduling_v838b69__dev__s11__75eaeffb492e",
+   "n": 20
+  },
+  {
+   "domain": "scheduling",
+   "variant_id": "vcb3ef4",
+   "mutation": "wrong_routing_condition",
+   "family": "wrong_routing_condition",
+   "kind": "edge",
+   "role": "main",
+   "components": [
+    "edge:planner->integrator"
+   ],
+   "flag": "plan_route_closed_matters",
+   "flag_counts": {
+    "dev": 16,
+    "accept": 8,
+    "locked": 10
+   },
+   "success": 0.2,
+   "on": [
+    0.0,
+    16
+   ],
+   "off": [
+    4.0,
+    4
+   ],
+   "non_ok": 16,
+   "run_id": "E0arb2final__static__arb2_scheduling_vcb3ef4__dev__s11__3e1620fb75ab",
+   "n": 20
+  },
+  {
+   "domain": "scheduling",
+   "variant_id": "v313d9f",
+   "mutation": "interacting_pair_a",
+   "family": "interacting_pair",
+   "kind": "pair",
+   "role": "main",
+   "components": [
+    "edge:integrator->verifier_finalizer",
+    "agent:verifier_finalizer"
+   ],
+   "flag": "pair_a_joint",
+   "flag_counts": {
+    "dev": 7,
+    "accept": 6,
+    "locked": 6
+   },
+   "success": 0.6,
+   "on": [
+    0.0,
+    7
+   ],
+   "off": [
+    12.0,
+    13
+   ],
+   "non_ok": 1,
+   "run_id": "E0arb2final__static__arb2_scheduling_v313d9f__dev__s11__6aa9612ad409",
+   "n": 20
+  },
+  {
+   "domain": "scheduling",
+   "variant_id": "vfdcf77",
+   "mutation": "interacting_pair_b",
+   "family": "interacting_pair",
+   "kind": "pair",
+   "role": "main",
+   "components": [
+    "agent:planner",
+    "agent:integrator"
+   ],
+   "flag": "pair_b_joint",
+   "flag_counts": {
+    "dev": 7,
+    "accept": 6,
+    "locked": 6
+   },
+   "success": 0.65,
+   "on": [
+    0.0,
+    7
+   ],
+   "off": [
+    13.0,
+    13
+   ],
+   "non_ok": 0,
+   "run_id": "E0arb2final__static__arb2_scheduling_vfdcf77__dev__s11__86e57ec47b92",
+   "n": 20
+  },
+  {
+   "domain": "scheduling",
+   "variant_id": "va92765",
+   "mutation": "multi_repair",
+   "family": "memory_key_mismatch",
+   "kind": "node",
+   "role": "main",
+   "components": [
+    "agent:retriever_b"
+   ],
+   "flag": "downtime_binds",
+   "flag_counts": {
+    "dev": 17,
+    "accept": 10,
+    "locked": 15
+   },
+   "success": 0.15,
+   "on": [
+    0.0,
+    17
+   ],
+   "off": [
+    3.0,
+    3
+   ],
+   "non_ok": 0,
+   "run_id": "E0arb2final__static__arb2_scheduling_va92765__dev__s11__9d4cae6b0f64",
+   "n": 20
+  },
+  {
+   "domain": "scheduling",
+   "variant_id": "v1f32ad",
+   "mutation": "heldout_boundary",
+   "family": "boundary_comparison",
+   "kind": "node",
+   "role": "heldout",
+   "components": [
+    "agent:integrator"
+   ],
+   "flag": "touching_block_matters",
+   "flag_counts": {
+    "dev": 13,
+    "accept": 8,
+    "locked": 13
+   },
+   "success": 0.35,
+   "on": [
+    0.0,
+    13
+   ],
+   "off": [
+    7.0,
+    7
+   ],
+   "non_ok": 4,
+   "run_id": "E0arb2final__static__arb2_scheduling_v1f32ad__dev__s11__2b39ee4891a4",
+   "n": 20
+  },
+  {
+   "domain": "scheduling",
+   "variant_id": "vceeb90",
+   "mutation": "heldout_ordering",
+   "family": "sort_key",
+   "kind": "node",
+   "role": "heldout",
+   "components": [
+    "agent:integrator"
+   ],
+   "flag": "overrun_rank_matters",
+   "flag_counts": {
+    "dev": 13,
+    "accept": 7,
+    "locked": 7
+   },
+   "success": 0.35,
+   "on": [
+    0.0,
+    13
+   ],
+   "off": [
+    7.0,
+    7
+   ],
+   "non_ok": 13,
+   "run_id": "E0arb2final__static__arb2_scheduling_vceeb90__dev__s11__398093b63305",
+   "n": 20
+  }
+ ],
+ "superseded": [
+  {
+   "domain": "inventory",
+   "variant_id": "v96d587",
+   "run_id": "E0arb2final__static__arb2_inventory_v96d587__dev__s11__9e28a89d3fad",
+   "n": 20,
+   "success": 0.9,
+   "non_ok": 2
+  }
+ ]
+}

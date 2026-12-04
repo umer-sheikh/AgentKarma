@@ -1,0 +1,11 @@
+metric,value,unit,numerator,denominator,ci_low,ci_high,method,seed,split,config_hash,run_id
+success,1.0,fraction,10.0,10,1.0,1.0,static,11,dev,bb40963fa24e,E0arb2rec_partials__static__arb2_records_partial_interacting_pair_a_half0__dev__s11__bb40963fa24e
+precision,1.0,fraction,10.0,10,1.0,1.0,static,11,dev,bb40963fa24e,E0arb2rec_partials__static__arb2_records_partial_interacting_pair_a_half0__dev__s11__bb40963fa24e
+recall,1.0,fraction,10.0,10,1.0,1.0,static,11,dev,bb40963fa24e,E0arb2rec_partials__static__arb2_records_partial_interacting_pair_a_half0__dev__s11__bb40963fa24e
+id_set_correct,1.0,fraction,10.0,10,1.0,1.0,static,11,dev,bb40963fa24e,E0arb2rec_partials__static__arb2_records_partial_interacting_pair_a_half0__dev__s11__bb40963fa24e
+proof_ok,1.0,fraction,10.0,10,1.0,1.0,static,11,dev,bb40963fa24e,E0arb2rec_partials__static__arb2_records_partial_interacting_pair_a_half0__dev__s11__bb40963fa24e
+mean_worker_input_tokens,12187.1,tokens,121871,10,11072.33,13232.81,static,11,dev,bb40963fa24e,E0arb2rec_partials__static__arb2_records_partial_interacting_pair_a_half0__dev__s11__bb40963fa24e
+mean_worker_output_tokens,2659.7,tokens,26597,10,2361.49,2965.0025,static,11,dev,bb40963fa24e,E0arb2rec_partials__static__arb2_records_partial_interacting_pair_a_half0__dev__s11__bb40963fa24e
+mean_worker_calls,15.7,calls,157,10,15.1,16.2,static,11,dev,bb40963fa24e,E0arb2rec_partials__static__arb2_records_partial_interacting_pair_a_half0__dev__s11__bb40963fa24e
+mean_latency_ms,79457.58000000002,ms,794575.8,10,70134.443,89154.9905,static,11,dev,bb40963fa24e,E0arb2rec_partials__static__arb2_records_partial_interacting_pair_a_half0__dev__s11__bb40963fa24e
+non_ok_task_rate,0.0,fraction,0,10,,,static,11,dev,bb40963fa24e,E0arb2rec_partials__static__arb2_records_partial_interacting_pair_a_half0__dev__s11__bb40963fa24e

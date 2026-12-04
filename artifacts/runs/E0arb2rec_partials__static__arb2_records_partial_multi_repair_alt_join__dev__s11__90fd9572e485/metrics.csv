@@ -1,0 +1,11 @@
+metric,value,unit,numerator,denominator,ci_low,ci_high,method,seed,split,config_hash,run_id
+success,1.0,fraction,9.0,9,1.0,1.0,static,11,dev,90fd9572e485,E0arb2rec_partials__static__arb2_records_partial_multi_repair_alt_join__dev__s11__90fd9572e485
+precision,1.0,fraction,9.0,9,1.0,1.0,static,11,dev,90fd9572e485,E0arb2rec_partials__static__arb2_records_partial_multi_repair_alt_join__dev__s11__90fd9572e485
+recall,1.0,fraction,9.0,9,1.0,1.0,static,11,dev,90fd9572e485,E0arb2rec_partials__static__arb2_records_partial_multi_repair_alt_join__dev__s11__90fd9572e485
+id_set_correct,1.0,fraction,9.0,9,1.0,1.0,static,11,dev,90fd9572e485,E0arb2rec_partials__static__arb2_records_partial_multi_repair_alt_join__dev__s11__90fd9572e485
+proof_ok,1.0,fraction,9.0,9,1.0,1.0,static,11,dev,90fd9572e485,E0arb2rec_partials__static__arb2_records_partial_multi_repair_alt_join__dev__s11__90fd9572e485
+mean_worker_input_tokens,10564.0,tokens,95076,9,9701.630555555555,11549.333333333334,static,11,dev,90fd9572e485,E0arb2rec_partials__static__arb2_records_partial_multi_repair_alt_join__dev__s11__90fd9572e485
+mean_worker_output_tokens,2308.3333333333335,tokens,20775,9,2110.775,2506.45,static,11,dev,90fd9572e485,E0arb2rec_partials__static__arb2_records_partial_multi_repair_alt_join__dev__s11__90fd9572e485
+mean_worker_calls,15.0,calls,135,9,14.222222222222221,15.777777777777779,static,11,dev,90fd9572e485,E0arb2rec_partials__static__arb2_records_partial_multi_repair_alt_join__dev__s11__90fd9572e485
+mean_latency_ms,67373.82222222222,ms,606364.3999999999,9,61008.23527777778,73658.07583333332,static,11,dev,90fd9572e485,E0arb2rec_partials__static__arb2_records_partial_multi_repair_alt_join__dev__s11__90fd9572e485
+non_ok_task_rate,0.0,fraction,0,9,,,static,11,dev,90fd9572e485,E0arb2rec_partials__static__arb2_records_partial_multi_repair_alt_join__dev__s11__90fd9572e485

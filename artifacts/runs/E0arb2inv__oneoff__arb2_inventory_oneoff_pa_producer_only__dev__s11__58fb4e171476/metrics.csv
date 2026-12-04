@@ -1,0 +1,11 @@
+metric,value,unit,numerator,denominator,ci_low,ci_high,method,seed,split,config_hash,run_id
+success,0.25,fraction,2.0,8,0.0,0.625,oneoff,11,dev,58fb4e171476,E0arb2inv__oneoff__arb2_inventory_oneoff_pa_producer_only__dev__s11__58fb4e171476
+feasible,0.25,fraction,2.0,8,0.0,0.625,oneoff,11,dev,58fb4e171476,E0arb2inv__oneoff__arb2_inventory_oneoff_pa_producer_only__dev__s11__58fb4e171476
+valid_record,0.25,fraction,2.0,8,0.0,0.625,oneoff,11,dev,58fb4e171476,E0arb2inv__oneoff__arb2_inventory_oneoff_pa_producer_only__dev__s11__58fb4e171476
+proof_ok,0.25,fraction,2.0,8,0.0,0.625,oneoff,11,dev,58fb4e171476,E0arb2inv__oneoff__arb2_inventory_oneoff_pa_producer_only__dev__s11__58fb4e171476
+cost_correct,0.25,fraction,2.0,8,0.0,0.625,oneoff,11,dev,58fb4e171476,E0arb2inv__oneoff__arb2_inventory_oneoff_pa_producer_only__dev__s11__58fb4e171476
+mean_worker_input_tokens,7682.0,tokens,61456,8,7274.95625,8106.753125,oneoff,11,dev,58fb4e171476,E0arb2inv__oneoff__arb2_inventory_oneoff_pa_producer_only__dev__s11__58fb4e171476
+mean_worker_output_tokens,2256.5,tokens,18052,8,2132.75,2379.875,oneoff,11,dev,58fb4e171476,E0arb2inv__oneoff__arb2_inventory_oneoff_pa_producer_only__dev__s11__58fb4e171476
+mean_worker_calls,12.5,calls,100,8,12.125,12.875,oneoff,11,dev,58fb4e171476,E0arb2inv__oneoff__arb2_inventory_oneoff_pa_producer_only__dev__s11__58fb4e171476
+mean_latency_ms,85587.76250000001,ms,684702.1,8,82325.95000000001,88732.103125,oneoff,11,dev,58fb4e171476,E0arb2inv__oneoff__arb2_inventory_oneoff_pa_producer_only__dev__s11__58fb4e171476
+non_ok_task_rate,0.75,fraction,6,8,,,oneoff,11,dev,58fb4e171476,E0arb2inv__oneoff__arb2_inventory_oneoff_pa_producer_only__dev__s11__58fb4e171476
