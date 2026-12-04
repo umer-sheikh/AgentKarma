@@ -1,0 +1,21 @@
+
+$ /home/muhammad.sheikh/Downloads/Phd/ml8502_project/AgentKarma/.venv/bin/agentkarma optimize --method raw_history_ledger --benchmark arb2 --config configs/experiments/main.yaml --stage s09_13_main --seed 11 --tag main --domain scheduling --variant vaff1d5
+optimize opt__raw_history_ledger__arb2_scheduling_vaff1d5__s11__main: episodes=3 batch=6 stream=20 panel=10
+  plan (upper bounds): {'max_worker_task_runs': 78, 'max_critic_calls': 24, 'max_programmer_calls': 6, 'worst_case_usd': 2.04}
+{
+ "status": "completed",
+ "episodes_run": 3,
+ "final_version": "sha256:1846c6fda62eed5590a95d738f65c9029767d2c8f26292e87dac13dec2eb25b9",
+ "costs": {
+  "worker_task_runs": 18,
+  "worker_input_tokens": 100753,
+  "worker_output_tokens": 36976,
+  "claude_usd": 0.8780801,
+  "claude_input_tokens": 216939,
+  "claude_output_tokens": 21721,
+  "probe_replays": 0
+ },
+ "wall_s": 526.4,
+ "method": "raw_history_ledger"
+}
+{"global_spent_usd": 34.478439, "global_cap_usd": 120.0, "stage": "s09_13_main", "stage_spent_usd": 13.201226, "stage_cap_usd": 85.0, "run_id": "opt__raw_history_ledger__arb2_scheduling_vaff1d5__s11__main", "run_spent_usd": 0.87808, "run_cap_usd": 1.5}

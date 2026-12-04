@@ -1,0 +1,127 @@
+{
+ "static:static": 43,
+ "main_faults:agentkarma": 27,
+ "main_faults:raw_history": 27,
+ "main_faults:raw_history_ledger": 27,
+ "main_faults:lowest_karma": 27,
+ "main_faults:random": 27,
+ "controls:agentkarma": 9,
+ "controls:raw_history": 9,
+ "heldout_transfer:agentkarma": 6,
+ "heldout_transfer:raw_history": 6,
+ "ablations:agentkarma_noprobe": 9,
+ "ablations:trace_only": 9,
+ "natural:agentkarma": 1,
+ "natural:raw_history": 1
+}
+2026-12-04T18:48:47 driver start: 228 items, lanes=6, run_cap=1.5
+2026-12-04T18:57:56 [evaluate] static arb2_inventory_vb94cb9 ckpt=3bfb0d75900e47df rc=0 wall=548s
+2026-12-04T18:59:29 [evaluate] static arb2_inventory_v5a8296 ckpt=071064fa88673540 rc=0 wall=642s
+2026-12-04T18:59:34 [evaluate] static arb2_inventory_vf50411 ckpt=a047f25daf2cd6c5 rc=0 wall=646s
+2026-12-04T18:59:34 [evaluate] static arb2_inventory_vc1d901 ckpt=b33c5f0059f10466 rc=0 wall=647s
+2026-12-04T18:59:43 [evaluate] static arb2_inventory_vc73a72 ckpt=bf67b4c9f6d67fd5 rc=0 wall=655s
+2026-12-04T19:01:09 [evaluate] static arb2_inventory_v58ba2c ckpt=185ce59af5489725 rc=0 wall=741s
+2026-12-04T19:10:26 [evaluate] static arb2_inventory_v1774ed ckpt=da55f82392a94517 rc=0 wall=750s
+2026-12-04T19:11:43 [evaluate] static arb2_inventory_v1db857 ckpt=6b2579d7f467984b rc=0 wall=728s
+2026-12-04T19:11:46 [evaluate] static arb2_inventory_v53e5b5 ckpt=8e47c786d50240cc rc=0 wall=723s
+2026-12-04T19:11:47 [evaluate] static arb2_inventory_v3183f1 ckpt=60f95727b7c0d68d rc=0 wall=738s
+2026-12-04T19:12:41 [evaluate] static arb2_inventory_v78fdfe ckpt=b1133063ebffaa49 rc=0 wall=788s
+2026-12-04T19:13:44 [evaluate] static arb2_inventory_v8bf567 ckpt=5dc65cd121bf553c rc=0 wall=755s
+2026-12-04T19:16:09 [evaluate] static arb2_scheduling_v3e6884 ckpt=6d0aaad4c1e3cc09 rc=0 wall=263s
+2026-12-04T19:16:37 [evaluate] static arb2_scheduling_v5bfc2b ckpt=34dfb15cc12d517d rc=0 wall=290s
+2026-12-04T19:17:13 [evaluate] static arb2_scheduling_v1f32ad ckpt=63c0fd774d96eba6 rc=0 wall=272s
+2026-12-04T19:18:50 [evaluate] static arb2_scheduling_vceeb90 ckpt=03571521a59dd925 rc=0 wall=305s
+2026-12-04T19:20:34 [evaluate] static arb2_scheduling_v313d9f ckpt=01f8b5df20325cd2 rc=0 wall=265s
+2026-12-04T19:20:43 [evaluate] static arb2_scheduling_vfdcf77 ckpt=cbe01ec911542d92 rc=0 wall=246s
+2026-12-04T19:20:47 [evaluate] static arb2_inventory_v0ce7e6 ckpt=f278920471bbc552 rc=0 wall=620s
+2026-12-04T19:21:25 [evaluate] static arb2_scheduling_v838b69 ckpt=59ff786665f2da51 rc=0 wall=251s
+2026-12-04T19:21:38 [evaluate] static arb2_inventory_v8673ce ckpt=4f077b134275a4ba rc=0 wall=595s
+2026-12-04T19:22:23 [evaluate] static arb2_scheduling_va92765 ckpt=459e2ec8e2afccf0 rc=0 wall=213s
+2026-12-04T19:24:11 [evaluate] static arb2_scheduling_v1cbae4 ckpt=defbbf307d4d1e5a rc=0 wall=217s
+2026-12-04T19:24:28 [evaluate] static arb2_scheduling_vc251a8 ckpt=4c471192ce27a91f rc=0 wall=225s
+2026-12-04T19:24:32 [evaluate] static arb2_scheduling_va3c801 ckpt=eefa7b2ffc1f394d rc=0 wall=225s
+2026-12-04T19:25:03 [evaluate] static arb2_scheduling_v087629 ckpt=3f41da47010d026f rc=0 wall=218s
+2026-12-04T19:25:27 [evaluate] static arb2_scheduling_vaff1d5 ckpt=1846c6fda62eed55 rc=0 wall=229s
+2026-12-04T19:26:10 [evaluate] static arb2_scheduling_vcb3ef4 ckpt=a6660349548a7039 rc=0 wall=226s
+2026-12-04T19:30:27 [evaluate] static arb2_records_v92cede ckpt=14708cb8f373212f rc=0 wall=377s
+2026-12-04T19:31:20 [evaluate] static arb2_records_v284928 ckpt=83f165ec803634a0 rc=0 wall=407s
+2026-12-04T19:31:20 [evaluate] static arb2_records_v6681ad ckpt=2789825f754f3ed4 rc=0 wall=412s
+2026-12-04T19:32:07 [evaluate] static arb2_records_vab987b ckpt=f30e9daf3eed13a4 rc=0 wall=423s
+2026-12-04T19:32:41 [evaluate] static arb2_records_vb42889 ckpt=d9838fd276947eb4 rc=0 wall=433s
+2026-12-04T19:32:58 [evaluate] static arb2_records_v7d8bec ckpt=789be3c5abf65246 rc=0 wall=408s
+2026-12-04T19:37:25 [evaluate] static arb2_records_v9cb998 ckpt=04199cd577918454 rc=0 wall=417s
+2026-12-04T19:38:05 [evaluate] static arb2_records_v709818 ckpt=e0605f4b5039ec66 rc=0 wall=405s
+2026-12-04T19:38:19 [evaluate] static arb2_records_v7e16a4 ckpt=8109f8032727bf3d rc=0 wall=419s
+2026-12-04T19:39:01 [evaluate] static arb2_records_v468a60 ckpt=7d381643e4cc110f rc=0 wall=414s
+2026-12-04T19:39:29 [evaluate] static arb2_records_v8151a1 ckpt=780d1bd7551b8103 rc=0 wall=409s
+2026-12-04T19:39:36 [evaluate] static arb2_records_v0290d9 ckpt=bed2743322229098 rc=0 wall=398s
+2026-12-04T19:46:07 [evaluate] static arb2_records_v3041e5 ckpt=a1b0d2c63ccad059 rc=0 wall=522s
+2026-12-04T19:47:37 [evaluate] static arb2_records_vaf26ec ckpt=d973d473d8828a41 rc=0 wall=572s
+2026-12-04T19:51:29 [evaluate] agentkarma arb2_inventory_v78fdfe ckpt=4e18a0468c5f1ba6 rc=0 wall=747s
+2026-12-04T19:52:02 [evaluate] raw_history_ledger arb2_inventory_v78fdfe ckpt=4e18a0468c5f1ba6 rc=0 wall=746s
+2026-12-04T19:59:17 [optimize] opt__agentkarma__arb2_scheduling_v1cbae4__s11__main (main_faults/serialization_drop) rc=0 wall=468s
+2026-12-04T19:59:43 [optimize] opt__raw_history__arb2_scheduling_v1cbae4__s11__main (main_faults/serialization_drop) rc=0 wall=461s
+2026-12-04T20:04:19 [evaluate] agentkarma arb2_scheduling_v1cbae4 ckpt=defbbf307d4d1e5a rc=0 wall=302s
+2026-12-04T20:04:45 [evaluate] raw_history arb2_scheduling_v1cbae4 ckpt=defbbf307d4d1e5a rc=0 wall=303s
+2026-12-04T20:05:49 [evaluate] static hotpotqa_five_agent ckpt=2908858941788ff8 rc=0 wall=1649s
+2026-12-04T20:06:19 [optimize] opt__raw_history__arb2_inventory_v78fdfe__s11__main (main_faults/serialization_drop) rc=0 wall=1610s
+2026-12-04T20:11:33 [optimize] opt__random__arb2_scheduling_v1cbae4__s11__main (main_faults/serialization_drop) rc=0 wall=345s
+2026-12-04T20:12:28 [optimize] opt__lowest_karma__arb2_scheduling_v1cbae4__s11__main (main_faults/serialization_drop) rc=0 wall=462s
+2026-12-04T20:13:17 [optimize] opt__raw_history_ledger__arb2_scheduling_v1cbae4__s11__main (main_faults/serialization_drop) rc=0 wall=538s
+2026-12-04T20:16:08 [evaluate] random arb2_scheduling_v1cbae4 ckpt=defbbf307d4d1e5a rc=0 wall=275s
+2026-12-04T20:16:43 [evaluate] raw_history arb2_inventory_v78fdfe ckpt=4e18a0468c5f1ba6 rc=0 wall=624s
+2026-12-04T20:17:23 [evaluate] lowest_karma arb2_scheduling_v1cbae4 ckpt=defbbf307d4d1e5a rc=0 wall=295s
+2026-12-04T20:18:46 [evaluate] raw_history_ledger arb2_scheduling_v1cbae4 ckpt=defbbf307d4d1e5a rc=0 wall=329s
+2026-12-04T20:28:33 [optimize] opt__lowest_karma__arb2_inventory_v78fdfe__s11__main (main_faults/serialization_drop) rc=0 wall=2546s
+2026-12-04T20:35:06 [optimize] opt__random__arb2_inventory_v78fdfe__s11__main (main_faults/serialization_drop) rc=0 wall=2849s
+2026-12-04T20:40:48 [evaluate] lowest_karma arb2_inventory_v78fdfe ckpt=4e18a0468c5f1ba6 rc=0 wall=735s
+2026-12-04T20:41:54 [optimize] opt__raw_history_ledger__arb2_records_v7e16a4__s11__main (main_faults/serialization_drop) rc=0 wall=1471s
+2026-12-04T20:42:44 [optimize] opt__lowest_karma__arb2_records_v7e16a4__s11__main (main_faults/serialization_drop) rc=0 wall=1439s
+2026-12-04T20:43:32 [optimize] opt__agentkarma__arb2_records_v7e16a4__s11__main (main_faults/serialization_drop) rc=0 wall=1643s
+2026-12-04T20:48:08 [evaluate] random arb2_inventory_v78fdfe ckpt=b1133063ebffaa49 rc=0 wall=781s
+2026-12-04T20:49:44 [optimize] opt__raw_history__arb2_records_v7e16a4__s11__main (main_faults/serialization_drop) rc=0 wall=1981s
+2026-12-04T20:49:47 [evaluate] raw_history_ledger arb2_records_v7e16a4 ckpt=15895e0ffd5f9a96 rc=0 wall=473s
+2026-12-04T20:50:48 [evaluate] lowest_karma arb2_records_v7e16a4 ckpt=f9f7591983ecf460 rc=0 wall=483s
+2026-12-04T20:51:17 [evaluate] agentkarma arb2_records_v7e16a4 ckpt=5f83163ad9619175 rc=0 wall=465s
+2026-12-04T20:56:41 [evaluate] raw_history arb2_records_v7e16a4 ckpt=8109f8032727bf3d rc=0 wall=417s
+2026-12-04T21:07:06 [optimize] opt__agentkarma__arb2_inventory_v0ce7e6__s11__main (main_faults/wrong_field_mapping) rc=0 wall=1138s
+2026-12-04T21:15:49 [optimize] opt__random__arb2_records_v7e16a4__s11__main (main_faults/serialization_drop) rc=0 wall=2101s
+2026-12-04T21:18:45 [evaluate] agentkarma arb2_inventory_v0ce7e6 ckpt=f278920471bbc552 rc=0 wall=699s
+2026-12-04T21:23:36 [evaluate] random arb2_records_v7e16a4 ckpt=8109f8032727bf3d rc=0 wall=467s
+2026-12-04T21:27:36 [optimize] opt__agentkarma__arb2_scheduling_vaff1d5__s11__main (main_faults/wrong_field_mapping) rc=0 wall=531s
+2026-12-04T21:27:58 [optimize] opt__raw_history_ledger__arb2_inventory_v0ce7e6__s11__main (main_faults/wrong_field_mapping) rc=0 wall=2230s
+2026-12-04T21:34:12 [optimize] opt__raw_history__arb2_scheduling_vaff1d5__s11__main (main_faults/wrong_field_mapping) rc=0 wall=636s
+2026-12-04T21:34:16 [evaluate] agentkarma arb2_scheduling_vaff1d5 ckpt=1846c6fda62eed55 rc=0 wall=400s
+2026-12-04T21:34:55 [optimize] opt__lowest_karma__arb2_inventory_v0ce7e6__s11__main (main_faults/wrong_field_mapping) rc=0 wall=2618s
+2026-12-04T21:35:06 [optimize] opt__raw_history__arb2_inventory_v0ce7e6__s11__main (main_faults/wrong_field_mapping) rc=0 wall=2718s
+2026-12-04T21:39:19 [optimize] opt__random__arb2_inventory_v0ce7e6__s11__main (main_faults/wrong_field_mapping) rc=0 wall=2558s
+2026-12-04T21:39:31 [evaluate] raw_history arb2_scheduling_vaff1d5 ckpt=1846c6fda62eed55 rc=0 wall=320s
+2026-12-04T21:41:11 [evaluate] raw_history_ledger arb2_inventory_v0ce7e6 ckpt=f278920471bbc552 rc=0 wall=792s
+2026-12-04T21:43:04 [optimize] opt__raw_history_ledger__arb2_scheduling_vaff1d5__s11__main (main_faults/wrong_field_mapping) rc=0 wall=528s
+2026-12-04T21:45:23 [evaluate] lowest_karma arb2_inventory_v0ce7e6 ckpt=f278920471bbc552 rc=0 wall=628s
+2026-12-04T21:45:31 [evaluate] raw_history arb2_inventory_v0ce7e6 ckpt=f278920471bbc552 rc=0 wall=625s
+2026-12-04T21:46:56 [optimize] opt__random__arb2_scheduling_vaff1d5__s11__main (main_faults/wrong_field_mapping) rc=0 wall=345s
+2026-12-04T21:47:20 [evaluate] raw_history_ledger arb2_scheduling_vaff1d5 ckpt=1846c6fda62eed55 rc=0 wall=255s
+2026-12-04T21:47:34 [optimize] opt__lowest_karma__arb2_scheduling_vaff1d5__s11__main (main_faults/wrong_field_mapping) rc=0 wall=483s
+2026-12-04T21:49:24 [evaluate] random arb2_inventory_v0ce7e6 ckpt=f278920471bbc552 rc=0 wall=605s
+2026-12-04T21:51:13 [evaluate] random arb2_scheduling_vaff1d5 ckpt=1846c6fda62eed55 rc=0 wall=256s
+2026-12-04T21:51:50 [evaluate] lowest_karma arb2_scheduling_vaff1d5 ckpt=1846c6fda62eed55 rc=0 wall=256s
+2026-12-04T22:04:37 [optimize] opt__raw_history__arb2_records_v3041e5__s11__main (main_faults/wrong_field_mapping) rc=0 wall=1146s
+2026-12-04T22:09:26 [optimize] opt__raw_history_ledger__arb2_records_v3041e5__s11__main (main_faults/wrong_field_mapping) rc=0 wall=1327s
+2026-12-04T22:11:03 [optimize] opt__lowest_karma__arb2_records_v3041e5__s11__main (main_faults/wrong_field_mapping) rc=0 wall=1299s
+2026-12-04T22:12:56 [evaluate] raw_history arb2_records_v3041e5 ckpt=849c1ba42e01b2d2 rc=0 wall=499s
+2026-12-04T22:19:16 [evaluate] raw_history_ledger arb2_records_v3041e5 ckpt=145bc8abafe317ca rc=0 wall=589s
+2026-12-04T22:20:19 [evaluate] lowest_karma arb2_records_v3041e5 ckpt=444a85435e1ac53f rc=0 wall=556s
+2026-12-04T22:22:12 [optimize] opt__agentkarma__arb2_records_v3041e5__s11__main (main_faults/wrong_field_mapping) rc=0 wall=2209s
+2026-12-04T22:23:59 [optimize] opt__agentkarma__arb2_inventory_vb94cb9__s11__main (main_faults/context_truncation) rc=0 wall=1928s
+2026-12-04T22:25:45 [optimize] opt__random__arb2_records_v3041e5__s11__main (main_faults/wrong_field_mapping) rc=0 wall=2073s
+2026-12-04T22:32:10 [evaluate] agentkarma arb2_records_v3041e5 ckpt=a13f347be046b606 rc=0 wall=598s
+2026-12-04T22:36:08 [evaluate] agentkarma arb2_inventory_vb94cb9 ckpt=9d11a404dfb19ff1 rc=0 wall=729s
+2026-12-04T22:36:44 [evaluate] random arb2_records_v3041e5 ckpt=a1b0d2c63ccad059 rc=0 wall=659s
+2026-12-04T22:42:07 [optimize] opt__raw_history__arb2_inventory_vb94cb9__s11__main (main_faults/context_truncation) rc=0 wall=1751s
+2026-12-04T22:47:55 [optimize] opt__raw_history_ledger__arb2_inventory_vb94cb9__s11__main (main_faults/context_truncation) rc=0 wall=1719s
+2026-12-04T22:51:46 [optimize] opt__raw_history__arb2_scheduling_v3e6884__s11__main (main_faults/context_truncation) rc=0 wall=902s
+2026-12-04T22:55:16 [evaluate] raw_history arb2_inventory_vb94cb9 ckpt=eb984c7b1bd2a092 rc=0 wall=788s
+2026-12-04T22:57:10 [evaluate] raw_history arb2_scheduling_v3e6884 ckpt=96f54ae9a1e7c1d8 rc=0 wall=325s
+2026-12-04T22:57:19 [optimize] opt__agentkarma__arb2_scheduling_v3e6884__s11__main (main_faults/context_truncation) rc=0 wall=1272s
+2026-12-04T22:57:26 [optimize] opt__lowest_karma__arb2_inventory_vb94cb9__s11__main (main_faults/context_truncation) rc=0 wall=2226s

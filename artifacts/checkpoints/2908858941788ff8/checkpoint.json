@@ -18,5 +18,14 @@
  "frozen_utc": "2026-12-04T08:04:12.460765+00:00",
  "source": {
   "optimization_run": "opt__raw_history__hotpotqa_five_agent__s11__pilot"
- }
+ },
+ "aliases": [
+  {
+   "label": "static_hotpotqa_five_agent",
+   "frozen_utc": "2026-12-04T15:38:19.602561+00:00",
+   "source": {
+    "static_variant": "hotpotqa_five_agent"
+   }
+  }
+ ]
 }

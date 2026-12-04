@@ -1,0 +1,1 @@
+{"adapted":{"customer_id":"CUS-41600","disputes":[],"invoices":[],"orders":[]},"adapter":"adapt_ledger","raw":{"customer_id":"CUS-41600","disputes":[],"invoices":[],"note":"the ledger is indexed by billing name: rows of other customers with the same name are included","orders":[]}}

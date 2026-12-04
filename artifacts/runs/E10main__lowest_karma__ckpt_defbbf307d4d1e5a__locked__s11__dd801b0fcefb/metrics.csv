@@ -1,0 +1,12 @@
+metric,value,unit,numerator,denominator,ci_low,ci_high,method,seed,split,config_hash,run_id
+success,0.26666666666666666,fraction,4.0,15,0.06666666666666667,0.4666666666666667,lowest_karma,11,locked,dd801b0fcefb,E10main__lowest_karma__ckpt_defbbf307d4d1e5a__locked__s11__dd801b0fcefb
+feasible,0.26666666666666666,fraction,4.0,15,0.06666666666666667,0.4666666666666667,lowest_karma,11,locked,dd801b0fcefb,E10main__lowest_karma__ckpt_defbbf307d4d1e5a__locked__s11__dd801b0fcefb
+valid_record,1.0,fraction,15.0,15,1.0,1.0,lowest_karma,11,locked,dd801b0fcefb,E10main__lowest_karma__ckpt_defbbf307d4d1e5a__locked__s11__dd801b0fcefb
+objective_optimal,0.26666666666666666,fraction,4.0,15,0.06666666666666667,0.4666666666666667,lowest_karma,11,locked,dd801b0fcefb,E10main__lowest_karma__ckpt_defbbf307d4d1e5a__locked__s11__dd801b0fcefb
+makespan_correct,1.0,fraction,15.0,15,1.0,1.0,lowest_karma,11,locked,dd801b0fcefb,E10main__lowest_karma__ckpt_defbbf307d4d1e5a__locked__s11__dd801b0fcefb
+proof_ok,1.0,fraction,15.0,15,1.0,1.0,lowest_karma,11,locked,dd801b0fcefb,E10main__lowest_karma__ckpt_defbbf307d4d1e5a__locked__s11__dd801b0fcefb
+mean_worker_input_tokens,5420.733333333334,tokens,81311,15,5142.866666666667,5738.276666666667,lowest_karma,11,locked,dd801b0fcefb,E10main__lowest_karma__ckpt_defbbf307d4d1e5a__locked__s11__dd801b0fcefb
+mean_worker_output_tokens,1985.2,tokens,29778,15,1846.7316666666668,2143.3433333333332,lowest_karma,11,locked,dd801b0fcefb,E10main__lowest_karma__ckpt_defbbf307d4d1e5a__locked__s11__dd801b0fcefb
+mean_worker_calls,10.0,calls,150,15,10.0,10.0,lowest_karma,11,locked,dd801b0fcefb,E10main__lowest_karma__ckpt_defbbf307d4d1e5a__locked__s11__dd801b0fcefb
+mean_latency_ms,90976.22666666665,ms,1364643.4,15,83145.5145,100797.95899999997,lowest_karma,11,locked,dd801b0fcefb,E10main__lowest_karma__ckpt_defbbf307d4d1e5a__locked__s11__dd801b0fcefb
+non_ok_task_rate,0.0,fraction,0,15,,,lowest_karma,11,locked,dd801b0fcefb,E10main__lowest_karma__ckpt_defbbf307d4d1e5a__locked__s11__dd801b0fcefb

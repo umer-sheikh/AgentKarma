@@ -1,0 +1,14 @@
+
+$ /home/muhammad.sheikh/Downloads/Phd/ml8502_project/AgentKarma/.venv/bin/agentkarma evaluate --checkpoint 185ce59af5489725 --benchmark arb2 --split locked --no-critic --experiment E10main --method static --seed 11 --concurrency 6 --domain inventory --variant v58ba2c
+{
+ "run_id": "E10main__static__ckpt_185ce59af5489725__locked__s11__1ed513c9c2a5",
+ "official": {
+  "success": 0.4,
+  "feasible": 0.4666666666666667,
+  "valid_record": 0.8,
+  "proof_ok": 0.7333333333333333,
+  "cost_correct": 0.7333333333333333
+ },
+ "n": 15,
+ "non_ok": 3
+}

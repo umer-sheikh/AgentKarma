@@ -1,0 +1,23 @@
+{
+ "checkpoint_id": "2779b9cecb725432",
+ "network_version": "sha256:2779b9cecb725432981e396b518d32b545de0a42a16f79e407cb0423ff3c7d11",
+ "component_versions": {
+  "agent:planner": "sha256:f509db4f042bc08a0d804d00f214223b0ced718131898458ddbb589e5eb6b52a",
+  "agent:retriever_a": "sha256:84fb5bd243140cf8e43028aec2a22a63f502ea93f4592f598d4d1cf03e9c9898",
+  "agent:retriever_b": "sha256:c60cf07f11cfbf262493aafe3c37d150a50cb26f369c4ba0eb3b61c54f2f6547",
+  "agent:integrator": "sha256:800e8c7649c2daa2f3e07feda6219c7c3ac8716c289ddb51dd771cb9bec5dc7c",
+  "agent:verifier_finalizer": "sha256:43147d0e3f4c65f6cb71836d4a99641aca72bde71feedc2c29b0d51c409db6b3",
+  "edge:planner->retriever_a": "sha256:55a1e8812746c709a30465901649dfd5ececfde7e2e1cd56f2e33943dde192bb",
+  "edge:planner->retriever_b": "sha256:e8e6056ad718f5ed1888fe28b323cb4f9eae9a1fa5aacb5e78c2eb6d4f27d95d",
+  "edge:planner->integrator": "sha256:cf8cc06bd157729c49db8f2f047a5bf0d56a961575be9e106a4532cfa243b88a",
+  "edge:planner->verifier_finalizer": "sha256:c378fa2de5e057c3d8302cc15204baac0fe6baf964f042f8684b1a44157f268f",
+  "edge:retriever_a->integrator": "sha256:7ed81cb23b710c3b26936eae277cd4f8f4b12cd13686bbaf47c27503ad46e114",
+  "edge:retriever_b->integrator": "sha256:a0990f8145f9f65997051d9daf21a20ec41cda595f6f14e30b024c65e17305fd",
+  "edge:integrator->verifier_finalizer": "sha256:bb73ad5dc608d91360a675da902ce199ad79d7ee37e1ede2123195c5849f69c5"
+ },
+ "label": "factorial_inventory_interacting_pair_b_repairB",
+ "frozen_utc": "2026-12-04T14:50:56.205275+00:00",
+ "source": {
+  "factorial": "inventory_interacting_pair_b_repairB"
+ }
+}

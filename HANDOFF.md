@@ -157,6 +157,21 @@ Last updated: 2026-12-04 (main study about to launch).
   - `benchmark_private/repairbench/pair_factorial.py` (step 12 0/A/B/AB, GPU only; run after the matrix);
   - `benchmark_private/analysis/main_analysis.py` (step 10 tables; rerun any time).
 
+### STATE AT JOB END (2026-12-04 19:22 UTC): resume from here
+- **Drained cleanly at 19:00 UTC:** no processes in flight and **no partial optimization dirs**.
+- **Done:**
+  - all 43 static evaluations;
+  - **34 of 185 optimizer runs**, all evaluated on locked: the first 7 main-fault variants × 5 methods (one random run still pending), in plan order (`data/main_plan.json`);
+  - `data/eval_done.jsonl` has 76 rows.
+- **Spend:** main stage $17.22 of $85; **global $38.50 of $120**. That is about $0.45 per run, so about $83 projected for the full matrix; watch the cap and ask the user before exceeding $120.
+- **Throughput:** about 15 optimize runs per hour with 6 lanes, so about 10 h remain for the matrix.
+- **Next session, in order:**
+  1. `bash scripts/resume_main.sh 6`. The user asked to keep the same experiments: do **not** change the matrix or the config.
+  2. Re-arm a monitor on `logs/driver_events.log` (grep `[error]|rc=[1-9]|driver done|budget`).
+  3. **Known bug to fix:** `benchmark_private/analysis/main_analysis.py` produced an empty per-method table at the interim snapshot, although the method evaluations exist (static rows work). Debug `succ`/`rows` keys (likely the method-run rows or the `_eval_dir` glob). Analysis only; it does not affect runs.
+  4. After the matrix: `pair_factorial.py` (step 12) → step reports 09–15 → commit and tag.
+- If the Slurm job ends again: the same procedure. Drain about 40 min early (`touch experiments/steps/10_controlled_main/STOP`; new code honors it), save this section, push.
+
 **Before anything costly beyond option B: ask the user.**
 
 ## 7. User messages (chronological summary)

@@ -1,0 +1,16 @@
+{
+ "status": "completed",
+ "episodes_run": 3,
+ "final_version": "sha256:1d6d5f3bfaba80cde19c144a308dd29bcd464c38b09f0b68118024bbf1ccee8a",
+ "costs": {
+  "worker_task_runs": 38,
+  "worker_input_tokens": 214637,
+  "worker_output_tokens": 75683,
+  "claude_usd": 0.2146486,
+  "claude_input_tokens": 63160,
+  "claude_output_tokens": 6931,
+  "probe_replays": 6
+ },
+ "wall_s": 1269.7,
+ "method": "agentkarma"
+}

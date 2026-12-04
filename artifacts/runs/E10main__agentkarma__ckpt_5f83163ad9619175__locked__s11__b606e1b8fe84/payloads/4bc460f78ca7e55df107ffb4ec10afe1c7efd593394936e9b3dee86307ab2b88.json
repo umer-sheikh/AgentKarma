@@ -1,0 +1,1 @@
+{"note":"The first max_accounts (1) eligible rows were selected based on the highest outstanding_balance, and all checks were passed.","proof_ids":["RUL-21732","DIR-12902"],"records":[{"canonical_id":"CUS-87305","order_ids":["ORD-49188"],"outstanding_balance":696.87,"record_id":"DIR-12902"}]}

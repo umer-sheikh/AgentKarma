@@ -1,0 +1,286 @@
+name: records_reconciliation
+schema_version: '1'
+entry:
+- planner
+terminal: verifier_finalizer
+max_feedback_rounds: 0
+worker_budget:
+  max_calls: 34
+  max_output_tokens: 12000
+  max_input_tokens: 160000
+agents:
+- id: planner
+  role: planner
+  prompt_file: prompts/planner.md
+  context_builder: build_planner
+  allowed_tools:
+  - get_reconciliation_rules
+  call_cap: 3
+  max_output_tokens: 400
+  output_schema:
+    type: object
+    properties:
+      rule_id:
+        type: string
+      customer_ids:
+        type: array
+        items:
+          type: string
+      counted_statuses:
+        type: array
+        items:
+          type: string
+      min_balance:
+        type: number
+      excluded_segments:
+        type: array
+        items:
+          type: string
+      max_accounts:
+        type: integer
+    required:
+    - rule_id
+    - customer_ids
+    - counted_statuses
+    - min_balance
+    - excluded_segments
+    - max_accounts
+    additionalProperties: false
+- id: retriever_a
+  role: directory_retriever
+  prompt_file: prompts/directory.md
+  context_builder: build_directory
+  allowed_tools:
+  - read_customer_history
+  memory:
+    write:
+      customer_index: index_versions
+  call_cap: 9
+  max_output_tokens: 1600
+  output_schema:
+    type: object
+    properties:
+      versions:
+        type: array
+        items:
+          type: object
+          properties:
+            canonical_id:
+              type: string
+            record_id:
+              type: string
+            version:
+              type: integer
+            account_no:
+              type:
+              - string
+              - 'null'
+            review_status:
+              type: string
+            segment:
+              type: string
+          required:
+          - canonical_id
+          - record_id
+          - version
+          - account_no
+          - review_status
+          - segment
+          additionalProperties: false
+    required:
+    - versions
+    additionalProperties: false
+- id: retriever_b
+  role: ledger_retriever
+  prompt_file: prompts/ledger.md
+  context_builder: build_ledger
+  allowed_tools:
+  - search_ledger
+  context_policy:
+    tool_adapters:
+      search_ledger: adapt_ledger
+  call_cap: 9
+  max_output_tokens: 2400
+  output_schema:
+    type: object
+    properties:
+      orders:
+        type: array
+        items:
+          type: object
+          properties:
+            order_id:
+              type: string
+            account_no:
+              type: string
+            status:
+              type: string
+            amount:
+              type: number
+          required:
+          - order_id
+          - account_no
+          - status
+          - amount
+          additionalProperties: false
+      invoices:
+        type: array
+        items:
+          type: object
+          properties:
+            invoice_id:
+              type: string
+            order_id:
+              type: string
+            status:
+              type: string
+            paid:
+              type: number
+          required:
+          - invoice_id
+          - order_id
+          - status
+          - paid
+          additionalProperties: false
+      disputes:
+        type: array
+        items:
+          type: object
+          properties:
+            dispute_id:
+              type: string
+            order_id:
+              type: string
+          required:
+          - dispute_id
+          - order_id
+          additionalProperties: false
+    required:
+    - orders
+    - invoices
+    - disputes
+    additionalProperties: false
+- id: integrator
+  role: integrator
+  prompt_file: prompts/integrator.md
+  context_builder: build_integrator
+  memory:
+    read:
+    - customer_index
+  context_policy:
+    max_ledger_rows: 1000
+  call_cap: 2
+  max_output_tokens: 900
+  output_schema:
+    type: object
+    properties:
+      rows:
+        type: array
+        items:
+          type: object
+          properties:
+            canonical_id:
+              type: string
+            record_id:
+              type: string
+            segment:
+              type: string
+            order_ids:
+              type: array
+              items:
+                type: string
+            outstanding_balance:
+              type: number
+          required:
+          - canonical_id
+          - record_id
+          - segment
+          - order_ids
+          - outstanding_balance
+          additionalProperties: false
+    required:
+    - rows
+    additionalProperties: false
+- id: verifier_finalizer
+  role: verifier
+  prompt_file: prompts/verifier.md
+  context_builder: build_verifier
+  output_validator: check_records
+  call_cap: 2
+  max_output_tokens: 700
+  output_schema:
+    type: object
+    properties:
+      records:
+        type: array
+        items:
+          type: object
+          properties:
+            canonical_id:
+              type: string
+            record_id:
+              type: string
+            order_ids:
+              type: array
+              items:
+                type: string
+            outstanding_balance:
+              type: number
+          required:
+          - canonical_id
+          - record_id
+          - order_ids
+          - outstanding_balance
+          additionalProperties: false
+      proof_ids:
+        type: array
+        items:
+          type: string
+      note:
+        type: string
+    required:
+    - records
+    - proof_ids
+    - note
+    additionalProperties: false
+edges:
+- sender: planner
+  recipient: retriever_a
+  contract: plan_contract
+  required_fields:
+  - customer_ids
+- sender: planner
+  recipient: retriever_b
+  contract: plan_contract
+  required_fields:
+  - customer_ids
+- sender: planner
+  recipient: integrator
+  contract: plan_contract
+  required_fields:
+  - counted_statuses
+- sender: planner
+  recipient: verifier_finalizer
+  contract: plan_contract
+  required_fields:
+  - rule_id
+  - min_balance
+  - excluded_segments
+  - max_accounts
+- sender: retriever_b
+  recipient: integrator
+  contract: ledger_contract
+  required_fields:
+  - orders
+  - invoices
+- sender: retriever_b
+  recipient: verifier_finalizer
+  contract: dispute_contract
+  condition: has_open_disputes
+  required_fields:
+  - disputes
+- sender: integrator
+  recipient: verifier_finalizer
+  contract: proposal_contract
+  required_fields:
+  - rows

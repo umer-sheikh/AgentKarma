@@ -1,0 +1,171 @@
+name: job_scheduling
+schema_version: "1"
+entry: [planner]
+terminal: verifier_finalizer
+max_feedback_rounds: 0
+worker_budget: {max_calls: 28, max_output_tokens: 9000, max_input_tokens: 120000}
+agents:
+  - id: planner
+    role: planner
+    prompt_file: prompts/planner.md
+    context_builder: build_planner
+    allowed_tools: [get_project_brief]
+    context_policy: {tool_adapters: {get_project_brief: adapt_brief}}
+    call_cap: 3
+    max_output_tokens: 600
+    output_schema:
+      type: object
+      properties:
+        brief_record_id: {type: string}
+        job_ids: {type: array, items: {type: string}}
+        resource_ids: {type: array, items: {type: string}}
+        precedence:
+          type: array
+          items:
+            type: object
+            properties: {before: {type: string}, after: {type: string}}
+            required: [before, after]
+            additionalProperties: false
+        due_dates:
+          type: array
+          items:
+            type: object
+            properties: {job_id: {type: string}, due: {type: integer}}
+            required: [job_id, due]
+            additionalProperties: false
+      required: [brief_record_id, job_ids, resource_ids, precedence, due_dates]
+      additionalProperties: false
+  - id: retriever_a
+    role: job_retriever
+    prompt_file: prompts/jobs.md
+    context_builder: build_jobs
+    allowed_tools: [read_job_specs]
+    context_policy: {tool_adapters: {read_job_specs: adapt_jobs}}
+    call_cap: 3
+    max_output_tokens: 1000
+    output_schema:
+      type: object
+      properties:
+        records:
+          type: array
+          items:
+            type: object
+            properties:
+              record_id: {type: string}
+              job_id: {type: string}
+              hours: {type: integer}
+              release: {type: integer}
+              eligible: {type: array, items: {type: string}}
+              after: {type: array, items: {type: string}}
+            required: [record_id, job_id, hours, release, eligible, after]
+            additionalProperties: false
+      required: [records]
+      additionalProperties: false
+  - id: retriever_b
+    role: calendar_retriever
+    prompt_file: prompts/calendar.md
+    context_builder: build_calendar
+    allowed_tools: [read_resource_calendar]
+    memory: {write: {downtime: remember_downtime}}
+    call_cap: 6
+    max_output_tokens: 1000
+    output_schema:
+      type: object
+      properties:
+        resources:
+          type: array
+          items:
+            type: object
+            properties:
+              record_id: {type: string}
+              resource_id: {type: string}
+              shift_start: {type: integer}
+              shift_end: {type: integer}
+              downtime_notices:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    notice_id: {type: string}
+                    issued_day: {type: integer}
+                    blocks:
+                      type: array
+                      items:
+                        type: object
+                        properties: {start: {type: integer}, end: {type: integer}}
+                        required: [start, end]
+                        additionalProperties: false
+                  required: [notice_id, issued_day, blocks]
+                  additionalProperties: false
+            required: [record_id, resource_id, shift_start, shift_end, downtime_notices]
+            additionalProperties: false
+      required: [resources]
+      additionalProperties: false
+  - id: integrator
+    role: integrator
+    prompt_file: prompts/integrator.md
+    context_builder: build_integrator
+    memory: {read: [downtime]}
+    context_policy: {max_job_rows: 5, max_candidates: 4}
+    call_cap: 2
+    max_output_tokens: 1600
+    output_schema:
+      type: object
+      properties:
+        options:
+          type: array
+          items:
+            type: object
+            properties:
+              option_id: {type: string}
+              makespan: {type: integer}
+              assignments:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    job_id: {type: string}
+                    resource_id: {type: string}
+                    start: {type: integer}
+                    end: {type: integer}
+                  required: [job_id, resource_id, start, end]
+                  additionalProperties: false
+            required: [option_id, makespan, assignments]
+            additionalProperties: false
+      required: [options]
+      additionalProperties: false
+  - id: verifier_finalizer
+    role: verifier
+    prompt_file: prompts/verifier.md
+    context_builder: build_verifier
+    output_validator: check_schedule
+    call_cap: 2
+    max_output_tokens: 800
+    output_schema:
+      type: object
+      properties:
+        option_id: {type: string}
+        assignments:
+          type: array
+          items:
+            type: object
+            properties:
+              job_id: {type: string}
+              resource_id: {type: string}
+              start: {type: integer}
+              end: {type: integer}
+            required: [job_id, resource_id, start, end]
+            additionalProperties: false
+        makespan: {type: integer}
+        proof_ids: {type: array, items: {type: string}}
+        note: {type: string}
+      required: [option_id, assignments, makespan, proof_ids, note]
+      additionalProperties: false
+edges:
+  - {sender: planner, recipient: retriever_a, contract: plan_contract, required_fields: [job_ids]}
+  - {sender: planner, recipient: retriever_b, contract: plan_contract, required_fields: [resource_ids]}
+  - {sender: planner, recipient: integrator, contract: plan_contract, condition: plan_in_scope, required_fields: [precedence, due_dates]}
+  - {sender: planner, recipient: verifier_finalizer, contract: plan_contract, required_fields: [brief_record_id, precedence, due_dates]}
+  - {sender: retriever_a, recipient: integrator, contract: job_contract, required_fields: [records]}
+  - {sender: retriever_b, recipient: integrator, contract: calendar_contract, required_fields: [resources]}
+  - {sender: integrator, recipient: verifier_finalizer, contract: proposal_contract, required_fields: [options]}

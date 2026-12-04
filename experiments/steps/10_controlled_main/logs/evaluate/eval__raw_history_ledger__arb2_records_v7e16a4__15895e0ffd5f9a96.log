@@ -1,0 +1,14 @@
+
+$ /home/muhammad.sheikh/Downloads/Phd/ml8502_project/AgentKarma/.venv/bin/agentkarma evaluate --checkpoint 15895e0ffd5f9a96 --benchmark arb2 --split locked --no-critic --experiment E10main --method raw_history_ledger --seed 11 --concurrency 6 --domain records --variant v7e16a4
+{
+ "run_id": "E10main__raw_history_ledger__ckpt_15895e0ffd5f9a96__locked__s11__2cb7eccaf8bc",
+ "official": {
+  "success": 1.0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "id_set_correct": 1.0,
+  "proof_ok": 1.0
+ },
+ "n": 15,
+ "non_ok": 0
+}

@@ -1,0 +1,21 @@
+
+$ /home/muhammad.sheikh/Downloads/Phd/ml8502_project/AgentKarma/.venv/bin/agentkarma optimize --method lowest_karma --benchmark arb2 --config configs/experiments/main.yaml --stage s09_13_main --seed 11 --tag main --domain inventory --variant vb94cb9
+optimize opt__lowest_karma__arb2_inventory_vb94cb9__s11__main: episodes=3 batch=6 stream=20 panel=10
+  plan (upper bounds): {'max_worker_task_runs': 78, 'max_critic_calls': 24, 'max_programmer_calls': 6, 'worst_case_usd': 2.04}
+{
+ "status": "completed",
+ "episodes_run": 3,
+ "final_version": "sha256:2d03e8a51f5db0ca0c2088518348fcba5780a86c8d9fcf5347e04e6464bc8eb5",
+ "costs": {
+  "worker_task_runs": 48,
+  "worker_input_tokens": 743750,
+  "worker_output_tokens": 192855,
+  "claude_usd": 0.4936216,
+  "claude_input_tokens": 138057,
+  "claude_output_tokens": 16571,
+  "probe_replays": 0
+ },
+ "wall_s": 2224.5,
+ "method": "lowest_karma"
+}
+{"global_spent_usd": 38.027809, "global_cap_usd": 120.0, "stage": "s09_13_main", "stage_spent_usd": 16.750596, "stage_cap_usd": 85.0, "run_id": "opt__lowest_karma__arb2_inventory_vb94cb9__s11__main", "run_spent_usd": 0.493622, "run_cap_usd": 1.5}

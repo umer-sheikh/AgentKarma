@@ -1,0 +1,11 @@
+metric,value,unit,numerator,denominator,ci_low,ci_high,method,seed,split,config_hash,run_id
+success,0.6,fraction,9.0,15,0.3333333333333333,0.8666666666666667,static,11,locked,bee0bd97dccc,E10main__static__ckpt_f30e9daf3eed13a4__locked__s11__bee0bd97dccc
+precision,0.6444444444444444,fraction,9.666667,15,0.4,0.8666666666666667,static,11,locked,bee0bd97dccc,E10main__static__ckpt_f30e9daf3eed13a4__locked__s11__bee0bd97dccc
+recall,0.6444444444444444,fraction,9.666667,15,0.4,0.8666666666666667,static,11,locked,bee0bd97dccc,E10main__static__ckpt_f30e9daf3eed13a4__locked__s11__bee0bd97dccc
+id_set_correct,0.6,fraction,9.0,15,0.3333333333333333,0.8666666666666667,static,11,locked,bee0bd97dccc,E10main__static__ckpt_f30e9daf3eed13a4__locked__s11__bee0bd97dccc
+proof_ok,0.6,fraction,9.0,15,0.3333333333333333,0.8666666666666667,static,11,locked,bee0bd97dccc,E10main__static__ckpt_f30e9daf3eed13a4__locked__s11__bee0bd97dccc
+mean_worker_input_tokens,16195.0,tokens,242925,15,15423.056666666667,16935.533333333333,static,11,locked,bee0bd97dccc,E10main__static__ckpt_f30e9daf3eed13a4__locked__s11__bee0bd97dccc
+mean_worker_output_tokens,3423.4,tokens,51351,15,3267.1966666666667,3587.535,static,11,locked,bee0bd97dccc,E10main__static__ckpt_f30e9daf3eed13a4__locked__s11__bee0bd97dccc
+mean_worker_calls,17.466666666666665,calls,262,15,16.933333333333334,18.0,static,11,locked,bee0bd97dccc,E10main__static__ckpt_f30e9daf3eed13a4__locked__s11__bee0bd97dccc
+mean_latency_ms,140618.11333333334,ms,2109271.7,15,130214.14300000001,150473.87716666667,static,11,locked,bee0bd97dccc,E10main__static__ckpt_f30e9daf3eed13a4__locked__s11__bee0bd97dccc
+non_ok_task_rate,0.0,fraction,0,15,,,static,11,locked,bee0bd97dccc,E10main__static__ckpt_f30e9daf3eed13a4__locked__s11__bee0bd97dccc

@@ -1,0 +1,33 @@
+{
+ "by_method_main": {
+  "static": {
+   "n_variants": 27,
+   "fixed": 0,
+   "fixed_rate": 0.0,
+   "on_success": 0.031701015034348363,
+   "locked_success": 0.291358024691358,
+   "regression_mean": 0.0,
+   "first_target_hit": null,
+   "accepted_hit": null,
+   "claude_usd_total": 0,
+   "claude_usd_per_fix": null,
+   "worker_task_runs": 0
+  }
+ },
+ "static_main_on_success": 0.031701015034348363,
+ "paired_vs_agentkarma": {
+  "agentkarma_vs_static": {
+   "n_pairs": 0,
+   "ak_only_fixed": 0,
+   "baseline_only_fixed": 0,
+   "sign_test_p": 1.0,
+   "on_success_diff_mean": null,
+   "on_success_diff_ci95": [
+    NaN,
+    NaN
+   ]
+  }
+ },
+ "controls": {},
+ "tolerance": 0.1
+}

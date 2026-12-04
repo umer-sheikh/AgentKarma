@@ -1,0 +1,1 @@
+{"note":"The first max_accounts (1) eligible rows are reported. The eligible rows are ranked by outstanding_balance (largest first).","proof_ids":["RUL-61073","DIR-20569"],"records":[{"canonical_id":"CUS-12797","order_ids":["ORD-36144","ORD-49495","ORD-90002"],"outstanding_balance":672.47,"record_id":"DIR-20569"}]}

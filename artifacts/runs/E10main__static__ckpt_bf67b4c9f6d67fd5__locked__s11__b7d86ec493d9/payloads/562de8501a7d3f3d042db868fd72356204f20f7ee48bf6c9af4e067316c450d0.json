@@ -1,0 +1,1 @@
+{"allowed_product_ids":["SG-977","SG-391","SG-500","SG-521","SG-927"],"billing_rule":"orders are billed at the supplier's contract_price_per_pack from the most recent price sheet (latest effective_date) that lists the product; list prices are reference only","budget_usd":204.9,"max_lead_time_days":7,"record_id":"CON-50607","required_units":105}

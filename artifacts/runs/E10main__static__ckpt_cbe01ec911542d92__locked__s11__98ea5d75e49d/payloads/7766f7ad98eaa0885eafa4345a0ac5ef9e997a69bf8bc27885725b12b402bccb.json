@@ -1,0 +1,1 @@
+{"brief_record_id":"PRJ-23263","due_dates":[{"due":6,"job_id":"J-457"},{"due":10,"job_id":"J-138"},{"due":13,"job_id":"J-162"}],"job_ids":["J-577","J-182","J-457","J-138","J-318","J-831","J-162"],"precedence":[{"after":"J-831","before":"J-457"},{"after":"J-162","before":"J-182"}],"resource_ids":["M-74","M-44","M-30"]}

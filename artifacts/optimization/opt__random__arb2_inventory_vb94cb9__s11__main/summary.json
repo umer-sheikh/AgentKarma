@@ -1,0 +1,16 @@
+{
+ "status": "completed",
+ "episodes_run": 3,
+ "final_version": "sha256:3bfb0d75900e47dfb60ebd7881e5e1d5485a4197ec12a56ecd7386a57613fb12",
+ "costs": {
+  "worker_task_runs": 58,
+  "worker_input_tokens": 874012,
+  "worker_output_tokens": 223789,
+  "claude_usd": 0.207231,
+  "claude_input_tokens": 21241,
+  "claude_output_tokens": 6274,
+  "probe_replays": 0
+ },
+ "wall_s": 2006.4,
+ "method": "random"
+}

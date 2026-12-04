@@ -1,0 +1,1 @@
+{"downtime_notices":[{"blocks":[{"end":7,"start":5}],"issued_day":7,"notice_id":"NTC-86885"}],"name":"Router 43","note":"jobs must lie inside [shift_start, shift_end]; the most recently issued downtime notice replaces all earlier notices; a downtime block [start, end) blocks the resource","record_id":"CAL-56600","resource_id":"M-43","shift_end":18,"shift_start":0}

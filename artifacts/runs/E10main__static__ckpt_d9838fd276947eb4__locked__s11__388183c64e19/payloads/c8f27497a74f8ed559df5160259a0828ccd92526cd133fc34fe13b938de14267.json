@@ -1,0 +1,1 @@
+{"note":"Only two eligible records were found, as the max_accounts limit was not reached.","proof_ids":["RUL-17118","DIR-57039","DIR-70869"],"records":[{"canonical_id":"CUS-46337","order_ids":["ORD-11146","ORD-13022"],"outstanding_balance":1090.79,"record_id":"DIR-57039"},{"canonical_id":"CUS-60178","order_ids":["ORD-29525"],"outstanding_balance":415.32,"record_id":"DIR-70869"}]}

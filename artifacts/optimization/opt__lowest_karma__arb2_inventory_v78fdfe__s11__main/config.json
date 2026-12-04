@@ -1,0 +1,95 @@
+{
+ "args": {
+  "command": "optimize",
+  "method": "lowest_karma",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "v78fdfe",
+  "config": "configs/experiments/main.yaml",
+  "seed": 11,
+  "episodes": null,
+  "batch_size": null,
+  "stage": "s09_13_main",
+  "tag": "main",
+  "base_url": null,
+  "dry_run": false,
+  "func": null
+ },
+ "config": {
+  "optimizer": {
+   "episodes": 3,
+   "batch_size": 6,
+   "max_critic_tasks": 4,
+   "probe_tasks": 3,
+   "accept_panel_size": 10,
+   "concurrency": 6,
+   "raw_history_chars": 60000
+  },
+  "accept_rule": {
+   "min_gain": 0.02,
+   "lower_bound": -0.02,
+   "max_regression": 0.15
+  },
+  "models": {
+   "critic": "claude-sonnet-5-5"
+  },
+  "cost_model_usd": {
+   "critic_call": 0.06,
+   "programmer_call": 0.1
+  },
+  "seeds": [
+   11
+  ],
+  "matrix": {
+   "main_faults": {
+    "methods": [
+     "agentkarma",
+     "raw_history",
+     "raw_history_ledger",
+     "lowest_karma",
+     "random"
+    ]
+   },
+   "controls": {
+    "methods": [
+     "agentkarma",
+     "raw_history"
+    ]
+   },
+   "heldout_transfer": {
+    "methods": [
+     "agentkarma",
+     "raw_history"
+    ]
+   },
+   "ablations": {
+    "methods": [
+     "agentkarma_noprobe",
+     "trace_only"
+    ],
+    "variants": [
+     "serialization_drop",
+     "missing_verification_predicate",
+     "interacting_pair_a"
+    ]
+   },
+   "natural": {
+    "methods": [
+     "agentkarma",
+     "raw_history"
+    ]
+   }
+  },
+  "evaluation": {
+   "repairbench": "locked",
+   "hotpotqa": "locked"
+  },
+  "primary_hypothesis": "H1': at matched Claude budget, ledger-guided allocation (agentkarma) fixes more planted faults (locked success >= healthy - 0.1 on flag-on worlds) than raw-history search (raw_history); B4+L isolates the ledger's value."
+ },
+ "plan": {
+  "max_worker_task_runs": 78,
+  "max_critic_calls": 24,
+  "max_programmer_calls": 6,
+  "worst_case_usd": 2.04
+ }
+}

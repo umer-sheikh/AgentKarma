@@ -1,0 +1,60 @@
+{
+ "checkpoint_id": "defbbf307d4d1e5a",
+ "network_version": "sha256:defbbf307d4d1e5abce3444dd96bfbf43043f3701623072d9e9d8565d5b4da9a",
+ "component_versions": {
+  "agent:planner": "sha256:bb9739a76a4dd6926e5bab4dfd07d3001f4b6eb9dff137943bf27a4eb9314026",
+  "agent:retriever_a": "sha256:bb9ce7bd73d22a0278df3e74492ae505e4a4b2a8944085f15bba2738556c2283",
+  "agent:retriever_b": "sha256:8cc5be9ab34a91278de775bea4f0ac1aed6e38b34e9c44b306f0d27f2a9ee283",
+  "agent:integrator": "sha256:606e540f83b60a58e0ee66ba9dbdce73ff54cea8dbcbe7171c0aeef508d13b2b",
+  "agent:verifier_finalizer": "sha256:2ad62c2b454558813cc09a4d14d20508cac4a3016c14b42e65eec6e7105d4949",
+  "edge:planner->retriever_a": "sha256:40feb4ef0ac1cf15f263f0c2739d78bbf47c4dcf8d95aaacc5f888f8e5208560",
+  "edge:planner->retriever_b": "sha256:5e76e69a38b158dbcaeee5570dee0452f96f1c9f38c07ac3844282a0ea4244e0",
+  "edge:planner->integrator": "sha256:b8aa4f0b733791e1d41129b46dc94d9c113ed1290a5acc71cffdde5923d704d1",
+  "edge:planner->verifier_finalizer": "sha256:a7135dcd65f614e20b42045f3be8358be8430ab2a7a82819eda02236deca647a",
+  "edge:retriever_a->integrator": "sha256:b3d397fe8d1bb10bc84e30556956ca8f2aa77b5dc80265440309ebc977695143",
+  "edge:retriever_b->integrator": "sha256:db09c0ce2fb5b353b1645a8950ae8f715e76524c3f2168bdf2785956a61e8e04",
+  "edge:integrator->verifier_finalizer": "sha256:d469afc16eb0e3561b7cdf90cfaf7f9649e1f9420768530bc536a9baeaae2d85"
+ },
+ "label": "static_arb2_scheduling_v1cbae4",
+ "frozen_utc": "2026-12-04T15:20:34.521606+00:00",
+ "source": {
+  "static_variant": "arb2_scheduling_v1cbae4"
+ },
+ "aliases": [
+  {
+   "label": "opt__agentkarma__arb2_scheduling_v1cbae4__s11__main_final",
+   "frozen_utc": "2026-12-04T15:59:17.095987+00:00",
+   "source": {
+    "optimization_run": "opt__agentkarma__arb2_scheduling_v1cbae4__s11__main"
+   }
+  },
+  {
+   "label": "opt__raw_history__arb2_scheduling_v1cbae4__s11__main_final",
+   "frozen_utc": "2026-12-04T15:59:43.214416+00:00",
+   "source": {
+    "optimization_run": "opt__raw_history__arb2_scheduling_v1cbae4__s11__main"
+   }
+  },
+  {
+   "label": "opt__random__arb2_scheduling_v1cbae4__s11__main_final",
+   "frozen_utc": "2026-12-04T16:11:33.996667+00:00",
+   "source": {
+    "optimization_run": "opt__random__arb2_scheduling_v1cbae4__s11__main"
+   }
+  },
+  {
+   "label": "opt__lowest_karma__arb2_scheduling_v1cbae4__s11__main_final",
+   "frozen_utc": "2026-12-04T16:12:28.348997+00:00",
+   "source": {
+    "optimization_run": "opt__lowest_karma__arb2_scheduling_v1cbae4__s11__main"
+   }
+  },
+  {
+   "label": "opt__raw_history_ledger__arb2_scheduling_v1cbae4__s11__main_final",
+   "frozen_utc": "2026-12-04T16:13:17.324239+00:00",
+   "source": {
+    "optimization_run": "opt__raw_history_ledger__arb2_scheduling_v1cbae4__s11__main"
+   }
+  }
+ ]
+}

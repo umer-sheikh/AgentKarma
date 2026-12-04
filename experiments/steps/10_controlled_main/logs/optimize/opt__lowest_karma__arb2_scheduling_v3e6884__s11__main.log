@@ -1,0 +1,21 @@
+
+$ /home/muhammad.sheikh/Downloads/Phd/ml8502_project/AgentKarma/.venv/bin/agentkarma optimize --method lowest_karma --benchmark arb2 --config configs/experiments/main.yaml --stage s09_13_main --seed 11 --tag main --domain scheduling --variant v3e6884
+optimize opt__lowest_karma__arb2_scheduling_v3e6884__s11__main: episodes=3 batch=6 stream=20 panel=10
+  plan (upper bounds): {'max_worker_task_runs': 78, 'max_critic_calls': 24, 'max_programmer_calls': 6, 'worst_case_usd': 2.04}
+{
+ "status": "completed",
+ "episodes_run": 3,
+ "final_version": "sha256:be079258463e239fd50bbd7ae154eda1aa6112a5f3a15c220e63a6588bd92643",
+ "costs": {
+  "worker_task_runs": 38,
+  "worker_input_tokens": 214636,
+  "worker_output_tokens": 75678,
+  "claude_usd": 0.2051858,
+  "claude_input_tokens": 62913,
+  "claude_output_tokens": 6663,
+  "probe_replays": 0
+ },
+ "wall_s": 631.3,
+ "method": "lowest_karma"
+}
+{"global_spent_usd": 38.49632, "global_cap_usd": 120.0, "stage": "s09_13_main", "stage_spent_usd": 17.219107, "stage_cap_usd": 85.0, "run_id": "opt__lowest_karma__arb2_scheduling_v3e6884__s11__main", "run_spent_usd": 0.205186, "run_cap_usd": 1.5}

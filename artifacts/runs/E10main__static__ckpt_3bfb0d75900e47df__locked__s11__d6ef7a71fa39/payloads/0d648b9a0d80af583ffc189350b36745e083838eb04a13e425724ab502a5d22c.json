@@ -1,0 +1,1 @@
+{"allowed_product_ids":["SN-414","SN-196","SN-309","SN-521","SN-586"],"billing_rule":"orders are billed at the supplier's contract_price_per_pack from the most recent price sheet (latest effective_date) that lists the product; list prices are reference only","budget_usd":77.04,"max_lead_time_days":13,"record_id":"CON-13988","required_units":114}

@@ -1,0 +1,21 @@
+
+$ /home/muhammad.sheikh/Downloads/Phd/ml8502_project/AgentKarma/.venv/bin/agentkarma evaluate --checkpoint 2908858941788ff8 --benchmark hotpotqa --split locked --no-critic --experiment E10main --method static --seed 11 --concurrency 6
+{
+ "run_id": "E10main__static__ckpt_2908858941788ff8__locked__s11__4eae91c7472a",
+ "official": {
+  "em": 0.5766666666666667,
+  "f1": 0.7159997215260373,
+  "prec": 0.745688492063492,
+  "recall": 0.7122116402116402,
+  "sp_em": 0.22,
+  "sp_f1": 0.6040057720057717,
+  "sp_prec": 0.7913888888888888,
+  "sp_recall": 0.5235079365079367,
+  "joint_em": 0.16,
+  "joint_f1": 0.4866827973069395,
+  "joint_prec": 0.6630496031746032,
+  "joint_recall": 0.4206845238095239
+ },
+ "n": 300,
+ "non_ok": 0
+}
