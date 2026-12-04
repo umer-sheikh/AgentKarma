@@ -137,6 +137,26 @@ Last updated: 2026-12-04 (main study about to launch).
 6. Step 14: reliability (critic agreement on a sample with the second critic; false blame on controls).
 7. Step 15: paper tables and figures.
 
+**Launch log:**
+- **2026-12-04 18:48 UTC:** driver launched detached:
+  `nohup setsid env PYTHONNOUSERSITE=1 .venv/bin/python scripts/experiments/main_matrix.py --lanes 6 --eval-conc 6 >> experiments/steps/10_controlled_main/logs/driver.log 2>&1 &`
+  - Progress: `experiments/steps/10_controlled_main/logs/driver_events.log` (one line per finished optimize/evaluate, plus `[error]` lines).
+  - Is it alive? `pgrep -f main_matrix.py`. Resume with the same command.
+- **Smoke before launch** (inventory serialization fault, which counts as matrix runs): AgentKarma accepted the edge repair (probe +1.0, panel 0→1.0, $0.23, 1,466 s); B4+L accepted the same edge ($0.31, 1,187 s). Both used 38 worker tasks.
+
+- **Slurm limit:** partition `ws-ia` allows 24 h per job. Job 350514 ends at 23:41 cluster time on 2026-12-04 (19:41 UTC).
+  - At 19:00 UTC the driver parent is stopped (and `STOP` touched), so running optimize/evaluate subprocesses can finish.
+  - Runs still unfinished when the job ends are moved by the driver to `artifacts/optimization/_interrupted/` (with an INVALID.md) on the next launch and rerun.
+  - Evaluations whose key is not in `eval_done.jsonl` are simply redone.
+- **To continue in a new job:** start a new code-server job, open a session in `ml8502_project/AgentKarma`, then run:
+  `bash scripts/resume_main.sh 6`
+  - It starts vLLM if needed, waits for it, removes `STOP` and relaunches the driver detached.
+  - Then check progress (`logs/driver_events.log`) and the spend.
+- **Progress at 20:45 cluster time on 2026-12-04:** all 42 static ARB evaluations done (healthy locked: inventory 0.87, scheduling 0.93, records 1.00); 6+ optimize runs done; main stage $4.58.
+- **Ready but not yet run:**
+  - `benchmark_private/repairbench/pair_factorial.py` (step 12 0/A/B/AB, GPU only; run after the matrix);
+  - `benchmark_private/analysis/main_analysis.py` (step 10 tables; rerun any time).
+
 **Before anything costly beyond option B: ask the user.**
 
 ## 7. User messages (chronological summary)

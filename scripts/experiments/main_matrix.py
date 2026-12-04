@@ -6,7 +6,9 @@
 Resumable:
 - an optimization run with `summary.json` is skipped;
 - an evaluation whose key is in `data/eval_done.jsonl` is skipped;
-- a partial optimization dir stops that lane item (inspect it, then rename it `*_INVALID` with an INVALID.md).
+- a partial optimization dir (no summary.json, e.g. killed by the Slurm time limit) is moved to
+  `artifacts/optimization/_interrupted/` with an INVALID.md and the run is restarted from scratch;
+- `touch experiments/steps/10_controlled_main/STOP` drains the driver: no new item starts, running ones finish.
 
 The plan is resolved from the private fault manifests (host-side driver only). The optimizer subprocess
 receives opaque variant ids, never fault metadata. Each optimization is a separate `agentkarma optimize`
@@ -119,9 +121,14 @@ def optimize(it: dict, a) -> str | None:
     d = ROOT / "artifacts/optimization" / rid
     if (d / "summary.json").exists():
         return rid
-    if d.exists():
-        note(f"[skip] partial optimization dir exists, needs manual inspection: {rid}")
-        return None
+    if d.exists():  # interrupted earlier (no summary.json): preserve it as INVALID, then rerun
+        dst = ROOT / "artifacts/optimization/_interrupted" / f"{rid}__{time.strftime('%Y%m%dT%H%M%S')}"
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        d.rename(dst)
+        (dst / "INVALID.md").write_text("# INVALID: interrupted optimization run\n\nNo summary.json: the process was killed "
+                                       "before completion (e.g. Slurm job time limit). Kept for spend accounting; the run "
+                                       "was restarted from scratch under the original run id.\n")
+        note(f"[interrupted] moved partial run to {dst.relative_to(ROOT)}; restarting")
     env = dict(os.environ, ALLOW_REAL_CLAUDE="1", OPT_MAX_USD=str(a.run_cap), PYTHONNOUSERSITE="1")
     cmd = AK + ["optimize", "--method", it["method"], "--benchmark", it["benchmark"], "--config", CONFIG,
                 "--stage", "s09_13_main", "--seed", str(a.seed), "--tag", a.tag]
@@ -156,6 +163,8 @@ def evaluate(ckpt: str, it: dict, a, method_label: str, source_run: str | None) 
 
 
 def work(it: dict, a) -> None:
+    if (OUT / "STOP").exists():
+        return
     from agentkarma.benchmarks.repairbench.v2 import RepairBenchV2
     from agentkarma.evaluation.deploy import freeze
 
