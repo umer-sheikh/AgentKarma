@@ -1,0 +1,37 @@
+# Main study (steps 09-13), FROZEN 2026-12-04 after user approval of option B ("U can do B. Make max amount to
+# 120 dollars then. and complete it"). Option B as costed in experiments/steps/08_pilot_protocol/REPORT.md §7:
+# Sonnet 5.5 critic, Opus 5.5 programmer, panel = all 10 accept worlds with max_regression 0.15 (D028),
+# H1' primary. Benchmark: AgentRepairBench v2 at the frozen levels (step 04b). One seed (11).
+optimizer:
+  episodes: 3
+  batch_size: 6
+  max_critic_tasks: 4
+  probe_tasks: 3
+  accept_panel_size: 10        # D028: the full v2 accept split of the variant
+  concurrency: 6
+  raw_history_chars: 60000
+accept_rule: {min_gain: 0.02, lower_bound: -0.02, max_regression: 0.15}   # D028
+models:
+  critic: claude-sonnet-5-5    # option B costing; programmer stays claude-opus-5-5 (configs/models/critic.yaml)
+cost_model_usd:                # plan display only; measured in step 08 (Sonnet priced at Opus token counts)
+  critic_call: 0.06
+  programmer_call: 0.10
+seeds: [11]
+matrix:                        # resolved per domain from the private fault manifests by scripts/experiments/main_matrix.py
+  main_faults:                 # role main, kind node|edge|pair (6 singles + 2 pairs + multi_repair = 9 per domain)
+    methods: [agentkarma, raw_history, raw_history_ledger, lowest_karma, random]
+  controls:                    # healthy + sham_refactor + sham_prompt
+    methods: [agentkarma, raw_history]
+  heldout_transfer:            # role heldout (2 per domain), never used in development (E7)
+    methods: [agentkarma, raw_history]
+  ablations:                   # E4, predefined subset: serialization_drop, missing_verification_predicate, interacting_pair_a
+    methods: [agentkarma_noprobe, trace_only]
+    variants: [serialization_drop, missing_verification_predicate, interacting_pair_a]
+  natural:                     # E3, HotpotQA five-agent network
+    methods: [agentkarma, raw_history]
+evaluation:
+  repairbench: locked          # 15 worlds per variant, Claude-free deploy path
+  hotpotqa: locked
+primary_hypothesis: >-
+  H1': at matched Claude budget, ledger-guided allocation (agentkarma) fixes more planted faults (locked success
+  >= healthy - 0.1 on flag-on worlds) than raw-history search (raw_history); B4+L isolates the ledger's value.

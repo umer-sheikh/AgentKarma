@@ -11,7 +11,7 @@
 ## Live API spend
 - Live Claude calls are refused unless `ALLOW_REAL_CLAUDE=1` **and** a positive `OPT_MAX_USD`.
 - `CostGuard` reserves a worst-case cost before each call and refuses if it would exceed the per-run,
-  per-stage or global cap (`configs/budget.yaml`: $100 hard max). Actual usage is appended to
+  per-stage or global cap (`configs/budget.yaml`: $120 hard max, raised from $100 by the user on 2026-12-04). Actual usage is appended to
   `artifacts/cost_ledger.jsonl` (append-only, file-locked). Spend survives restarts because caps are
   recomputed from the ledger.
 

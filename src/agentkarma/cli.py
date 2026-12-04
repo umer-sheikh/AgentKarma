@@ -196,7 +196,7 @@ def _cmd_ledger(args: argparse.Namespace) -> int:
 
 def _opt_plan(cfg: dict, method: str) -> dict:
     o = cfg["optimizer"]
-    critic = method in ("agentkarma", "lowest_karma")
+    critic = method in ("agentkarma", "agentkarma_noprobe", "lowest_karma", "raw_history_ledger")
     worker = o["episodes"] * (o["batch_size"] + (2 * o["probe_tasks"] if method == "agentkarma" else 0) + 2 * o["accept_panel_size"])
     calls_c = o["episodes"] * (2 * o["max_critic_tasks"] if critic else 0)
     calls_p = o["episodes"] * 2
@@ -267,7 +267,11 @@ def _cmd_optimize(args: argparse.Namespace) -> int:
     guard = CostGuard(stage=args.stage, run_id=run_id)
     mc = yaml.safe_load((repo_root() / "configs/models/critic.yaml").read_text())
     critic = None
-    if args.method in ("agentkarma", "lowest_karma"):
+    from agentkarma.programming.optimizer import CRITIC_METHODS
+
+    for role, mid in (cfg.get("models") or {}).items():  # experiment-level model override (e.g. main.yaml critic)
+        mc[role]["model_id"] = mid
+    if args.method in CRITIC_METHODS:
         c = mc["critic"]
         critic = Critic(AnthropicProvider(c["model_id"], guard, purpose="critic"),
                         GenerationSettings(max_output_tokens=c["max_output_tokens"], effort=c["effort"], temperature=None,
@@ -429,7 +433,8 @@ def build_parser() -> argparse.ArgumentParser:
     lg.set_defaults(func=_cmd_ledger)
 
     op = sub.add_parser("optimize", help="run the budgeted repair loop (live Claude only with ALLOW_REAL_CLAUDE + OPT_MAX_USD)")
-    op.add_argument("--method", required=True, choices=["agentkarma", "lowest_karma", "random", "trace_only", "raw_history"])
+    op.add_argument("--method", required=True, choices=["agentkarma", "lowest_karma", "random", "trace_only", "raw_history",
+                                                          "raw_history_ledger", "agentkarma_noprobe"])
     op.add_argument("--benchmark", required=True, choices=["repairbench", "hotpotqa", "arb2"])
     op.add_argument("--domain", default=None, help="arb2 domain: inventory | scheduling | records")
     op.add_argument("--variant", default=None)

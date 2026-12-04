@@ -1,0 +1,2011 @@
+[
+ {
+  "kind": "static",
+  "group": "static",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "vb94cb9",
+  "name": "context_truncation"
+ },
+ {
+  "kind": "static",
+  "group": "static",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "v5a8296",
+  "name": "healthy"
+ },
+ {
+  "kind": "static",
+  "group": "static",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "vc1d901",
+  "name": "heldout_boundary"
+ },
+ {
+  "kind": "static",
+  "group": "static",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "vc73a72",
+  "name": "heldout_rounding"
+ },
+ {
+  "kind": "static",
+  "group": "static",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "v58ba2c",
+  "name": "interacting_pair_a"
+ },
+ {
+  "kind": "static",
+  "group": "static",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "vf50411",
+  "name": "interacting_pair_b"
+ },
+ {
+  "kind": "static",
+  "group": "static",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "v1774ed",
+  "name": "missing_verification_predicate"
+ },
+ {
+  "kind": "static",
+  "group": "static",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "v3183f1",
+  "name": "multi_repair"
+ },
+ {
+  "kind": "static",
+  "group": "static",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "v78fdfe",
+  "name": "serialization_drop"
+ },
+ {
+  "kind": "static",
+  "group": "static",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "v1db857",
+  "name": "sham_prompt"
+ },
+ {
+  "kind": "static",
+  "group": "static",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "v53e5b5",
+  "name": "sham_refactor"
+ },
+ {
+  "kind": "static",
+  "group": "static",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "v8bf567",
+  "name": "stale_memory_selection"
+ },
+ {
+  "kind": "static",
+  "group": "static",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "v0ce7e6",
+  "name": "wrong_field_mapping"
+ },
+ {
+  "kind": "static",
+  "group": "static",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "v8673ce",
+  "name": "wrong_routing_condition"
+ },
+ {
+  "kind": "static",
+  "group": "static",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "v3e6884",
+  "name": "context_truncation"
+ },
+ {
+  "kind": "static",
+  "group": "static",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "v5bfc2b",
+  "name": "healthy"
+ },
+ {
+  "kind": "static",
+  "group": "static",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "v1f32ad",
+  "name": "heldout_boundary"
+ },
+ {
+  "kind": "static",
+  "group": "static",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "vceeb90",
+  "name": "heldout_ordering"
+ },
+ {
+  "kind": "static",
+  "group": "static",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "v313d9f",
+  "name": "interacting_pair_a"
+ },
+ {
+  "kind": "static",
+  "group": "static",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "vfdcf77",
+  "name": "interacting_pair_b"
+ },
+ {
+  "kind": "static",
+  "group": "static",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "v838b69",
+  "name": "missing_verification_predicate"
+ },
+ {
+  "kind": "static",
+  "group": "static",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "va92765",
+  "name": "multi_repair"
+ },
+ {
+  "kind": "static",
+  "group": "static",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "v1cbae4",
+  "name": "serialization_drop"
+ },
+ {
+  "kind": "static",
+  "group": "static",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "vc251a8",
+  "name": "sham_prompt"
+ },
+ {
+  "kind": "static",
+  "group": "static",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "va3c801",
+  "name": "sham_refactor"
+ },
+ {
+  "kind": "static",
+  "group": "static",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "v087629",
+  "name": "stale_memory_selection"
+ },
+ {
+  "kind": "static",
+  "group": "static",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "vaff1d5",
+  "name": "wrong_field_mapping"
+ },
+ {
+  "kind": "static",
+  "group": "static",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "vcb3ef4",
+  "name": "wrong_routing_condition"
+ },
+ {
+  "kind": "static",
+  "group": "static",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "v92cede",
+  "name": "context_truncation"
+ },
+ {
+  "kind": "static",
+  "group": "static",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "v6681ad",
+  "name": "healthy"
+ },
+ {
+  "kind": "static",
+  "group": "static",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "v284928",
+  "name": "heldout_boundary"
+ },
+ {
+  "kind": "static",
+  "group": "static",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "vab987b",
+  "name": "heldout_ordering"
+ },
+ {
+  "kind": "static",
+  "group": "static",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "vb42889",
+  "name": "interacting_pair_a"
+ },
+ {
+  "kind": "static",
+  "group": "static",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "v7d8bec",
+  "name": "interacting_pair_b"
+ },
+ {
+  "kind": "static",
+  "group": "static",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "v9cb998",
+  "name": "missing_verification_predicate"
+ },
+ {
+  "kind": "static",
+  "group": "static",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "v709818",
+  "name": "multi_repair"
+ },
+ {
+  "kind": "static",
+  "group": "static",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "v7e16a4",
+  "name": "serialization_drop"
+ },
+ {
+  "kind": "static",
+  "group": "static",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "v468a60",
+  "name": "sham_prompt"
+ },
+ {
+  "kind": "static",
+  "group": "static",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "v8151a1",
+  "name": "sham_refactor"
+ },
+ {
+  "kind": "static",
+  "group": "static",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "v0290d9",
+  "name": "stale_memory_selection"
+ },
+ {
+  "kind": "static",
+  "group": "static",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "v3041e5",
+  "name": "wrong_field_mapping"
+ },
+ {
+  "kind": "static",
+  "group": "static",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "vaf26ec",
+  "name": "wrong_routing_condition"
+ },
+ {
+  "kind": "static",
+  "group": "static",
+  "benchmark": "hotpotqa",
+  "domain": null,
+  "variant": null,
+  "name": "hotpotqa"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "v78fdfe",
+  "name": "serialization_drop",
+  "method": "agentkarma"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "v78fdfe",
+  "name": "serialization_drop",
+  "method": "raw_history"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "v78fdfe",
+  "name": "serialization_drop",
+  "method": "raw_history_ledger"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "v78fdfe",
+  "name": "serialization_drop",
+  "method": "lowest_karma"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "v78fdfe",
+  "name": "serialization_drop",
+  "method": "random"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "v1cbae4",
+  "name": "serialization_drop",
+  "method": "agentkarma"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "v1cbae4",
+  "name": "serialization_drop",
+  "method": "raw_history"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "v1cbae4",
+  "name": "serialization_drop",
+  "method": "raw_history_ledger"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "v1cbae4",
+  "name": "serialization_drop",
+  "method": "lowest_karma"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "v1cbae4",
+  "name": "serialization_drop",
+  "method": "random"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "v7e16a4",
+  "name": "serialization_drop",
+  "method": "agentkarma"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "v7e16a4",
+  "name": "serialization_drop",
+  "method": "raw_history"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "v7e16a4",
+  "name": "serialization_drop",
+  "method": "raw_history_ledger"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "v7e16a4",
+  "name": "serialization_drop",
+  "method": "lowest_karma"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "v7e16a4",
+  "name": "serialization_drop",
+  "method": "random"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "v0ce7e6",
+  "name": "wrong_field_mapping",
+  "method": "agentkarma"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "v0ce7e6",
+  "name": "wrong_field_mapping",
+  "method": "raw_history"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "v0ce7e6",
+  "name": "wrong_field_mapping",
+  "method": "raw_history_ledger"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "v0ce7e6",
+  "name": "wrong_field_mapping",
+  "method": "lowest_karma"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "v0ce7e6",
+  "name": "wrong_field_mapping",
+  "method": "random"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "vaff1d5",
+  "name": "wrong_field_mapping",
+  "method": "agentkarma"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "vaff1d5",
+  "name": "wrong_field_mapping",
+  "method": "raw_history"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "vaff1d5",
+  "name": "wrong_field_mapping",
+  "method": "raw_history_ledger"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "vaff1d5",
+  "name": "wrong_field_mapping",
+  "method": "lowest_karma"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "vaff1d5",
+  "name": "wrong_field_mapping",
+  "method": "random"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "v3041e5",
+  "name": "wrong_field_mapping",
+  "method": "agentkarma"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "v3041e5",
+  "name": "wrong_field_mapping",
+  "method": "raw_history"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "v3041e5",
+  "name": "wrong_field_mapping",
+  "method": "raw_history_ledger"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "v3041e5",
+  "name": "wrong_field_mapping",
+  "method": "lowest_karma"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "v3041e5",
+  "name": "wrong_field_mapping",
+  "method": "random"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "vb94cb9",
+  "name": "context_truncation",
+  "method": "agentkarma"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "vb94cb9",
+  "name": "context_truncation",
+  "method": "raw_history"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "vb94cb9",
+  "name": "context_truncation",
+  "method": "raw_history_ledger"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "vb94cb9",
+  "name": "context_truncation",
+  "method": "lowest_karma"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "vb94cb9",
+  "name": "context_truncation",
+  "method": "random"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "v3e6884",
+  "name": "context_truncation",
+  "method": "agentkarma"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "v3e6884",
+  "name": "context_truncation",
+  "method": "raw_history"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "v3e6884",
+  "name": "context_truncation",
+  "method": "raw_history_ledger"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "v3e6884",
+  "name": "context_truncation",
+  "method": "lowest_karma"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "v3e6884",
+  "name": "context_truncation",
+  "method": "random"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "v92cede",
+  "name": "context_truncation",
+  "method": "agentkarma"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "v92cede",
+  "name": "context_truncation",
+  "method": "raw_history"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "v92cede",
+  "name": "context_truncation",
+  "method": "raw_history_ledger"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "v92cede",
+  "name": "context_truncation",
+  "method": "lowest_karma"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "v92cede",
+  "name": "context_truncation",
+  "method": "random"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "v8bf567",
+  "name": "stale_memory_selection",
+  "method": "agentkarma"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "v8bf567",
+  "name": "stale_memory_selection",
+  "method": "raw_history"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "v8bf567",
+  "name": "stale_memory_selection",
+  "method": "raw_history_ledger"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "v8bf567",
+  "name": "stale_memory_selection",
+  "method": "lowest_karma"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "v8bf567",
+  "name": "stale_memory_selection",
+  "method": "random"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "v087629",
+  "name": "stale_memory_selection",
+  "method": "agentkarma"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "v087629",
+  "name": "stale_memory_selection",
+  "method": "raw_history"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "v087629",
+  "name": "stale_memory_selection",
+  "method": "raw_history_ledger"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "v087629",
+  "name": "stale_memory_selection",
+  "method": "lowest_karma"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "v087629",
+  "name": "stale_memory_selection",
+  "method": "random"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "v0290d9",
+  "name": "stale_memory_selection",
+  "method": "agentkarma"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "v0290d9",
+  "name": "stale_memory_selection",
+  "method": "raw_history"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "v0290d9",
+  "name": "stale_memory_selection",
+  "method": "raw_history_ledger"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "v0290d9",
+  "name": "stale_memory_selection",
+  "method": "lowest_karma"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "v0290d9",
+  "name": "stale_memory_selection",
+  "method": "random"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "v1774ed",
+  "name": "missing_verification_predicate",
+  "method": "agentkarma"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "v1774ed",
+  "name": "missing_verification_predicate",
+  "method": "raw_history"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "v1774ed",
+  "name": "missing_verification_predicate",
+  "method": "raw_history_ledger"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "v1774ed",
+  "name": "missing_verification_predicate",
+  "method": "lowest_karma"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "v1774ed",
+  "name": "missing_verification_predicate",
+  "method": "random"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "v838b69",
+  "name": "missing_verification_predicate",
+  "method": "agentkarma"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "v838b69",
+  "name": "missing_verification_predicate",
+  "method": "raw_history"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "v838b69",
+  "name": "missing_verification_predicate",
+  "method": "raw_history_ledger"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "v838b69",
+  "name": "missing_verification_predicate",
+  "method": "lowest_karma"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "v838b69",
+  "name": "missing_verification_predicate",
+  "method": "random"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "v9cb998",
+  "name": "missing_verification_predicate",
+  "method": "agentkarma"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "v9cb998",
+  "name": "missing_verification_predicate",
+  "method": "raw_history"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "v9cb998",
+  "name": "missing_verification_predicate",
+  "method": "raw_history_ledger"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "v9cb998",
+  "name": "missing_verification_predicate",
+  "method": "lowest_karma"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "v9cb998",
+  "name": "missing_verification_predicate",
+  "method": "random"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "v8673ce",
+  "name": "wrong_routing_condition",
+  "method": "agentkarma"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "v8673ce",
+  "name": "wrong_routing_condition",
+  "method": "raw_history"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "v8673ce",
+  "name": "wrong_routing_condition",
+  "method": "raw_history_ledger"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "v8673ce",
+  "name": "wrong_routing_condition",
+  "method": "lowest_karma"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "v8673ce",
+  "name": "wrong_routing_condition",
+  "method": "random"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "vcb3ef4",
+  "name": "wrong_routing_condition",
+  "method": "agentkarma"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "vcb3ef4",
+  "name": "wrong_routing_condition",
+  "method": "raw_history"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "vcb3ef4",
+  "name": "wrong_routing_condition",
+  "method": "raw_history_ledger"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "vcb3ef4",
+  "name": "wrong_routing_condition",
+  "method": "lowest_karma"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "vcb3ef4",
+  "name": "wrong_routing_condition",
+  "method": "random"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "vaf26ec",
+  "name": "wrong_routing_condition",
+  "method": "agentkarma"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "vaf26ec",
+  "name": "wrong_routing_condition",
+  "method": "raw_history"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "vaf26ec",
+  "name": "wrong_routing_condition",
+  "method": "raw_history_ledger"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "vaf26ec",
+  "name": "wrong_routing_condition",
+  "method": "lowest_karma"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "vaf26ec",
+  "name": "wrong_routing_condition",
+  "method": "random"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "v58ba2c",
+  "name": "interacting_pair_a",
+  "method": "agentkarma"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "v58ba2c",
+  "name": "interacting_pair_a",
+  "method": "raw_history"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "v58ba2c",
+  "name": "interacting_pair_a",
+  "method": "raw_history_ledger"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "v58ba2c",
+  "name": "interacting_pair_a",
+  "method": "lowest_karma"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "v58ba2c",
+  "name": "interacting_pair_a",
+  "method": "random"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "v313d9f",
+  "name": "interacting_pair_a",
+  "method": "agentkarma"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "v313d9f",
+  "name": "interacting_pair_a",
+  "method": "raw_history"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "v313d9f",
+  "name": "interacting_pair_a",
+  "method": "raw_history_ledger"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "v313d9f",
+  "name": "interacting_pair_a",
+  "method": "lowest_karma"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "v313d9f",
+  "name": "interacting_pair_a",
+  "method": "random"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "vb42889",
+  "name": "interacting_pair_a",
+  "method": "agentkarma"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "vb42889",
+  "name": "interacting_pair_a",
+  "method": "raw_history"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "vb42889",
+  "name": "interacting_pair_a",
+  "method": "raw_history_ledger"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "vb42889",
+  "name": "interacting_pair_a",
+  "method": "lowest_karma"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "vb42889",
+  "name": "interacting_pair_a",
+  "method": "random"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "vf50411",
+  "name": "interacting_pair_b",
+  "method": "agentkarma"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "vf50411",
+  "name": "interacting_pair_b",
+  "method": "raw_history"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "vf50411",
+  "name": "interacting_pair_b",
+  "method": "raw_history_ledger"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "vf50411",
+  "name": "interacting_pair_b",
+  "method": "lowest_karma"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "vf50411",
+  "name": "interacting_pair_b",
+  "method": "random"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "vfdcf77",
+  "name": "interacting_pair_b",
+  "method": "agentkarma"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "vfdcf77",
+  "name": "interacting_pair_b",
+  "method": "raw_history"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "vfdcf77",
+  "name": "interacting_pair_b",
+  "method": "raw_history_ledger"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "vfdcf77",
+  "name": "interacting_pair_b",
+  "method": "lowest_karma"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "vfdcf77",
+  "name": "interacting_pair_b",
+  "method": "random"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "v7d8bec",
+  "name": "interacting_pair_b",
+  "method": "agentkarma"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "v7d8bec",
+  "name": "interacting_pair_b",
+  "method": "raw_history"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "v7d8bec",
+  "name": "interacting_pair_b",
+  "method": "raw_history_ledger"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "v7d8bec",
+  "name": "interacting_pair_b",
+  "method": "lowest_karma"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "v7d8bec",
+  "name": "interacting_pair_b",
+  "method": "random"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "v3183f1",
+  "name": "multi_repair",
+  "method": "agentkarma"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "v3183f1",
+  "name": "multi_repair",
+  "method": "raw_history"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "v3183f1",
+  "name": "multi_repair",
+  "method": "raw_history_ledger"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "v3183f1",
+  "name": "multi_repair",
+  "method": "lowest_karma"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "v3183f1",
+  "name": "multi_repair",
+  "method": "random"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "va92765",
+  "name": "multi_repair",
+  "method": "agentkarma"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "va92765",
+  "name": "multi_repair",
+  "method": "raw_history"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "va92765",
+  "name": "multi_repair",
+  "method": "raw_history_ledger"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "va92765",
+  "name": "multi_repair",
+  "method": "lowest_karma"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "va92765",
+  "name": "multi_repair",
+  "method": "random"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "v709818",
+  "name": "multi_repair",
+  "method": "agentkarma"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "v709818",
+  "name": "multi_repair",
+  "method": "raw_history"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "v709818",
+  "name": "multi_repair",
+  "method": "raw_history_ledger"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "v709818",
+  "name": "multi_repair",
+  "method": "lowest_karma"
+ },
+ {
+  "kind": "opt",
+  "group": "main_faults",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "v709818",
+  "name": "multi_repair",
+  "method": "random"
+ },
+ {
+  "kind": "opt",
+  "group": "controls",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "v1db857",
+  "name": "sham_prompt",
+  "method": "agentkarma"
+ },
+ {
+  "kind": "opt",
+  "group": "controls",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "v1db857",
+  "name": "sham_prompt",
+  "method": "raw_history"
+ },
+ {
+  "kind": "opt",
+  "group": "controls",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "v53e5b5",
+  "name": "sham_refactor",
+  "method": "agentkarma"
+ },
+ {
+  "kind": "opt",
+  "group": "controls",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "v53e5b5",
+  "name": "sham_refactor",
+  "method": "raw_history"
+ },
+ {
+  "kind": "opt",
+  "group": "controls",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "v5a8296",
+  "name": "healthy",
+  "method": "agentkarma"
+ },
+ {
+  "kind": "opt",
+  "group": "controls",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "v5a8296",
+  "name": "healthy",
+  "method": "raw_history"
+ },
+ {
+  "kind": "opt",
+  "group": "controls",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "v5bfc2b",
+  "name": "healthy",
+  "method": "agentkarma"
+ },
+ {
+  "kind": "opt",
+  "group": "controls",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "v5bfc2b",
+  "name": "healthy",
+  "method": "raw_history"
+ },
+ {
+  "kind": "opt",
+  "group": "controls",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "va3c801",
+  "name": "sham_refactor",
+  "method": "agentkarma"
+ },
+ {
+  "kind": "opt",
+  "group": "controls",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "va3c801",
+  "name": "sham_refactor",
+  "method": "raw_history"
+ },
+ {
+  "kind": "opt",
+  "group": "controls",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "vc251a8",
+  "name": "sham_prompt",
+  "method": "agentkarma"
+ },
+ {
+  "kind": "opt",
+  "group": "controls",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "vc251a8",
+  "name": "sham_prompt",
+  "method": "raw_history"
+ },
+ {
+  "kind": "opt",
+  "group": "controls",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "v468a60",
+  "name": "sham_prompt",
+  "method": "agentkarma"
+ },
+ {
+  "kind": "opt",
+  "group": "controls",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "v468a60",
+  "name": "sham_prompt",
+  "method": "raw_history"
+ },
+ {
+  "kind": "opt",
+  "group": "controls",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "v6681ad",
+  "name": "healthy",
+  "method": "agentkarma"
+ },
+ {
+  "kind": "opt",
+  "group": "controls",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "v6681ad",
+  "name": "healthy",
+  "method": "raw_history"
+ },
+ {
+  "kind": "opt",
+  "group": "controls",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "v8151a1",
+  "name": "sham_refactor",
+  "method": "agentkarma"
+ },
+ {
+  "kind": "opt",
+  "group": "controls",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "v8151a1",
+  "name": "sham_refactor",
+  "method": "raw_history"
+ },
+ {
+  "kind": "opt",
+  "group": "heldout_transfer",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "vc1d901",
+  "name": "heldout_boundary",
+  "method": "agentkarma"
+ },
+ {
+  "kind": "opt",
+  "group": "heldout_transfer",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "vc1d901",
+  "name": "heldout_boundary",
+  "method": "raw_history"
+ },
+ {
+  "kind": "opt",
+  "group": "heldout_transfer",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "vc73a72",
+  "name": "heldout_rounding",
+  "method": "agentkarma"
+ },
+ {
+  "kind": "opt",
+  "group": "heldout_transfer",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "vc73a72",
+  "name": "heldout_rounding",
+  "method": "raw_history"
+ },
+ {
+  "kind": "opt",
+  "group": "heldout_transfer",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "v1f32ad",
+  "name": "heldout_boundary",
+  "method": "agentkarma"
+ },
+ {
+  "kind": "opt",
+  "group": "heldout_transfer",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "v1f32ad",
+  "name": "heldout_boundary",
+  "method": "raw_history"
+ },
+ {
+  "kind": "opt",
+  "group": "heldout_transfer",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "vceeb90",
+  "name": "heldout_ordering",
+  "method": "agentkarma"
+ },
+ {
+  "kind": "opt",
+  "group": "heldout_transfer",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "vceeb90",
+  "name": "heldout_ordering",
+  "method": "raw_history"
+ },
+ {
+  "kind": "opt",
+  "group": "heldout_transfer",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "v284928",
+  "name": "heldout_boundary",
+  "method": "agentkarma"
+ },
+ {
+  "kind": "opt",
+  "group": "heldout_transfer",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "v284928",
+  "name": "heldout_boundary",
+  "method": "raw_history"
+ },
+ {
+  "kind": "opt",
+  "group": "heldout_transfer",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "vab987b",
+  "name": "heldout_ordering",
+  "method": "agentkarma"
+ },
+ {
+  "kind": "opt",
+  "group": "heldout_transfer",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "vab987b",
+  "name": "heldout_ordering",
+  "method": "raw_history"
+ },
+ {
+  "kind": "opt",
+  "group": "ablations",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "v78fdfe",
+  "name": "serialization_drop",
+  "method": "agentkarma_noprobe"
+ },
+ {
+  "kind": "opt",
+  "group": "ablations",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "v78fdfe",
+  "name": "serialization_drop",
+  "method": "trace_only"
+ },
+ {
+  "kind": "opt",
+  "group": "ablations",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "v1cbae4",
+  "name": "serialization_drop",
+  "method": "agentkarma_noprobe"
+ },
+ {
+  "kind": "opt",
+  "group": "ablations",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "v1cbae4",
+  "name": "serialization_drop",
+  "method": "trace_only"
+ },
+ {
+  "kind": "opt",
+  "group": "ablations",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "v7e16a4",
+  "name": "serialization_drop",
+  "method": "agentkarma_noprobe"
+ },
+ {
+  "kind": "opt",
+  "group": "ablations",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "v7e16a4",
+  "name": "serialization_drop",
+  "method": "trace_only"
+ },
+ {
+  "kind": "opt",
+  "group": "ablations",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "v1774ed",
+  "name": "missing_verification_predicate",
+  "method": "agentkarma_noprobe"
+ },
+ {
+  "kind": "opt",
+  "group": "ablations",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "v1774ed",
+  "name": "missing_verification_predicate",
+  "method": "trace_only"
+ },
+ {
+  "kind": "opt",
+  "group": "ablations",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "v838b69",
+  "name": "missing_verification_predicate",
+  "method": "agentkarma_noprobe"
+ },
+ {
+  "kind": "opt",
+  "group": "ablations",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "v838b69",
+  "name": "missing_verification_predicate",
+  "method": "trace_only"
+ },
+ {
+  "kind": "opt",
+  "group": "ablations",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "v9cb998",
+  "name": "missing_verification_predicate",
+  "method": "agentkarma_noprobe"
+ },
+ {
+  "kind": "opt",
+  "group": "ablations",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "v9cb998",
+  "name": "missing_verification_predicate",
+  "method": "trace_only"
+ },
+ {
+  "kind": "opt",
+  "group": "ablations",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "v58ba2c",
+  "name": "interacting_pair_a",
+  "method": "agentkarma_noprobe"
+ },
+ {
+  "kind": "opt",
+  "group": "ablations",
+  "benchmark": "arb2",
+  "domain": "inventory",
+  "variant": "v58ba2c",
+  "name": "interacting_pair_a",
+  "method": "trace_only"
+ },
+ {
+  "kind": "opt",
+  "group": "ablations",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "v313d9f",
+  "name": "interacting_pair_a",
+  "method": "agentkarma_noprobe"
+ },
+ {
+  "kind": "opt",
+  "group": "ablations",
+  "benchmark": "arb2",
+  "domain": "scheduling",
+  "variant": "v313d9f",
+  "name": "interacting_pair_a",
+  "method": "trace_only"
+ },
+ {
+  "kind": "opt",
+  "group": "ablations",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "vb42889",
+  "name": "interacting_pair_a",
+  "method": "agentkarma_noprobe"
+ },
+ {
+  "kind": "opt",
+  "group": "ablations",
+  "benchmark": "arb2",
+  "domain": "records",
+  "variant": "vb42889",
+  "name": "interacting_pair_a",
+  "method": "trace_only"
+ },
+ {
+  "kind": "opt",
+  "group": "natural",
+  "benchmark": "hotpotqa",
+  "domain": null,
+  "variant": null,
+  "name": "hotpotqa",
+  "method": "agentkarma"
+ },
+ {
+  "kind": "opt",
+  "group": "natural",
+  "benchmark": "hotpotqa",
+  "domain": null,
+  "variant": null,
+  "name": "hotpotqa",
+  "method": "raw_history"
+ }
+]

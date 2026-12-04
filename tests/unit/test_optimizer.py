@@ -131,3 +131,28 @@ def test_deployment_path_does_not_import_anthropic():
             "print('agentkarma.providers.anthropic' in sys.modules, 'anthropic' in sys.modules)")
     out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True).stdout.split()
     assert out == ["False", "False"]
+
+
+def test_raw_history_ledger_runs_critic_and_shows_ledger_full_scope(tmp_path):
+    """B4+L (H1' ablation): raw history plus the ranked ledger; the programmer chooses the target."""
+    opt, out, live, led = make_opt(tmp_path, method="raw_history_ledger")
+    packets = []
+    inner = opt.programmer.propose
+
+    def spy(ws, packet, pid, allowed_targets=None):
+        packets.append(packet)
+        return inner(ws, packet, pid, allowed_targets=allowed_targets)
+    opt.programmer.propose = spy
+    asyncio.run(opt.run())
+    eps = [json.loads(x) for x in (out / "episodes.jsonl").read_text().splitlines()]
+    assert eps[0]["critic_reviews"] == 2 and eps[0]["targets"] is None  # critic ran; no pre-selected target
+    assert "RAW HISTORY" in packets[0] and "REPUTATION LEDGER" in packets[0] and "ALL EDITABLE COMPONENTS" in packets[0]
+    assert "probe_mean_delta" not in eps[0] and eps[0]["outcome"] == "accepted"
+
+
+def test_agentkarma_noprobe_selects_by_ledger_without_probe(tmp_path):
+    opt, out, live, led = make_opt(tmp_path, method="agentkarma_noprobe")
+    summary = asyncio.run(opt.run())
+    eps = [json.loads(x) for x in (out / "episodes.jsonl").read_text().splitlines()]
+    assert eps[0]["targets"] == ["edge:a->join"] and eps[0]["outcome"] == "accepted"
+    assert "probe_mean_delta" not in eps[0] and summary["costs"]["probe_replays"] == 0

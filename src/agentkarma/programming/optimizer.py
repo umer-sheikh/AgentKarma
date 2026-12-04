@@ -45,7 +45,10 @@ from agentkarma.runtime.replay import ProbeHarness, ProbeOp
 from agentkarma.runtime.scheduler import TaskRun
 from agentkarma.runtime.session import run_task
 
-METHODS = ("agentkarma", "lowest_karma", "random", "trace_only", "raw_history")
+METHODS = ("agentkarma", "lowest_karma", "random", "trace_only", "raw_history", "raw_history_ledger", "agentkarma_noprobe")
+# methods that run the critic (ledger evidence); AK_SELECT methods select the target by ledger priority (D025)
+CRITIC_METHODS = ("agentkarma", "agentkarma_noprobe", "lowest_karma", "raw_history_ledger")
+AK_SELECT = ("agentkarma", "agentkarma_noprobe")
 
 
 @dataclass
@@ -139,7 +142,7 @@ class Optimizer:
         self.ledger.register_versions(versions, ws.network_version())
         failing = [(it, r, sc) for it, (r, sc) in zip(batch, runs, strict=True) if self._primary(sc) < 1.0]
         results = []
-        if self.critic is not None and self.cfg.method in ("agentkarma", "lowest_karma"):
+        if self.critic is not None and self.cfg.method in CRITIC_METHODS:
             for (split, tid), r, sc in failing[: self.cfg.max_critic_tasks]:
                 task = self.bench.load_public_task(split, tid)
                 outcome = {k: sc[k] for k in self.fb_keys if k in sc}
@@ -157,7 +160,7 @@ class Optimizer:
         versions = ws.component_versions()
         comps = sorted(versions)
         m = self.cfg.method
-        if m == "agentkarma":
+        if m in AK_SELECT:
             pr = priorities(self.ledger, ws.spec, versions, self.cfg.family)
             return [pr[0]["component_id"]], {"rule": "ledger_priority", "top": pr[:3]}
         if m == "lowest_karma":
@@ -177,7 +180,7 @@ class Optimizer:
         if targets:
             for t in targets:
                 parts.append(f"TARGET COMPONENT SOURCE:\n{json.dumps(component_source(ws, t), indent=1)}")
-            if self.cfg.method == "agentkarma":
+            if self.cfg.method in AK_SELECT:
                 pr = [r for r in priorities(self.ledger, ws.spec, ws.component_versions(), self.cfg.family) if r["component_id"] in targets]
                 parts.append(f"LEDGER (target):\n{json.dumps(pr, indent=1, default=str)}")
             ev = [v for cr in critic_results for v in cr.get("votes", []) if v["component_id"] in (targets or [])]
@@ -191,9 +194,13 @@ class Optimizer:
             parts.append(f"ALL EDITABLE COMPONENTS:\n{json.dumps(srcs)[:30000]}")
             if self.cfg.method == "trace_only":
                 parts.append("FAILING TRACES (current batch):\n" + "\n\n".join(d[:7000] for d in batch_digests[:3]))
-            else:  # raw_history: newest-first history of traces, scores and attempts, capped
+            else:  # raw_history(_ledger): newest-first history of traces, scores and attempts, capped
                 hist = json.dumps(list(reversed(self.history)))[: self.cfg.raw_history_chars]
                 parts.append("RAW HISTORY (newest first: episode traces, scores, previous patch attempts):\n" + hist)
+                if self.cfg.method == "raw_history_ledger":  # B4+L: same raw history plus the full reputation ledger
+                    pr = priorities(self.ledger, ws.spec, ws.component_versions(), self.cfg.family)
+                    parts.append("REPUTATION LEDGER (all components, ranked by repair priority; version-aware critic "
+                                 "evidence and previous attempt outcomes):\n" + json.dumps(pr, indent=1, default=str)[:12000])
         return "\n\n".join(parts)
 
     # ----------------------------------------------------------------- acceptance
@@ -272,7 +279,7 @@ class Optimizer:
                 row.update({"changed_components": cand.changed_components, "patch_hash": pr.patch.content_hash(),
                             "patch_ops": [o.model_dump() for o in pr.patch.ops]})
                 # probe pre-screen (agentkarma mechanism)
-                if self.cfg.method == "agentkarma":
+                if self.cfg.method == "agentkarma":  # not agentkarma_noprobe (ablation)
                     d = await self._probe(ws, cand, batch, runs)
                     row["probe_mean_delta"] = d
                     if d is not None and d <= 0:
